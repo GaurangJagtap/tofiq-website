@@ -6,11 +6,22 @@ import {
   MapPin, 
   Sparkles, 
   CheckCircle2, 
-  ChevronRight,
-  ShieldCheck,
-  Armchair
+  ChevronRight, 
+  ShieldCheck, 
+  Armchair,
+  Clock,
+  Factory,
+  Wrench,
+  Layers,
+  Compass,
+  TreePine
 } from "lucide-react";
-import { siteConfig, getWhatsAppLink, getDirectionsLink } from "../config/siteConfig";
+import { 
+  siteConfig, 
+  getWhatsAppLink, 
+  getDirectionsLink, 
+  getServiceWhatsAppLink 
+} from "../config/siteConfig";
 import { categories } from "../data/categories";
 import { 
   products, 
@@ -41,7 +52,9 @@ export const Home: React.FC = () => {
 
   return (
     <div className="natural-subtle-texture">
-      {/* SECTION B: MAIN HERO BANNER */}
+      {/* ========================================================================= */}
+      {/* SECTION B: MAIN HERO BANNER (Ashley Furniture Showroom Editorial)         */}
+      {/* ========================================================================= */}
       <section className="relative overflow-hidden bg-[#FAF9F5] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -49,14 +62,14 @@ export const Home: React.FC = () => {
             <div className="lg:col-span-5 space-y-6">
               <div className="inline-flex items-center space-x-2 text-[10px] sm:text-xs font-bold tracking-[0.25em] uppercase text-[#75695D]">
                 <span className="w-8 h-px bg-[#B5A695]"></span>
-                <span>BESPOKE SOLID WOOD FURNISHINGS</span>
+                <span>PROPRIETOR: {siteConfig.proprietor.toUpperCase()}</span>
               </div>
               <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-[#383631] tracking-tight leading-[1.15]">
                 Timeless Living. <br />
                 <span className="italic font-normal font-serif">Artisan Craft.</span>
               </h1>
               <p className="text-sm sm:text-base text-[#75695D] font-normal leading-relaxed max-w-xl">
-                Discover bespoke solid sheesham sofas, brass-inlaid entertainment consoles, and royal architectural pieces curated to bring warmth and distinction to modern Indian interiors.
+                Bespoke Sheesham and Teak wood furniture, hand-carved living room suites, and custom architectural designs built with our own manufacturing and backed by a 10-year warranty.
               </p>
               <div className="pt-2 flex flex-col sm:flex-row gap-4">
                 <Link
@@ -66,12 +79,15 @@ export const Home: React.FC = () => {
                   <span>EXPLORE LIVING ROOM</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
-                <Link
-                  to="/shop"
-                  className="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-[#B5A695] text-[#383631] text-xs font-bold uppercase tracking-widest hover:bg-[#EAE7E0] transition-colors"
+                <a
+                  href={getServiceWhatsAppLink("custom")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center px-8 py-4 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1EBE5D] transition-colors shadow-sm"
                 >
-                  <span>VIEW ALL FURNITURE</span>
-                </Link>
+                  <MessageCircle className="w-4 h-4 mr-2 fill-current" />
+                  <span>CUSTOM FURNITURE ORDER</span>
+                </a>
               </div>
             </div>
 
@@ -84,7 +100,7 @@ export const Home: React.FC = () => {
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 bg-[#FFFFFF]/95 backdrop-blur-xs p-4 sm:p-5 border border-[#B5A695]/30 max-w-xs shadow-md">
-                  <span className="text-[9px] uppercase tracking-widest text-[#75695D] font-bold">Featured Living Suite</span>
+                  <span className="text-[9px] uppercase tracking-widest text-[#75695D] font-bold">Own Manufacturing</span>
                   <h2 className="font-serif text-sm sm:text-base font-semibold text-[#383631] mt-0.5">Artisan Carved Sheesham Sofa</h2>
                   <Link to="/product/sheesham-wood-carved-sofa" className="inline-flex items-center text-[10px] font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695] mt-2">
                     <span>View Specifications &rarr;</span>
@@ -96,7 +112,70 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION C: LIVING ROOM EXPERIENCE */}
+      {/* ========================================================================= */}
+      {/* SECTION 2: BRAND TRUST & CREDIBILITY (Core Strengths)                     */}
+      {/* ========================================================================= */}
+      <section className="py-12 bg-[#FFFFFF] border-b border-[#B5A695]/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Strength 1: 10+ Years Experience */}
+            <div className="p-6 bg-[#FAF9F5] border border-[#B5A695]/30 flex items-start space-x-4 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#B5A695]/40 flex items-center justify-center shrink-0">
+                <Clock className="w-5 h-5 text-[#B5A695]" />
+              </div>
+              <div>
+                <span className="font-serif font-bold text-lg text-[#383631] block">10+ Years Experience</span>
+                <p className="text-xs text-[#75695D] mt-1 leading-relaxed">
+                  Over a decade of seasoned woodwork mastery led by proprietor Mr. Tofik Ali.
+                </p>
+              </div>
+            </div>
+
+            {/* Strength 2: Own Manufacturing */}
+            <div className="p-6 bg-[#FAF9F5] border border-[#B5A695]/30 flex items-start space-x-4 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#B5A695]/40 flex items-center justify-center shrink-0">
+                <Factory className="w-5 h-5 text-[#B5A695]" />
+              </div>
+              <div>
+                <span className="font-serif font-bold text-lg text-[#383631] block">Own Manufacturing</span>
+                <p className="text-xs text-[#75695D] mt-1 leading-relaxed">
+                  In-house workshop ensuring strict quality control from raw timber to finished polish.
+                </p>
+              </div>
+            </div>
+
+            {/* Strength 3: Custom Solutions */}
+            <div className="p-6 bg-[#FAF9F5] border border-[#B5A695]/30 flex items-start space-x-4 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#B5A695]/40 flex items-center justify-center shrink-0">
+                <Wrench className="w-5 h-5 text-[#B5A695]" />
+              </div>
+              <div>
+                <span className="font-serif font-bold text-lg text-[#383631] block">Custom Solutions</span>
+                <p className="text-xs text-[#75695D] mt-1 leading-relaxed">
+                  Furniture made-to-order according to individual customer specifications and room layouts.
+                </p>
+              </div>
+            </div>
+
+            {/* Strength 4: 10-Year Warranty */}
+            <div className="p-6 bg-[#FAF9F5] border border-[#B5A695]/30 flex items-start space-x-4 shadow-2xs">
+              <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#B5A695]/40 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5 text-[#B5A695]" />
+              </div>
+              <div>
+                <span className="font-serif font-bold text-lg text-[#383631] block">10-Year Warranty</span>
+                <p className="text-xs text-[#75695D] mt-1 leading-relaxed">
+                  Long-term structural confidence and peace of mind on all seasoned solid wood creations.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION C: LIVING ROOM / LOUNGE EXPERIENCE (TOP PRIORITY SHOWCASE)       */}
+      {/* ========================================================================= */}
       <section className="py-20 lg:py-28 bg-[#FFFFFF] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-16">
@@ -111,6 +190,7 @@ export const Home: React.FC = () => {
             </p>
           </div>
 
+          {/* Top Feature: Full-Width Asymmetrical Editorial Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-center">
             <div className="lg:col-span-8 bg-[#FAF9F5] border border-[#B5A695]/30 p-6 sm:p-10 relative overflow-hidden group shadow-xs">
               <div className="aspect-16/9 overflow-hidden mb-6 flex items-center justify-center bg-[#FFFFFF] p-4">
@@ -160,6 +240,7 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
+          {/* Living Room Seating & Credenzas Multi-Grid */}
           <div className="mb-12">
             <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#B5A695]/30">
               <h3 className="font-serif text-2xl font-bold text-[#383631] flex items-center">
@@ -181,29 +262,272 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
+          {/* Living Room Call-to-Action Bar */}
           <div className="p-8 bg-[#FAF9F5] border border-[#B5A695]/40 flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-1 text-center md:text-left">
               <h4 className="font-serif text-xl font-bold text-[#383631]">Need Assistance Furnishing Your Living Space?</h4>
-              <p className="text-xs text-[#75695D]">Our showroom team will share high-resolution videos and dimension consults for your room layout.</p>
+              <p className="text-xs text-[#75695D]">Speak directly with Mr. Tofik Ali for custom dimensions, wood selections, and live videos.</p>
             </div>
             <div className="flex gap-3 shrink-0">
-              {siteConfig.whatsappNumber && (
-                <a
-                  href={getWhatsAppLink("Hello TOFIQ Furniture! I would like recommendations for my living room layout.")}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors flex items-center"
-                >
-                  <MessageCircle className="w-4 h-4 mr-1.5 fill-current" />
-                  <span>Living Room Concierge</span>
-                </a>
-              )}
+              <a
+                href={getWhatsAppLink("Hello Mr. Tofik Ali, I would like guidance on living room furniture for my home.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-6 py-3 bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors flex items-center"
+              >
+                <MessageCircle className="w-4 h-4 mr-1.5 fill-current" />
+                <span>WhatsApp Mr. Tofik Ali</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION D: SHOP BY CATEGORY */}
+      {/* ========================================================================= */}
+      {/* SECTION 4: CRAFTSMANSHIP & WOOD SPECIALITIES (Sheesham & Teak Wood)       */}
+      {/* ========================================================================= */}
+      <section className="py-20 bg-[#FAF9F5] border-b border-[#B5A695]/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D] mb-2 block">
+              MATERIAL EXCELLENCE
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#383631]">
+              Crafted with Character. Designed to Last.
+            </h2>
+            <p className="text-sm sm:text-base text-[#75695D] mt-3 leading-relaxed">
+              Our workshop focuses on seasoned natural hardwoods, pairing the distinctive depth of Indian Sheesham and Teak wood with intricate hand-embossed brass and hand-carved relief art.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Speciality 1: Sheesham Wood */}
+            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/furniture/Cabinet/Cabinets brass design Shisham wood Size 78 inch length 36 inch height 16 inch depth.png"
+                    alt="Sheesham Wood Cabinet"
+                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
+                  <TreePine className="w-4 h-4" />
+                  <span>Workshop Speciality</span>
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631]">Sheesham Wood</h3>
+                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                  Celebrated for its dramatic grain patterns, rich honey-to-chestnut tones, and high density, our seasoned Sheesham wood creations form the backbone of our living and dining ranges.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
+                <Link to="/shop?search=shisham" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+                  View Sheesham Designs &rarr;
+                </Link>
+              </div>
+            </div>
+
+            {/* Speciality 2: Teak Wood */}
+            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/furniture/Crockery unit/Crockery unit brass design Teak wood Size 72 inch height 36 inch length 16 inch depth.png"
+                    alt="Teak Wood Crockery Showcase"
+                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
+                  <TreePine className="w-4 h-4" />
+                  <span>Workshop Speciality</span>
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631]">Teak Wood</h3>
+                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                  Known globally for its natural oils, exceptional tensile stability, and golden luster, our Teak wood furniture provides luxurious resilience for display units and heirloom showcases.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
+                <Link to="/shop?search=teak" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+                  View Teak Designs &rarr;
+                </Link>
+              </div>
+            </div>
+
+            {/* Speciality 3: Handcrafted Woodwork */}
+            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png"
+                    alt="Hand-Carved Woodwork"
+                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
+                  <Sparkles className="w-4 h-4" />
+                  <span>Traditional Craft</span>
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631]">Handcrafted Details</h3>
+                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                  Every floral cresting, contoured sofa leg, and arched frame is shaped by experienced woodcarvers in our own manufacturing facility using traditional chisels and mortise joints.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
+                <Link to="/shop?search=carving" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+                  Explore Handcrafted &rarr;
+                </Link>
+              </div>
+            </div>
+
+            {/* Speciality 4: Distinctive Antique-Inspired */}
+            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
+              <div>
+                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+                  <img
+                    src="/furniture/TV unit/Tv unit tiles brass design shisham wood Size 60 inch length 36 inch height 16 inch depth.png"
+                    alt="Antique-Inspired Tiles & Brass"
+                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
+                  <Factory className="w-4 h-4" />
+                  <span>Unique Aesthetic</span>
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631]">Antique Designs</h3>
+                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                  Rare combinations of ceramic tile inlays, repoussé brass cladding, and haveli architraves that are not commonly found in mass furniture showrooms.
+                </p>
+              </div>
+              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
+                <Link to="/shop?search=tiles" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+                  Explore Antique Inlays &rarr;
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION 5: OUR SERVICES (Custom, Modular, Interior, Made-to-Order)       */}
+      {/* ========================================================================= */}
+      <section className="py-20 bg-[#FFFFFF] border-b border-[#B5A695]/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D] mb-2 block">
+              BESPOKE MANUFACTURING
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#383631]">
+              Our Specialized Services
+            </h2>
+            <p className="text-sm sm:text-base text-[#75695D] mt-3 leading-relaxed">
+              We undertake furniture orders according to individual customer specifications. From single custom statement pieces to complete home interior woodwork.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Service A: Custom Furniture */}
+            <div className="p-8 bg-[#FAF9F5] border border-[#B5A695]/30 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+              <div>
+                <div className="w-12 h-12 bg-white rounded-full border border-[#B5A695]/40 flex items-center justify-center mb-5 text-[#383631]">
+                  <Wrench className="w-5 h-5 text-[#B5A695]" />
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631] mb-2">Custom Furniture</h3>
+                <p className="text-xs text-[#75695D] leading-relaxed">
+                  Furniture designed and made according to individual customer requirements, preferences, and exact space measurements.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#EAE7E0]">
+                <a
+                  href={getServiceWhatsAppLink("custom")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#25D366] hover:text-[#1EBE5D]"
+                >
+                  <MessageCircle className="w-4 h-4 mr-1.5 fill-current" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Service B: Modular Furniture */}
+            <div className="p-8 bg-[#FAF9F5] border border-[#B5A695]/30 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+              <div>
+                <div className="w-12 h-12 bg-white rounded-full border border-[#B5A695]/40 flex items-center justify-center mb-5 text-[#383631]">
+                  <Layers className="w-5 h-5 text-[#B5A695]" />
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631] mb-2">Modular Furniture</h3>
+                <p className="text-xs text-[#75695D] leading-relaxed">
+                  Modular furniture solutions and fitted wardrobe storage undertaken according to customer requirements and modern project needs.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#EAE7E0]">
+                <a
+                  href={getServiceWhatsAppLink("modular")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#25D366] hover:text-[#1EBE5D]"
+                >
+                  <MessageCircle className="w-4 h-4 mr-1.5 fill-current" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Service C: Interior Work */}
+            <div className="p-8 bg-[#FAF9F5] border border-[#B5A695]/30 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+              <div>
+                <div className="w-12 h-12 bg-white rounded-full border border-[#B5A695]/40 flex items-center justify-center mb-5 text-[#383631]">
+                  <Compass className="w-5 h-5 text-[#B5A695]" />
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631] mb-2">Interior Work</h3>
+                <p className="text-xs text-[#75695D] leading-relaxed">
+                  Comprehensive interior-related woodwork and integrated furniture solutions for complete residential and commercial spaces.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#EAE7E0]">
+                <a
+                  href={getServiceWhatsAppLink("interior")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#25D366] hover:text-[#1EBE5D]"
+                >
+                  <MessageCircle className="w-4 h-4 mr-1.5 fill-current" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Service D: Made-to-Order */}
+            <div className="p-8 bg-[#FAF9F5] border border-[#B5A695]/30 flex flex-col justify-between shadow-2xs hover:shadow-md transition-all">
+              <div>
+                <div className="w-12 h-12 bg-white rounded-full border border-[#B5A695]/40 flex items-center justify-center mb-5 text-[#383631]">
+                  <Sparkles className="w-5 h-5 text-[#B5A695]" />
+                </div>
+                <h3 className="font-serif font-bold text-xl text-[#383631] mb-2">Made-to-Order</h3>
+                <p className="text-xs text-[#75695D] leading-relaxed">
+                  Customers can discuss their specific requirements and request customized furniture tailored exactly to their design preferences.
+                </p>
+              </div>
+              <div className="pt-6 mt-6 border-t border-[#EAE7E0]">
+                <a
+                  href={getServiceWhatsAppLink("madetoorder")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#25D366] hover:text-[#1EBE5D]"
+                >
+                  <MessageCircle className="w-4 h-4 mr-1.5 fill-current" />
+                  <span>Enquire on WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION D: SHOP BY CATEGORY (Ashley Style Visual Tiles)                   */}
+      {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF9F5] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
@@ -228,7 +552,9 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION E: FEATURED COLLECTIONS */}
+      {/* ========================================================================= */}
+      {/* SECTION E: FEATURED COLLECTIONS                                           */}
+      {/* ========================================================================= */}
       <section className="py-20 bg-[#FFFFFF] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -261,7 +587,9 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION F: BEDROOM COLLECTION */}
+      {/* ========================================================================= */}
+      {/* SECTION F: BEDROOM COLLECTION                                             */}
+      {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF9F5] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-14">
@@ -308,7 +636,9 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION G: DINING & CROCKERY SHOWCASE */}
+      {/* ========================================================================= */}
+      {/* SECTION G: DINING & CROCKERY SHOWCASE                                     */}
+      {/* ========================================================================= */}
       <section className="py-20 bg-[#FFFFFF] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
@@ -336,7 +666,9 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION H: VISUAL FURNITURE GALLERY */}
+      {/* ========================================================================= */}
+      {/* SECTION H: VISUAL FURNITURE GALLERY                                       */}
+      {/* ========================================================================= */}
       <section className="py-20 bg-[#FAF9F5] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -374,50 +706,90 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION I: BRAND STORY & CRAFTSMANSHIP */}
+      {/* ========================================================================= */}
+      {/* SECTION 6: WARRANTY AND CUSTOMER CONFIDENCE (Confidence in Every Creation)*/}
+      {/* ========================================================================= */}
+      <section className="py-16 bg-[#FAF9F5] border-b border-[#B5A695]/30">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
+          <div className="w-14 h-14 mx-auto rounded-full bg-[#FFFFFF] border border-[#B5A695]/40 flex items-center justify-center shadow-xs">
+            <ShieldCheck className="w-7 h-7 text-[#B5A695]" />
+          </div>
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D] block">
+            CONFIDENCE IN EVERY CREATION
+          </span>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631]">
+            Backed by a 10-Year Warranty
+          </h2>
+          <p className="text-xs sm:text-sm text-[#75695D] max-w-xl mx-auto leading-relaxed">
+            Every furniture purchase comes with the assurance of a 10-year warranty. Because we manufacture every solid wood piece in our own workshop, we stand behind the integrity of our seasoned timbers and traditional joinery.
+          </p>
+          <div className="pt-2">
+            <a
+              href={getWhatsAppLink("Hello Mr. Tofik Ali, I would like to know more about the 10-year warranty on TOFIQ furniture.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]"
+            >
+              <span>Enquire About Warranty Assurance</span>
+              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* SECTION I: PROPRIETOR & SHOWROOM CONTACT                                  */}
+      {/* ========================================================================= */}
       <section className="py-20 bg-[#FFFFFF] border-b border-[#B5A695]/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D] block">
-                THE TOFIQ PROMISE
+                MEET THE PROPRIETOR
               </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631]">
-                Master Woodcraft, Built to Endure.
+                Mr. Tofik Ali — 10+ Years of Craftsmanship
               </h2>
               <div className="space-y-4 text-xs sm:text-sm text-[#75695D] leading-relaxed">
                 <p>
-                  At TOFIQ Furniture, we believe true luxury lies in authentic materials and timeless craftsmanship. Our collections are shaped by seasoned solid sheesham and teak timbers, traditional mortise joinery, hand-embossed brass sheets, and colorful ceramic tile inlays.
+                  "We believe that furniture should not merely fill a room; it should bring warmth, character, and lifetime durability to your home. With our own workshop and master craftsmen, we ensure every Sheesham and Teak wood piece honors traditional woodwork standards."
                 </p>
-                <p>
-                  We design furniture that anchors everyday life with presence and character — pieces that become cherished family heirlooms rather than temporary seasonal decor.
+                <p className="font-serif font-bold text-sm text-[#383631]">
+                  — Mr. Tofik Ali, Proprietor, TOFIQ Furniture
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 pt-2">
-                <div className="p-4 bg-[#FAF9F5] border border-[#B5A695]/30">
-                  <ShieldCheck className="w-5 h-5 text-[#B5A695] mb-2" />
-                  <h4 className="font-serif font-bold text-sm text-[#383631]">100% Solid Timber</h4>
-                  <p className="text-[11px] text-[#75695D] mt-1">Seasoned sheesham & teakwoods, zero synthetic particle board.</p>
-                </div>
-                <div className="p-4 bg-[#FAF9F5] border border-[#B5A695]/30">
-                  <Sparkles className="w-5 h-5 text-[#B5A695] mb-2" />
-                  <h4 className="font-serif font-bold text-sm text-[#383631]">Artisan Inlays</h4>
-                  <p className="text-[11px] text-[#75695D] mt-1">Hand-beaten brass, ceramic tiles, and hand-chiseled relief work.</p>
-                </div>
+              <div className="pt-2 flex flex-wrap gap-4">
+                <a
+                  href={getWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3.5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors flex items-center"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2 fill-current" />
+                  <span>WhatsApp: +91 9834044163</span>
+                </a>
+                <Link
+                  to="/about"
+                  className="px-6 py-3.5 border border-[#383631] text-[#383631] text-xs font-bold uppercase tracking-wider hover:bg-[#383631] hover:text-white transition-colors"
+                >
+                  Our Manufacturing Story
+                </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-[#FAF9F5] border border-[#B5A695]/40 p-6 sm:p-10 text-center space-y-6">
+            <div className="lg:col-span-6 bg-[#FAF9F5] border border-[#B5A695]/40 p-6 sm:p-10 text-center space-y-5">
               <div className="w-16 h-16 mx-auto rounded-full bg-[#FFFFFF] flex items-center justify-center border border-[#B5A695]/40 shadow-xs">
                 <MapPin className="w-7 h-7 text-[#B5A695]" />
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-[#75695D] block">Visit Our Showroom</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-[#75695D] block">Showroom & Workshop</span>
               <h3 className="font-serif text-2xl font-bold text-[#383631]">{siteConfig.brandName}</h3>
               <p className="text-xs text-[#75695D] max-w-sm mx-auto leading-relaxed">
                 {siteConfig.shopAddress}
               </p>
-              <p className="text-xs text-[#383631] font-semibold">{siteConfig.businessHours}</p>
+              <p className="text-xs text-[#383631] font-semibold">
+                Direct Contact: {siteConfig.phoneDisplay}
+              </p>
               <div className="pt-2 flex justify-center gap-3">
                 <a
                   href={getDirectionsLink()}
@@ -425,33 +797,24 @@ export const Home: React.FC = () => {
                   rel="noopener noreferrer"
                   className="px-6 py-2.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#75695D] transition-colors"
                 >
-                  Get Driving Directions
+                  Get Directions
                 </a>
-                {siteConfig.whatsappNumber && (
-                  <a
-                    href={getWhatsAppLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-2.5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors flex items-center"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 mr-1 fill-current" />
-                    <span>WhatsApp</span>
-                  </a>
-                )}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION J: NEWSLETTER */}
+      {/* ========================================================================= */}
+      {/* SECTION J: NEWSLETTER                                                     */}
+      {/* ========================================================================= */}
       <section className="py-16 bg-[#FAF9F5]">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center space-y-4">
           <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#75695D] block">
             EXCLUSIVE ACQUISITIONS
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#383631]">
-            Stay Connected With TOFIQ
+            Stay Connected With TOFIQ Furniture
           </h2>
           <p className="text-xs sm:text-sm text-[#75695D]">
             Receive private showroom previews of newly crafted living room suites, maharaja jhulas, and bespoke architectural carvings.

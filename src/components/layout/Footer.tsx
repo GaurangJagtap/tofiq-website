@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUp } from "lucide-react";
-import { siteConfig } from "../../config/siteConfig";
+import { siteConfig, getWhatsAppLink } from "../../config/siteConfig";
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -12,141 +12,155 @@ export const Footer: React.FC = () => {
     <footer className="bg-[#383631] text-[#F5F3EE] pt-16 pb-12 border-t border-[#383631]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-[#F5F3EE]/15">
-          {/* COLUMN 1: Brand */}
+          {/* COLUMN 1: Brand & Proprietor */}
           <div className="space-y-4">
-            <h3 className="font-semibold text-lg tracking-[0.16em] uppercase text-[#F5F3EE]">
-              {siteConfig.brandName}
-            </h3>
+            <div className="flex flex-col">
+              <span className="font-serif font-bold text-2xl tracking-[0.16em] uppercase text-[#F5F3EE]">
+                {siteConfig.brandName}
+              </span>
+              <span className="text-[10px] tracking-[0.25em] text-[#B5A695] uppercase font-sans mt-0.5 font-semibold">
+                Proprietor: {siteConfig.proprietor}
+              </span>
+            </div>
             <p className="text-xs text-[#EAE7E0]/80 leading-relaxed font-light">
-              {siteConfig.brandDescription}
+              {siteConfig.experienceYears} of manufacturing expertise specializing in Sheesham and Teak wood furniture, custom made-to-order creations, and modular interior solutions backed by our {siteConfig.warranty}.
             </p>
-            <div className="flex items-center space-x-3 pt-2">
-              {siteConfig.instagramUrl && (
-                <a
-                  href={siteConfig.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full border border-[#F5F3EE]/30 flex items-center justify-center text-[#F5F3EE] hover:border-[#B5A695] hover:text-[#B5A695] transition-colors"
-                  aria-label="Instagram"
-                >
-                  <span className="text-xs font-semibold">IG</span>
-                </a>
-              )}
-              {siteConfig.facebookUrl && (
-                <a
-                  href={siteConfig.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full border border-[#F5F3EE]/30 flex items-center justify-center text-[#F5F3EE] hover:border-[#B5A695] hover:text-[#B5A695] transition-colors"
-                  aria-label="Facebook"
-                >
-                  <span className="text-xs font-semibold">FB</span>
-                </a>
-              )}
+            <div className="pt-2 text-xs text-[#B5A695]">
+              <p>✓ Own Manufacturing Facility</p>
+              <p>✓ {siteConfig.warranty} on All Solid Wood</p>
             </div>
           </div>
 
-          {/* COLUMN 2: Explore */}
+          {/* COLUMN 2: Explore Furniture */}
           <div>
             <h4 className="text-xs font-semibold tracking-widest uppercase text-[#B5A695] mb-4">
-              Explore
+              Explore Collections
             </h4>
             <ul className="space-y-2 text-xs text-[#EAE7E0]/85">
               <li>
                 <Link to="/" className="hover:text-white transition-colors">
-                  Home
+                  Home Showroom
+                </Link>
+              </li>
+              <li>
+                <Link to="/shop?room=living" className="hover:text-white transition-colors">
+                  Living Room Collection
+                </Link>
+              </li>
+              <li>
+                <Link to="/category/sofas" className="hover:text-white transition-colors">
+                  Sofas & Seating
+                </Link>
+              </li>
+              <li>
+                <Link to="/category/tv-units" className="hover:text-white transition-colors">
+                  TV & Media Units
+                </Link>
+              </li>
+              <li>
+                <Link to="/category/beds" className="hover:text-white transition-colors">
+                  King Size Beds & Suites
+                </Link>
+              </li>
+              <li>
+                <Link to="/category/jhulas" className="hover:text-white transition-colors">
+                  Royal Maharaja Jhulas
                 </Link>
               </li>
               <li>
                 <Link to="/shop" className="hover:text-white transition-colors">
-                  All Furniture
-                </Link>
-              </li>
-              <li>
-                <Link to="/category/home-decor" className="hover:text-white transition-colors">
-                  Home Decor & Objects
-                </Link>
-              </li>
-              <li>
-                <Link to="/collections" className="hover:text-white transition-colors">
-                  Curated Collections
-                </Link>
-              </li>
-              <li>
-                <Link to="/wishlist" className="hover:text-white transition-colors">
-                  My Wishlist
+                  Complete Catalogue
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* COLUMN 3: Information */}
+          {/* COLUMN 3: Services & Warranty */}
           <div>
             <h4 className="text-xs font-semibold tracking-widest uppercase text-[#B5A695] mb-4">
-              Information
+              Our Services
             </h4>
             <ul className="space-y-2 text-xs text-[#EAE7E0]/85">
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
-                  About the Brand
+                  About TOFIQ Furniture
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-white transition-colors">
-                  Contact & Showroom
-                </Link>
+                <a 
+                  href={getWhatsAppLink("Hello Mr. Tofik Ali, I would like to discuss custom furniture made to my requirements.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Custom Furniture Orders
+                </a>
+              </li>
+              <li>
+                <a 
+                  href={getWhatsAppLink("Hello Mr. Tofik Ali, I would like to enquire about modular furniture solutions.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Modular Furniture Solutions
+                </a>
+              </li>
+              <li>
+                <a 
+                  href={getWhatsAppLink("Hello Mr. Tofik Ali, I would like to discuss my interior work requirements.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Interior Work & Fitouts
+                </a>
               </li>
               <li>
                 <Link to="/faq" className="hover:text-white transition-colors">
-                  Frequently Asked Questions
-                </Link>
-              </li>
-              <li>
-                <Link to="/privacy-policy" className="hover:text-white transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className="hover:text-white transition-colors">
-                  Terms & Conditions
+                  10-Year Warranty & FAQs
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* COLUMN 4: Contact & Showroom */}
+          {/* COLUMN 4: Contact & Proprietor */}
           <div className="space-y-3">
             <h4 className="text-xs font-semibold tracking-widest uppercase text-[#B5A695] mb-4">
-              Showroom & Contact
+              Direct Contact
             </h4>
+            <p className="text-xs text-[#EAE7E0]/90">
+              <strong className="text-white block font-semibold">{siteConfig.proprietor}</strong>
+              <span className="text-[11px] text-[#B5A695]">Proprietor, TOFIQ Furniture</span>
+            </p>
+            <p className="text-xs text-[#EAE7E0]">
+              <span className="text-[#B5A695]">Call / WhatsApp: </span>
+              <a href={`tel:${siteConfig.phoneNumber}`} className="hover:underline font-semibold">
+                {siteConfig.phoneDisplay}
+              </a>
+            </p>
             <p className="text-xs text-[#EAE7E0]/80 leading-relaxed">
               {siteConfig.shopAddress}
             </p>
-            {siteConfig.phoneDisplay && (
-              <p className="text-xs text-[#EAE7E0]">
-                <span className="text-[#B5A695]">Phone: </span>
-                <a href={`tel:${siteConfig.phoneNumber}`} className="hover:underline">
-                  {siteConfig.phoneDisplay}
-                </a>
-              </p>
-            )}
-            {siteConfig.email && (
-              <p className="text-xs text-[#EAE7E0]">
-                <span className="text-[#B5A695]">Email: </span>
-                <a href={`mailto:${siteConfig.email}`} className="hover:underline">
-                  {siteConfig.email}
-                </a>
-              </p>
-            )}
             <p className="text-[11px] text-[#EAE7E0]/60 pt-1">
               {siteConfig.businessHours}
             </p>
+            <div className="pt-2">
+              <a
+                href={getWhatsAppLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors"
+              >
+                Chat with Mr. Tofik Ali
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* BOTTOM STRIP: Copyright & Back to Top */}
+        {/* BOTTOM STRIP */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#EAE7E0]/60">
-          <p>© {new Date().getFullYear()} {siteConfig.brandName}. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {siteConfig.brandName}. Proprietor: {siteConfig.proprietor}. All rights reserved.</p>
           <div className="mt-4 sm:mt-0 flex items-center space-x-6">
             <button
               onClick={scrollToTop}

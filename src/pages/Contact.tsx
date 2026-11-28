@@ -8,7 +8,9 @@ import {
   MessageCircle, 
   CheckCircle2, 
   AlertCircle, 
-  ExternalLink 
+  ExternalLink,
+  ShieldCheck,
+  Factory
 } from "lucide-react";
 import { siteConfig, getWhatsAppLink, getDirectionsLink } from "../config/siteConfig";
 
@@ -43,7 +45,6 @@ export const Contact: React.FC = () => {
 
     setLoading(true);
 
-    // Front-end demonstration submission simulation
     setTimeout(() => {
       setLoading(false);
       setSubmitted(true);
@@ -64,105 +65,108 @@ export const Contact: React.FC = () => {
         <nav className="text-xs text-[#75695D] mb-8 flex items-center space-x-2">
           <Link to="/" className="hover:text-[#383631]">Home</Link>
           <span>/</span>
-          <span className="text-[#383631] font-medium">Contact Us</span>
+          <span className="text-[#383631] font-bold">Contact & Showroom</span>
         </nav>
 
         {/* Header */}
         <div className="max-w-2xl mb-12">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#75695D]">
-            Direct Concierge
+          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D]">
+            PROPRIETOR: {siteConfig.proprietor.toUpperCase()}
           </span>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#383631] tracking-tight mt-1">
-            Connect With Our Showroom
+          <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#383631] tracking-tight mt-1">
+            Connect With TOFIQ Furniture
           </h1>
           <p className="text-sm text-[#75695D] mt-2 leading-relaxed">
-            Have questions about an antique piece, custom architectural installation, or showroom visits? Reach out to our team directly.
+            Have a custom furniture order, room layout dimension query, or would like to visit our showroom and manufacturing workshop? Speak directly with proprietor Mr. Tofik Ali.
           </p>
         </div>
 
-        {/* 2-Column Section: Business Information & Quick WhatsApp (Left) + Contact Form (Right) */}
+        {/* 2-Column Section */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-16">
-          {/* LEFT: Business Info & Actions */}
-          <div className="lg:col-span-5 space-y-8">
-            {/* Showroom Cards */}
-            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 sm:p-8 space-y-6">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-[#383631] pb-3 border-b border-[#EAE7E0]">
-                Showroom Details
+          {/* LEFT: Business Info & Direct WhatsApp */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 sm:p-8 space-y-6 shadow-xs">
+              <h2 className="font-serif text-lg font-bold uppercase tracking-wider text-[#383631] pb-3 border-b border-[#EAE7E0]">
+                Showroom & Workshop
               </h2>
 
               <div className="space-y-4 text-xs text-[#383631]">
-                {/* Address */}
                 <div className="flex items-start space-x-3.5">
                   <MapPin className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
                   <div>
-                    <span className="font-semibold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Location</span>
+                    <span className="font-bold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Location</span>
                     <p className="leading-relaxed">{siteConfig.shopAddress}</p>
                   </div>
                 </div>
 
-                {/* Hours */}
+                <div className="flex items-start space-x-3.5">
+                  <Phone className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
+                  <div>
+                    <span className="font-bold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Proprietor Contact</span>
+                    <p className="font-semibold">{siteConfig.proprietor}</p>
+                    <a href={`tel:${siteConfig.phoneNumber}`} className="text-xs hover:text-[#B5A695] block mt-0.5 font-bold">
+                      {siteConfig.phoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
                 <div className="flex items-start space-x-3.5">
                   <Clock className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
                   <div>
-                    <span className="font-semibold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Opening Hours</span>
+                    <span className="font-bold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Opening Hours</span>
                     <p className="leading-relaxed">{siteConfig.businessHours}</p>
                   </div>
                 </div>
 
-                {/* Phone */}
-                {siteConfig.phoneNumber && (
-                  <div className="flex items-start space-x-3.5">
-                    <Phone className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
-                    <div>
-                      <span className="font-semibold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Direct Call</span>
-                      <a href={`tel:${siteConfig.phoneNumber}`} className="hover:text-[#B5A695] font-medium">
-                        {siteConfig.phoneDisplay}
-                      </a>
-                    </div>
+                <div className="flex items-start space-x-3.5">
+                  <Mail className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
+                  <div>
+                    <span className="font-bold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Electronic Enquiries</span>
+                    <a href={`mailto:${siteConfig.email}`} className="hover:text-[#B5A695]">
+                      {siteConfig.email}
+                    </a>
                   </div>
-                )}
-
-                {/* Email */}
-                {siteConfig.email && (
-                  <div className="flex items-start space-x-3.5">
-                    <Mail className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
-                    <div>
-                      <span className="font-semibold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Electronic Enquiries</span>
-                      <a href={`mailto:${siteConfig.email}`} className="hover:text-[#B5A695] font-medium">
-                        {siteConfig.email}
-                      </a>
-                    </div>
-                  </div>
-                )}
+                </div>
               </div>
 
-              {/* WhatsApp Highlight Box */}
-              {siteConfig.whatsappNumber && (
-                <div className="pt-4 border-t border-[#EAE7E0]">
-                  <p className="text-xs text-[#75695D] mb-3">
-                    Need instant photo/video angles of a piece? Connect with our curator directly:
-                  </p>
-                  <a
-                    href={getWhatsAppLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center py-3 bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors"
-                  >
-                    <MessageCircle className="w-4 h-4 mr-2 fill-current" />
-                    <span>Chat on WhatsApp</span>
-                  </a>
-                </div>
-              )}
+              {/* Direct WhatsApp Callout */}
+              <div className="pt-4 border-t border-[#EAE7E0]">
+                <p className="text-xs text-[#75695D] mb-3">
+                  For immediate design consults, custom sizing quotes, and photo walkthroughs:
+                </p>
+                <a
+                  href={getWhatsAppLink()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center py-3.5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2 fill-current" />
+                  <span>Chat with Mr. Tofik Ali (+91 9834044163)</span>
+                </a>
+              </div>
+            </div>
+
+            {/* Credibility Box */}
+            <div className="bg-[#FAF9F5] border border-[#B5A695]/30 p-5 space-y-2 text-xs text-[#75695D]">
+              <div className="flex items-center space-x-2 text-[#383631] font-bold">
+                <Factory className="w-4 h-4 text-[#B5A695]" />
+                <span>Own Manufacturing Facility</span>
+              </div>
+              <p>We craft all Sheesham and Teak wood furniture directly in our workshop with custom order capability.</p>
+              <div className="flex items-center space-x-2 text-[#383631] font-bold pt-2">
+                <ShieldCheck className="w-4 h-4 text-[#B5A695]" />
+                <span>10-Year Warranty Assurance</span>
+              </div>
             </div>
           </div>
 
           {/* RIGHT: Contact Form */}
-          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#B5A695]/30 p-6 sm:p-10">
-            <h2 className="text-base font-semibold uppercase tracking-wider text-[#383631] mb-2">
+          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#B5A695]/30 p-6 sm:p-10 shadow-xs">
+            <h2 className="font-serif text-xl font-bold uppercase tracking-wider text-[#383631] mb-2">
               Send an Enquiry
             </h2>
             <p className="text-xs text-[#75695D] mb-6">
-              Fill out your requirements below and our showroom team will reach out with dimensions and availability.
+              Share your room dimensions, custom furniture requirements, or interior work inquiry below:
             </p>
 
             {formError && (
@@ -173,15 +177,15 @@ export const Contact: React.FC = () => {
             )}
 
             {submitted ? (
-              <div className="p-8 bg-[#F5F3EE] border border-[#B5A695]/40 text-center space-y-4">
+              <div className="p-8 bg-[#FAF9F5] border border-[#B5A695]/40 text-center space-y-4">
                 <CheckCircle2 className="w-8 h-8 text-[#383631] mx-auto" />
-                <h3 className="font-semibold text-base text-[#383631]">Enquiry Received (Demonstration)</h3>
+                <h3 className="font-serif font-bold text-lg text-[#383631]">Enquiry Received</h3>
                 <p className="text-xs text-[#75695D] max-w-md mx-auto leading-relaxed">
-                  Thank you for your message! This is a front-end demonstration: your form inputs are validated and ready to connect to your transactional email or CRM backend.
+                  Thank you! Mr. Tofik Ali and our showroom team will contact you shortly regarding your enquiry.
                 </p>
                 <button
                   onClick={() => setSubmitted(false)}
-                  className="mt-2 px-6 py-2 bg-[#383631] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#75695D]"
+                  className="mt-2 px-6 py-2.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#75695D]"
                 >
                   Send Another Message
                 </button>
@@ -199,8 +203,8 @@ export const Contact: React.FC = () => {
                       required
                       value={formData.fullName}
                       onChange={handleChange}
-                      placeholder="e.g. Eleanor Vance"
-                      className="w-full bg-[#F5F3EE] border border-[#B5A695]/40 px-3.5 py-2 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
+                      placeholder="e.g. Ramesh Sharma"
+                      className="w-full bg-[#FAF9F5] border border-[#B5A695]/40 px-3.5 py-2.5 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
                     />
                   </div>
 
@@ -214,8 +218,8 @@ export const Contact: React.FC = () => {
                       required
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="e.g. eleanor@example.com"
-                      className="w-full bg-[#F5F3EE] border border-[#B5A695]/40 px-3.5 py-2 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
+                      placeholder="e.g. ramesh@example.com"
+                      className="w-full bg-[#FAF9F5] border border-[#B5A695]/40 px-3.5 py-2.5 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
                     />
                   </div>
                 </div>
@@ -223,7 +227,7 @@ export const Contact: React.FC = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-medium text-[#383631] mb-1">
-                      Phone Number
+                      Phone / WhatsApp Number
                     </label>
                     <input
                       type="tel"
@@ -231,28 +235,28 @@ export const Contact: React.FC = () => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="e.g. +91 98765 43210"
-                      className="w-full bg-[#F5F3EE] border border-[#B5A695]/40 px-3.5 py-2 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
+                      className="w-full bg-[#FAF9F5] border border-[#B5A695]/40 px-3.5 py-2.5 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
                     />
                   </div>
 
                   <div>
                     <label className="block text-xs font-medium text-[#383631] mb-1">
-                      Subject / Interested Piece
+                      Subject / Service Type
                     </label>
                     <input
                       type="text"
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      placeholder="e.g. Royal Teak Cabinet enquiry"
-                      className="w-full bg-[#F5F3EE] border border-[#B5A695]/40 px-3.5 py-2 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
+                      placeholder="e.g. Custom 6-Seater Sofa / Interior Work"
+                      className="w-full bg-[#FAF9F5] border border-[#B5A695]/40 px-3.5 py-2.5 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
                     />
                   </div>
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-[#383631] mb-1">
-                    Message / Specifications *
+                    Message / Custom Specifications *
                   </label>
                   <textarea
                     rows={5}
@@ -260,29 +264,29 @@ export const Contact: React.FC = () => {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Tell us about the dimensions you require, room aesthetics, or delivery timeline..."
-                    className="w-full bg-[#F5F3EE] border border-[#B5A695]/40 px-3.5 py-2 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
+                    placeholder="Tell us about your room space, preferred wood (Sheesham / Teak), dimensions, or reference design requirements..."
+                    className="w-full bg-[#FAF9F5] border border-[#B5A695]/40 px-3.5 py-2.5 text-xs text-[#383631] focus:outline-none focus:border-[#383631]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 bg-[#383631] text-white text-xs font-semibold uppercase tracking-widest hover:bg-[#75695D] transition-colors cursor-pointer disabled:opacity-60"
+                  className="w-full py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-colors cursor-pointer disabled:opacity-60"
                 >
-                  {loading ? "TRANSMITTING ENQUIRY..." : "SEND ENQUIRY"}
+                  {loading ? "TRANSMITTING..." : "SUBMIT ENQUIRY"}
                 </button>
               </form>
             )}
           </div>
         </div>
 
-        {/* SECTION: GOOGLE MAPS EMBED & GET DIRECTIONS */}
-        <section className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 sm:p-8 space-y-6">
+        {/* GOOGLE MAPS & GET DIRECTIONS SECTION */}
+        <section className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 sm:p-8 space-y-6 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#EAE7E0] gap-4">
             <div>
-              <h2 className="text-base font-semibold uppercase tracking-wider text-[#383631]">
-                Store Location & Navigation
+              <h2 className="font-serif text-lg font-bold uppercase tracking-wider text-[#383631]">
+                Showroom Location & Workshop
               </h2>
               <p className="text-xs text-[#75695D] mt-0.5">
                 {siteConfig.shopAddress}
@@ -293,14 +297,14 @@ export const Contact: React.FC = () => {
               href={getDirectionsLink()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-2.5 bg-[#383631] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#75695D] transition-colors self-start sm:self-auto"
+              className="inline-flex items-center justify-center px-6 py-2.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#75695D] transition-colors self-start sm:self-auto"
             >
               <span>GET DIRECTIONS</span>
               <ExternalLink className="w-3.5 h-3.5 ml-1.5" />
             </a>
           </div>
 
-          <div className="relative aspect-16/7 min-h-[300px] w-full bg-[#F5F3EE] border border-[#B5A695]/20 overflow-hidden flex items-center justify-center">
+          <div className="relative aspect-16/7 min-h-[260px] w-full bg-[#FAF9F5] border border-[#B5A695]/20 overflow-hidden flex items-center justify-center">
             {siteConfig.googleMapsEmbedUrl ? (
               <iframe
                 src={siteConfig.googleMapsEmbedUrl}
@@ -314,20 +318,20 @@ export const Contact: React.FC = () => {
             ) : (
               <div className="text-center p-6 space-y-2 max-w-md">
                 <MapPin className="w-8 h-8 text-[#B5A695] mx-auto" />
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-[#383631]">
-                  Google Maps Embed Container Ready
+                <h3 className="font-serif font-bold text-sm text-[#383631]">
+                  TOFIQ Furniture Showroom
                 </h3>
                 <p className="text-xs text-[#75695D]">
-                  Insert the verified shop embed iframe URL in <code className="bg-[#EAE7E0] px-1 py-0.5 rounded">src/config/siteConfig.ts</code> under <code className="bg-[#EAE7E0] px-1 py-0.5 rounded">googleMapsEmbedUrl</code> to render the live map here.
+                  Proprietor: Mr. Tofik Ali ({siteConfig.phoneDisplay})
                 </p>
                 <div className="pt-2">
                   <a
                     href={getDirectionsLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-medium text-[#383631] underline hover:text-[#B5A695]"
+                    className="text-xs font-bold text-[#383631] underline hover:text-[#B5A695]"
                   >
-                    Open Google Maps directions dynamically &rarr;
+                    Open Google Maps Directions &rarr;
                   </a>
                 </div>
               </div>

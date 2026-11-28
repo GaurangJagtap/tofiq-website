@@ -4,13 +4,13 @@ import {
   Heart, 
   MessageCircle, 
   ShieldCheck, 
-  Truck, 
   Maximize2, 
   ChevronLeft, 
-  ChevronRight
+  ChevronRight,
+  Factory
 } from "lucide-react";
 import { getProductBySlug, getRelatedProducts, products } from "../data/products";
-import { siteConfig, getWhatsAppLink } from "../config/siteConfig";
+import { siteConfig, getProductWhatsAppLink } from "../config/siteConfig";
 import { useWishlist } from "../context/WishlistContext";
 import { ProductCard } from "../components/product/ProductCard";
 
@@ -44,10 +44,9 @@ export const ProductDetails: React.FC = () => {
   const prevProduct = currentIndex > 0 ? categoryProducts[currentIndex - 1] : null;
   const nextProduct = currentIndex < categoryProducts.length - 1 ? categoryProducts[currentIndex + 1] : null;
 
-  // WhatsApp Enquiry Context
+  // WhatsApp Enquiry Context with Official Mr. Tofik Ali messaging
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
-  const whatsappProductMessage = `Hello TOFIQ Furniture! I am interested in ${product.name} (SKU: ${product.sku}). Could you please share more details about its availability, pricing, and video walkthrough?`;
-  const whatsappUrl = getWhatsAppLink(whatsappProductMessage, currentUrl);
+  const whatsappUrl = getProductWhatsAppLink(product.name, currentUrl);
 
   return (
     <div className="bg-[#F5F3EE] min-h-screen py-10">
@@ -85,7 +84,7 @@ export const ProductDetails: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           {/* LEFT: IMMERSIVE IMAGE GALLERY */}
           <div className="lg:col-span-7 space-y-4">
-            {/* Main Stage (object-contain to preserve complete furniture composition) */}
+            {/* Main Stage */}
             <div className="relative aspect-4/3 w-full bg-[#FAF9F5] border border-[#B5A695]/40 overflow-hidden group p-6 flex items-center justify-center shadow-sm">
               <img
                 src={product.images[activeImageIndex]}
@@ -185,7 +184,7 @@ export const ProductDetails: React.FC = () => {
 
                 {product.material && (
                   <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
-                    <span className="text-[#75695D] font-medium">Material / Timber</span>
+                    <span className="text-[#75695D] font-medium">Material / Speciality</span>
                     <span className="font-semibold text-[#383631]">{product.material}</span>
                   </div>
                 )}
@@ -225,6 +224,11 @@ export const ProductDetails: React.FC = () => {
                   </div>
                 )}
 
+                <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                  <span className="text-[#75695D] font-medium">Warranty</span>
+                  <span className="font-semibold text-[#383631]">10-Year Warranty</span>
+                </div>
+
                 <div className="flex justify-between py-1">
                   <span className="text-[#75695D] font-medium">Curated Series</span>
                   <span className="font-semibold text-[#383631]">{product.collectionName}</span>
@@ -241,7 +245,7 @@ export const ProductDetails: React.FC = () => {
                     className="w-full inline-flex items-center justify-center py-4 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1EBE5D] transition-colors shadow-sm"
                   >
                     <MessageCircle className="w-4 h-4 mr-2 fill-current" />
-                    <span>ENQUIRE ON WHATSAPP</span>
+                    <span>ENQUIRE ON WHATSAPP (+91 9834044163)</span>
                   </a>
                 )}
 
@@ -250,7 +254,7 @@ export const ProductDetails: React.FC = () => {
                     to={`/contact?subject=Showroom Enquiry for ${encodeURIComponent(product.name)} (${product.sku})`}
                     className="flex-1 inline-flex items-center justify-center py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-colors"
                   >
-                    <span>SCHEDULE SHOWROOM VISIT</span>
+                    <span>CUSTOMIZE / SCHEDULE VISIT</span>
                   </Link>
 
                   <button
@@ -272,11 +276,11 @@ export const ProductDetails: React.FC = () => {
               <div className="pt-4 border-t border-[#B5A695]/30 grid grid-cols-2 gap-4 text-[11px] text-[#75695D]">
                 <div className="flex items-center space-x-2">
                   <ShieldCheck className="w-4 h-4 text-[#B5A695] shrink-0" />
-                  <span>100% Solid Seasoned Timber</span>
+                  <span>10-Year Assured Warranty</span>
                 </div>
                 <div className="flex items-center space-x-2">
-                  <Truck className="w-4 h-4 text-[#B5A695] shrink-0" />
-                  <span>White-Glove Transport Available</span>
+                  <Factory className="w-4 h-4 text-[#B5A695] shrink-0" />
+                  <span>Own Workshop Manufacturing</span>
                 </div>
               </div>
             </div>

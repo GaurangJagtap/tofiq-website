@@ -1,17 +1,21 @@
 /**
  * Central Configuration for TOFIQ FURNITURE.
- * Inspired by premium showroom experiences (Ashley Furniture style navigation & presentation).
+ * Proprietary Business Details & Official Contacts.
  */
 export interface SiteConfig {
   brandName: string;
+  proprietor: string;
   brandTagline: string;
   brandDescription: string;
   announcementText: string;
+  experienceYears: string;
+  manufacturingType: string;
+  warranty: string;
   
-  // Contact Info
+  // Official Contact Info
   phoneNumber: string;
   phoneDisplay: string;
-  whatsappNumber: string; // E.g. "919820000000"
+  whatsappNumber: string; // 919834044163
   whatsappDefaultMessage: string;
   email: string;
   shopAddress: string;
@@ -32,19 +36,23 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  brandName: "TOFIQ FURNITURE",
-  brandTagline: "Artisan Woodcraft & Contemporary Luxury Showroom",
-  brandDescription: "Experience bespoke solid wood living room collections, handcrafted brass-inlaid cabinets, royal maharaja jhulas, and sanctuary bedroom furniture curated for elevated modern homes.",
-  announcementText: "Complimentary Showroom Design Consultation & White-Glove Regional Delivery",
+  brandName: "TOFIQ Furniture",
+  proprietor: "Mr. Tofik Ali",
+  brandTagline: "Handcrafted Solid Wood & Distinctive Antique Designs",
+  brandDescription: "Led by proprietor Mr. Tofik Ali with 10+ years of manufacturing experience, TOFIQ Furniture specializes in premium Sheesham and Teak wood furniture, custom made-to-order creations, modular solutions, and interior woodwork backed by an assured 10-year warranty.",
+  announcementText: "10+ Years of Craftsmanship | Own Manufacturing | 10-Year Warranty | Custom Orders Undertaken",
+  experienceYears: "10+ Years",
+  manufacturingType: "Own Manufacturing",
+  warranty: "10-Year Warranty",
 
-  // Business Contact Details
-  phoneNumber: "+91 98200 00000",
-  phoneDisplay: "+91 98200 00000",
-  whatsappNumber: "919820000000",
-  whatsappDefaultMessage: "Hello TOFIQ Furniture! I am browsing your showroom collection online and would like to enquire about furniture availability and custom orders.",
-  email: "concierge@tofiqfurniture.com",
-  shopAddress: "TOFIQ Furniture Showroom, Heritage Woodcraft Boulevard, Furniture Design District",
-  businessHours: "Monday – Saturday: 10:00 AM – 8:00 PM | Sunday: 11:00 AM – 7:00 PM",
+  // Official Business Contact Details
+  phoneNumber: "+919834044163",
+  phoneDisplay: "+91 9834044163",
+  whatsappNumber: "919834044163", // Official WhatsApp of Mr. Tofik Ali
+  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your TOFIQ Furniture website and would like to enquire about your furniture collection and custom manufacturing services.",
+  email: "contact@tofiqfurniture.com",
+  shopAddress: "TOFIQ Furniture Showroom & Manufacturing Workshop",
+  businessHours: "Monday – Saturday: 10:00 AM – 8:30 PM | Sunday: 11:00 AM – 7:00 PM",
 
   // Google Maps
   googleMapsEmbedUrl: "",
@@ -53,7 +61,7 @@ export const siteConfig: SiteConfig = {
   // Social Channels
   instagramUrl: "https://instagram.com",
   facebookUrl: "https://facebook.com",
-  pinterestUrl: "https://pinterest.com",
+  pinterestUrl: "",
 
   // Currency
   currency: "INR",
@@ -72,10 +80,40 @@ export const getWhatsAppLink = (customMessage?: string, productUrl?: string): st
 
   let text = customMessage || siteConfig.whatsappDefaultMessage;
   if (productUrl) {
-    text += `\nProduct Link: ${productUrl}`;
+    text += `\nReference Link: ${productUrl}`;
   }
 
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
+};
+
+/**
+ * Service-Specific WhatsApp Message Helpers
+ */
+export const getServiceWhatsAppLink = (serviceType: "custom" | "modular" | "interior" | "madetoorder"): string => {
+  let msg = "";
+  switch (serviceType) {
+    case "custom":
+      msg = "Hello Mr. Tofik Ali, I am interested in getting customised furniture made according to my requirements. I would like to discuss the details.";
+      break;
+    case "modular":
+      msg = "Hello Mr. Tofik Ali, I would like to enquire about your modular furniture services.";
+      break;
+    case "interior":
+      msg = "Hello Mr. Tofik Ali, I would like to discuss my interior work requirements.";
+      break;
+    case "madetoorder":
+      msg = "Hello Mr. Tofik Ali, I would like to discuss made-to-order furniture tailored to my preferences.";
+      break;
+  }
+  return getWhatsAppLink(msg);
+};
+
+/**
+ * Product-Specific WhatsApp Message Helper
+ */
+export const getProductWhatsAppLink = (productName: string, productUrl?: string): string => {
+  const msg = `Hello Mr. Tofik Ali, I am interested in the ${productName} displayed on your website. I would like to know more about this product.`;
+  return getWhatsAppLink(msg, productUrl);
 };
 
 /**
