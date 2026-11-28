@@ -36,11 +36,11 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  brandName: "TOFIQ Furniture",
+  brandName: "HandCrafted Wood Elegance",
   proprietor: "Mr. Tofik Ali",
   brandTagline: "Handcrafted Solid Wood & Distinctive Antique Designs",
-  brandDescription: "Led by proprietor Mr. Tofik Ali with 10+ years of manufacturing experience, TOFIQ Furniture specializes in premium Sheesham and Teak wood furniture, custom made-to-order creations, modular solutions, and interior woodwork backed by an assured 10-year warranty.",
-  announcementText: "10+ Years of Craftsmanship | Own Manufacturing | 10-Year Warranty | Custom Orders Undertaken",
+  brandDescription: "Led by proprietor Mr. Tofik Ali with 10+ years of manufacturing experience, HandCrafted Wood Elegance specializes in premium Sheesham and Teak wood furniture, custom made-to-order creations, modular solutions, and interior woodwork backed by an assured 10-year warranty.",
+  announcementText: "HandCrafted Wood Elegance • 10+ Years of Craftsmanship • Own Manufacturing • 10-Year Assured Warranty • Sheesham & Teak Wood",
   experienceYears: "10+ Years",
   manufacturingType: "Own Manufacturing",
   warranty: "10-Year Warranty",
@@ -49,9 +49,9 @@ export const siteConfig: SiteConfig = {
   phoneNumber: "+919834044163",
   phoneDisplay: "+91 9834044163",
   whatsappNumber: "919834044163", // Official WhatsApp of Mr. Tofik Ali
-  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your TOFIQ Furniture website and would like to enquire about your furniture collection and custom manufacturing services.",
-  email: "contact@tofiqfurniture.com",
-  shopAddress: "TOFIQ Furniture Showroom & Manufacturing Workshop",
+  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your HandCrafted Wood Elegance website and would like to enquire about your furniture collection and custom manufacturing services.",
+  email: "contact@handcraftedwoodelegance.com",
+  shopAddress: "HandCrafted Wood Elegance Showroom & Manufacturing Workshop",
   businessHours: "Monday – Saturday: 10:00 AM – 8:30 PM | Sunday: 11:00 AM – 7:00 PM",
 
   // Google Maps

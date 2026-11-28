@@ -553,36 +553,109 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* SECTION E: FEATURED COLLECTIONS                                           */}
+      {/* SECTION E: FEATURED COLLECTIONS (Curated Luxury Showcase)                 */}
       {/* ========================================================================= */}
-      <section className="py-20 bg-[#FFFFFF] border-b border-[#B5A695]/30">
+      <section className="py-20 lg:py-28 bg-[#FAF9F5] border-b border-[#B5A695]/30 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D] mb-1 block">
-              HAND-SELECTED WORKS
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#75695D] mb-2 block">
+              FEATURED COLLECTIONS
             </span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631]">
-              Featured Curations
+            <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#383631]">
+              Timeless Furniture for Modern Living
             </h2>
-            <p className="text-xs sm:text-sm text-[#75695D] mt-2">
-              Distinctive furniture centerpieces selected for singular character and enduring structural joinery.
+            <p className="text-sm sm:text-base text-[#75695D] mt-3 max-w-2xl mx-auto">
+              Discover our handpicked collection of handcrafted furniture, designed to bring elegance and comfort to your home.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {/* Grid matching user reference: 8 cards with rounded aesthetic & gradient typography */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {featuredProducts.slice(0, 8).map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-14 text-center">
             <Link
               to="/shop"
-              className="inline-flex items-center px-8 py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-colors shadow-xs"
+              className="inline-flex items-center px-9 py-4 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-all rounded-full shadow-md hover:shadow-xl hover:scale-105 duration-300"
             >
-              <span>Explore Complete Catalogue</span>
-              <ChevronRight className="w-4 h-4 ml-1" />
+              <span>View All Products</span>
+              <ChevronRight className="w-4 h-4 ml-1.5" />
             </Link>
+          </div>
+        </div>
+
+        {/* Live Auto-Scrolling Carousel Showcase (Right to Left Marquee) */}
+        <div className="mt-20 pt-10 border-t border-[#B5A695]/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse"></span>
+              <span className="text-xs uppercase font-bold tracking-widest text-[#383631]">
+                Live Showroom Stream • Auto-Updating Catalogue
+              </span>
+            </div>
+            <span className="text-xs text-[#75695D] font-medium hidden sm:inline">
+              Hover over any item to pause
+            </span>
+          </div>
+
+          {/* Infinite Running Furniture Track */}
+          <div className="relative overflow-hidden w-full py-4">
+            <div className="animate-marquee flex gap-6 items-center">
+              {products.slice(0, 14).map((item, idx) => (
+                <Link
+                  key={`marquee-1-${idx}`}
+                  to={`/product/${item.slug}`}
+                  className="w-72 sm:w-80 shrink-0 group rounded-2xl overflow-hidden bg-[#2D2A26] border border-[#383631]/20 shadow-md hover:shadow-xl transition-all duration-300 relative aspect-4/3 flex flex-col justify-end"
+                >
+                  <img
+                    src={item.images[0]}
+                    alt={item.name}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18]/95 via-[#1C1A18]/45 to-transparent" />
+                  <div className="relative z-10 p-5 text-white">
+                    <span className="bg-white/90 text-[#383631] text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-block mb-2 shadow-xs">
+                      {item.categoryName}
+                    </span>
+                    <h4 className="font-serif font-bold text-base text-white group-hover:text-[#F5F3EE] transition-colors line-clamp-1">
+                      {item.name}
+                    </h4>
+                    <p className="text-[11px] text-[#EAE7E0]/80 line-clamp-1 mt-0.5">
+                      {item.material || "Solid Wood"}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+              {/* Duplicate track for seamless loop */}
+              {products.slice(0, 14).map((item, idx) => (
+                <Link
+                  key={`marquee-2-${idx}`}
+                  to={`/product/${item.slug}`}
+                  className="w-72 sm:w-80 shrink-0 group rounded-2xl overflow-hidden bg-[#2D2A26] border border-[#383631]/20 shadow-md hover:shadow-xl transition-all duration-300 relative aspect-4/3 flex flex-col justify-end"
+                >
+                  <img
+                    src={item.images[0]}
+                    alt={item.name}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1C1A18]/95 via-[#1C1A18]/45 to-transparent" />
+                  <div className="relative z-10 p-5 text-white">
+                    <span className="bg-white/90 text-[#383631] text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full inline-block mb-2 shadow-xs">
+                      {item.categoryName}
+                    </span>
+                    <h4 className="font-serif font-bold text-base text-white group-hover:text-[#F5F3EE] transition-colors line-clamp-1">
+                      {item.name}
+                    </h4>
+                    <p className="text-[11px] text-[#EAE7E0]/80 line-clamp-1 mt-0.5">
+                      {item.material || "Solid Wood"}
+                    </p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>

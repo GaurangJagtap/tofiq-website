@@ -52,11 +52,11 @@ export const Header: React.FC = () => {
             {/* BRAND LOGO */}
             <div className="flex-1 flex items-center">
               <Link to="/" className="group flex flex-col">
-                <span className="font-serif font-bold text-2xl sm:text-3xl tracking-[0.16em] text-[#383631] uppercase transition-colors group-hover:text-[#75695D]">
-                  TOFIQ
+                <span className="font-serif font-bold text-xl sm:text-2xl lg:text-[22px] tracking-[0.14em] text-[#383631] uppercase transition-colors group-hover:text-[#75695D] leading-tight">
+                  HandCrafted
                 </span>
-                <span className="text-[9px] sm:text-[10px] tracking-[0.3em] text-[#75695D] uppercase font-sans font-medium -mt-1">
-                  FURNITURE SHOWROOM
+                <span className="text-[9px] sm:text-[10px] tracking-[0.28em] text-[#75695D] uppercase font-sans font-semibold -mt-0.5">
+                  WOOD ELEGANCE
                 </span>
               </Link>
             </div>
