@@ -1,320 +1,888 @@
-export type AvailabilityStatus = "Available" | "Reserved" | "Sold" | "Made to Order" | "Enquiry Only";
-
 export interface Product {
   id: string;
   slug: string;
   name: string;
   sku: string;
-  category: string; // e.g. "antique-furniture", "wooden-cabinets", etc.
+  category: string; // e.g. "sofas", "tv-units", "cabinets", "beds", etc.
   categoryName: string;
-  collection: string; // e.g. "royal-collection", "heritage-collection", etc.
+  room: "living" | "bedroom" | "dining" | "decor";
+  collection: string;
   collectionName: string;
-  price?: number;
-  priceFormatted?: string;
-  currency: string;
-  availability: AvailabilityStatus;
-  shortDescription: string;
   description: string;
+  shortDescription: string;
   images: string[];
-  material: string;
-  colour: string;
-  finish: string;
-  dimensions: string;
-  weight?: string;
-  origin?: string;
-  condition?: string;
-  careInstructions?: string;
+  
+  // Specifications extracted truthfully from filenames / existing sources
+  material?: string;
+  dimensions?: string;
+  size?: string;
+  colour?: string;
+  finish?: string;
+  feature?: string;
+  
   featured?: boolean;
-  isNewArrival?: boolean;
-  createdAt: string;
+  isLivingHero?: boolean;
 }
 
 export const products: Product[] = [
+  // ==========================================
+  // SOFAS & LIVING ROOM SEATING (7 Products)
+  // ==========================================
   {
-    id: "prod-001",
-    slug: "royal-carved-wooden-cabinet",
-    name: "Royal Carved Wooden Cabinet",
-    sku: "ANT-CAB-0101",
-    category: "wooden-cabinets",
-    categoryName: "Wooden Cabinets & Almirahs",
-    collection: "royal-collection",
-    collectionName: "Royal Collection",
-    price: 145000,
-    priceFormatted: "₹1,45,000",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Majestic reclaimed teakwood cabinet with hand-carved floral lattice motifs and original brass fittings.",
-    description: "A commanding statement piece hand-sculpted by regional woodcarvers using seasoned solid teakwood. This architectural cabinet features dual lattice carved doors, aged iron latching mechanisms, and spacious internal shelving. Preserving its natural wood grain with an organic beeswax finish, it acts as an anchor in both traditional and warm modern interiors.",
+    id: "tofiq-sofa-01",
+    slug: "sheesham-wood-carved-sofa",
+    name: "Artisan Hand-Carved Sheesham Wood Sofa",
+    sku: "TF-SOF-001",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Majestic solid sheesham wood sofa with deep hand-carved floral crestings, contoured armrests, and heirloom proportions.",
+    description: "Anchor your living space with this commanding hand-carved solid sheesham wood sofa. Master woodworkers shape each floral relief and contoured cresting by hand, highlighting the organic beauty and warm tonal gradients of solid Indian rosewood. Perfectly paired with neutral linens or velvet upholstery for a sophisticated, enduring living room statement.",
     images: [
-      "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/gemini-2.5-flash-image_Create_a_premium_photorealistic_interior_lifestyle_photograph_featuring_this_tra-0.jpg.jpeg",
+      "/furniture/Sofa/Sofa carving sheesham wood.png"
     ],
-    material: "Seasoned Reclaimed Teakwood & Cast Brass",
-    colour: "Warm Honey & Walnut Tone",
-    finish: "Hand-rubbed Natural Beeswax Finish",
-    dimensions: "78\" H x 46\" W x 20\" D",
-    weight: "82 kg approx.",
-    origin: "Rajasthan, India",
-    condition: "Restored antique condition with charming natural patina",
-    careInstructions: "Dust regularly with a dry microfibre cloth. Avoid direct sun exposure and harsh chemical cleaners. Periodic waxing with natural clear beeswax preserves the luster.",
+    material: "Solid Sheesham Wood",
+    feature: "Hand-Carved Artisan Woodwork",
     featured: true,
-    isNewArrival: false,
-    createdAt: "2026-01-15",
+    isLivingHero: true,
   },
   {
-    id: "prod-002",
-    slug: "vintage-heritage-lounge-chair",
-    name: "Vintage Heritage Lounge Chair",
-    sku: "VNT-CHR-0102",
-    category: "chairs-seating",
-    categoryName: "Chairs & Seating",
-    collection: "vintage-collection",
-    collectionName: "Vintage Collection",
-    price: 38000,
-    priceFormatted: "₹38,000",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Mid-century inspired plantation lounge chair with woven natural cane backing and solid sheesham frame.",
-    description: "Designed for leisure and timeless grace, this armchair pairs solid turned sheesham woodwork with hand-woven octagonal rattan caning. The gently contoured armrests and reclined ergonomic stance create an inviting seat that complements minimalist neutral living rooms.",
+    id: "tofiq-sofa-02",
+    slug: "sofa-set-three-plus-two",
+    name: "Classic Living Room Sofa Suite (3+2 Set)",
+    sku: "TF-SOF-002",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Complete five-seater living room sofa suite featuring a three-seater sofa paired with a matching two-seater loveseat.",
+    description: "Designed for comfortable family gatherings and gracious hosting, this 3+2 sofa suite combines generous seating dimensions with supportive back cushions and balanced wooden detailing. Its cohesive design creates an immediate sense of harmony in modern living rooms and formal sitting lounges.",
     images: [
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1580481077195-c99981452296?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/Sofa Set 3+2.jpeg"
     ],
-    material: "Solid Sheesham Wood & Natural Woven Rattan",
-    colour: "Earthy Taupe Wood Grain",
-    finish: "Matte Organic Polyurethane",
-    dimensions: "34\" H x 26\" W x 30\" D (Seat Height: 16\")",
-    weight: "14 kg",
-    origin: "India",
-    condition: "Exquisitely restored structure with freshly woven rattan",
-    careInstructions: "Wipe with a damp cloth followed by a soft dry cloth. Keep rattan protected from prolonged direct rain or water soaking.",
+    size: "3+2 Seater Suite (5 Seats Total)",
     featured: true,
-    isNewArrival: true,
-    createdAt: "2026-02-10",
+    isLivingHero: true,
   },
   {
-    id: "prod-003",
-    slug: "traditional-wooden-jharokha-mirror",
-    name: "Traditional Wooden Jharokha Mirror",
-    sku: "ART-MIR-0103",
-    category: "home-decor",
-    categoryName: "Home Decor & Objects",
-    collection: "artisan-collection",
-    collectionName: "Artisan Collection",
-    price: 24500,
-    priceFormatted: "₹24,500",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Architectural wall mirror framed inside a hand-carved heritage balcony window with closing shutters.",
-    description: "Reimagined from traditional architectural fenestration, this wall feature mirrors the grace of historical Indian balconies. Intricately carved architraves, functional wooden folding shutter doors, and a beveled center glass create an artistic conversation piece for hallways and foyers.",
+    id: "tofiq-sofa-03",
+    slug: "roman-sofa-tiles-brass-design-sheesham",
+    name: "Roman Daybed Sofa with Ceramic Tiles & Brass Accents",
+    sku: "TF-SOF-003",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Sculptural Roman chaise daybed in solid sheesham wood ornamented with decorative tile panels and embossed brasswork.",
+    description: "Inspired by classical Roman chaise silhouettes, this low-profile daybed sofa is built from rich solid sheesham timber. Ornamental ceramic tile inserts and gleaming brass embellishments along the apron and arm facets elevate it into a singular artistic focal point for bay windows, drawing rooms, or master dressing suites.",
     images: [
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/Roman sofa tiles brass design Sheesham wood.png"
     ],
-    material: "Carved Sal Wood & High-clarity Silver Mirror Glass",
-    colour: "Weathered Distressed Greige",
-    finish: "Subtle Distressed Patina",
-    dimensions: "38\" H x 24\" W x 4.5\" D",
-    weight: "9 kg",
-    origin: "Jodhpur, Rajasthan",
-    condition: "Refurbished vintage architectural salvage",
-    careInstructions: "Clean glass with gentle mirror spray. Clean wooden frame with soft bristle brush.",
+    material: "Solid Sheesham Wood, Brass & Ceramic Tiles",
+    feature: "Tile Inlay & Brass Embellishments",
     featured: true,
-    isNewArrival: false,
-    createdAt: "2026-01-20",
+    isLivingHero: true,
   },
   {
-    id: "prod-004",
-    slug: "antique-reclaimed-coffee-table",
-    name: "Antique Reclaimed Wood Coffee Table",
-    sku: "ANT-TBL-0104",
-    category: "tables-desks",
-    categoryName: "Antique Tables & Desks",
-    collection: "heritage-collection",
-    collectionName: "Heritage Collection",
-    price: 52000,
-    priceFormatted: "₹52,000",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Substantial low coffee table built from vintage structural timber beams with forged iron studding.",
-    description: "Rooted in authentic character, this table is constructed using thick antique solid timbers salvaged from centuries-old architectural estates. The tabletop proudly exhibits honest distressing, natural cracks, mortise-and-tenon joins, and vintage hand-forged corner iron brackets.",
+    id: "tofiq-sofa-04",
+    slug: "roman-sofa-sheesham-wood-simple",
+    name: "Roman Daybed Sofa in Natural Sheesham Wood",
+    sku: "TF-SOF-004",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Clean-lined Roman daybed highlighting the honest beauty, flowing grain, and warm amber tones of solid sheesham timber.",
+    description: "A tribute to understated timber craftsmanship, this simple Roman daybed features clean geometric lines and a contoured backrest that puts the natural swirl and depth of Indian rosewood on full display. Ideal as a versatile secondary seating lounge in minimalist living rooms or sunlit reading nooks.",
     images: [
-      "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/Roman sofa sheesham wood simple design.png"
     ],
-    material: "Salvaged Old-growth Teak & Hand-hammered Wrought Iron",
-    colour: "Deep Natural Teak & Muted Charcoal Iron",
-    finish: "Hand-buffed Oil Wax",
-    dimensions: "18\" H x 48\" L x 28\" W",
-    weight: "44 kg",
-    origin: "India",
-    condition: "Original rustic timber with treated sealed surface",
-    careInstructions: "Use coasters for hot or moist beverages. Treat occasionally with mineral oil or natural teak wax.",
-    featured: true,
-    isNewArrival: false,
-    createdAt: "2026-01-05",
+    material: "Solid Sheesham Wood",
+    featured: false,
+    isLivingHero: true,
   },
   {
-    id: "prod-005",
-    slug: "handcrafted-brass-studded-haveli-door",
-    name: "Handcrafted Brass-Studded Haveli Door",
-    sku: "HAV-DOR-0105",
-    category: "heritage-doors",
-    categoryName: "Heritage Doors & Archways",
-    collection: "royal-collection",
-    collectionName: "Royal Collection",
-    price: 195000,
-    priceFormatted: "₹1,95,000",
-    currency: "INR",
-    availability: "Enquiry Only",
-    shortDescription: "Monumental antique double entryway door featuring relief-carved geometric panels and solid brass medallions.",
-    description: "An extraordinary artifact of grand architectural stature. This double door ensemble features deep chamfered panels, defensive brass spiked studs (kheel), heavy iron strap hinges, and floral lintel crest carvings. Ideal as an opulent main entryway or framed as monumental wall art.",
+    id: "tofiq-sofa-05",
+    slug: "couch-tiles-design-45-inch",
+    name: "Compact Accent Couch with Hand-Painted Tiles",
+    sku: "TF-SOF-005",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "45-inch solid wood accent couch featuring decorative ceramic tile insets and ergonomically proportioned armrests.",
+    description: "Crafted for intimate spaces, foyers, or bedroom seating, this 45-inch bench sofa pairs solid timber construction with colorful glazed tile inserts. Its comfortable 16-inch seating height and supportive 24-inch armrests provide both visual charm and cozy daily comfort.",
     images: [
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/Couch tiles design Size 45 inch length sitting height 16 inch hand rest height 24 inch Depth 18 inch.png"
     ],
-    material: "Old-growth Shorea Wood & Cast Solid Brass",
-    colour: "Dark Aged Amber & Antiqued Brass",
-    finish: "Preserved Architectural Patina",
-    dimensions: "88\" H x 54\" W x 5\" D (Frame included)",
-    weight: "115 kg",
-    origin: "Shekhawati, Rajasthan",
-    condition: "Original architectural condition, structurally fortified",
-    careInstructions: "Dust regularly. Brass elements may be treated with brass polish if higher shine is preferred or left alone for aged patina.",
+    dimensions: "45\" Length x 18\" Depth | Seat Height: 16\" | Armrest: 24\"",
+    feature: "Ceramic Tile Accent Inlay",
     featured: true,
-    isNewArrival: true,
-    createdAt: "2026-02-01",
+    isLivingHero: false,
   },
   {
-    id: "prod-006",
-    slug: "vintage-fluted-sideboard-credenza",
-    name: "Vintage Fluted Sideboard Credenza",
-    sku: "VNT-CRD-0106",
-    category: "wooden-cabinets",
-    categoryName: "Wooden Cabinets & Almirahs",
-    collection: "vintage-collection",
-    collectionName: "Vintage Collection",
-    price: 86000,
-    priceFormatted: "₹86,000",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Low-profile transitional credenza with fluted timber door faces and warm brass hardware.",
-    description: "Blending vintage rhythm with contemporary low-slung lines, this four-door console offers ample dining or media storage. The textured vertical fluting creates dynamic light and shadow across the warm wooden facade.",
+    id: "tofiq-sofa-06",
+    slug: "sheesham-wood-carving-sofa-individual",
+    name: "Artisan Hand-Carved Sheesham Single Seater",
+    sku: "TF-SOF-006",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Traditional solid sheesham armchair with deep floral crestings and turned legs for statement living room seating.",
+    description: "An individually sculpted accent chair designed to coordinate with the carved sheesham living room collection. Solid turned legs, shaped back splats, and hand-rubbed timber polish bring tactile luxury to your living room seating group.",
     images: [
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/Sofa carving sheesham wood.png"
     ],
-    material: "Seasoned Mango Wood & Antique Brass Hardware",
-    colour: "Natural Bleached Oak & Greige Undertone",
-    finish: "Protective Satin Matte Sealant",
-    dimensions: "32\" H x 68\" W x 18\" D",
-    weight: "58 kg",
-    origin: "India",
-    condition: "Artisan-built using seasoned vintage timber",
-    careInstructions: "Wipe with dry cotton cloth. Avoid acidic spillages.",
-    featured: true,
-    isNewArrival: false,
-    createdAt: "2026-01-28",
+    material: "Solid Sheesham Wood",
+    featured: false,
+    isLivingHero: true,
   },
   {
-    id: "prod-007",
-    slug: "artisan-carved-pillar-pedestal",
-    name: "Artisan Carved Pillar Pedestal",
-    sku: "ART-PED-0107",
-    category: "home-decor",
-    categoryName: "Home Decor & Objects",
-    collection: "artisan-collection",
-    collectionName: "Artisan Collection",
-    price: 18500,
-    priceFormatted: "₹18,500",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Salvaged palace courtyard pillar base repurposed as a sculptural display stand or plant plinth.",
-    description: "Carved with lotus blossom motifs at the capital and ribbed geometric facets along the shaft, this solid wooden pillar pedestal adds vertical interest to corners and displays art vessels with timeless prominence.",
+    id: "tofiq-sofa-07",
+    slug: "traditional-low-lounge-settee",
+    name: "Heritage Low-Profile Living Room Settee",
+    sku: "TF-SOF-007",
+    category: "sofas",
+    categoryName: "Sofas & Seating",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Low-slung wooden settee showcasing warm aged wood tones and traditional Indian mortise joinery.",
+    description: "Rooted in authentic haveli lounge aesthetics, this low settee offers deep comfort and relaxed seating. Handcrafted from dense solid hardwood and hand-finished with organic wax, it creates an inviting atmosphere in formal and casual living spaces alike.",
     images: [
-      "https://images.unsplash.com/photo-1540518614846-7ede433c4550?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/Sofa/1795850868958.png"
     ],
     material: "Solid Hardwood",
-    colour: "Muted Weathered Ash & Grey",
-    finish: "Wire-brushed Raw Texture",
-    dimensions: "36\" H x 12\" Diameter",
-    weight: "16 kg",
-    origin: "Rajasthan, India",
-    condition: "Authentic aged salvage piece",
-    careInstructions: "Dust with dry cloth.",
     featured: false,
-    isNewArrival: true,
-    createdAt: "2026-02-12",
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // TV & MEDIA ENTERTAINMENT UNITS (6 Products)
+  // ==========================================
+  {
+    id: "tofiq-tv-01",
+    slug: "tv-unit-shisham-wood-brass-design-72",
+    name: "Grand Sheesham Wood TV Console with Brass Design (72\")",
+    sku: "TF-TV-001",
+    category: "tv-units",
+    categoryName: "TV & Entertainment Units",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "72-inch wide solid sheesham entertainment credenza embellished with hand-embossed brass sheets and dual media shelves.",
+    description: "Command your home entertainment wall with this 72-inch solid sheesham TV unit. Intricate repoussé brass sheets adorn the cupboard doors, offering concealed storage for components and wires, while the expansive timber top comfortably supports ultra-wide television screens.",
+    images: [
+      "/furniture/TV unit/TV unit shisham wood brass design 72x24x16.png"
+    ],
+    material: "Solid Sheesham Wood & Embossed Brass",
+    dimensions: "72\" Length x 24\" Height x 16\" Depth",
+    feature: "Embossed Brass Door Panels",
+    featured: true,
+    isLivingHero: true,
   },
   {
-    id: "prod-008",
-    slug: "colonial-cane-dining-chairs-set",
-    name: "Colonial Cane Dining Chairs (Set of 2)",
-    sku: "COL-CHR-0108",
-    category: "chairs-seating",
-    categoryName: "Chairs & Seating",
-    collection: "heritage-collection",
-    collectionName: "Heritage Collection",
-    price: 46000,
-    priceFormatted: "₹46,000",
-    currency: "INR",
-    availability: "Available",
-    shortDescription: "Pair of colonial plantation dining chairs with curved crest rails and fine woven cane seating.",
-    description: "Evoking the refined proportions of Anglo-Indian salon seating, these chairs feature saber legs, gently curved back supports, and woven natural cane seats that offer breathable comfort for elevated dining settings.",
+    id: "tofiq-tv-02",
+    slug: "tv-unit-shisham-wood-tiles-brass-72",
+    name: "Artisan TV Credenza with Tiles & Brass Design (72\")",
+    sku: "TF-TV-002",
+    category: "tv-units",
+    categoryName: "TV & Entertainment Units",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "72-inch solid sheesham media sideboard featuring a curated combination of hand-painted tiles and polished brass accents.",
+    description: "A masterwork of mixed materials, this 72-inch TV console pairs rich sheesham timber with vibrant ceramic tile medallions and brass studding. Spacious internal shelving and dedicated wire cutouts ensure seamless modern functionality behind an artisan facade.",
     images: [
-      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/TV unit/TV unit shisham wood tiles brass design Size 72L H 24 D 16.png"
     ],
-    material: "Solid Rosewood & Natural Cane",
-    colour: "Warm Rich Walnut",
-    finish: "Hand-polished French Shellac",
-    dimensions: "37\" H x 21\" W x 22\" D (Each)",
-    weight: "8 kg each",
-    origin: "India",
-    condition: "Carefully restored joinery and freshly re-caned",
-    careInstructions: "Dust regularly. Use felt floor protectors under chair legs.",
-    featured: false,
-    isNewArrival: false,
-    createdAt: "2026-01-18",
+    material: "Solid Sheesham Wood, Ceramic Tiles & Brass",
+    dimensions: "72\" Length x 24\" Height x 16\" Depth",
+    feature: "Ceramic Tiles & Brass Trim",
+    featured: true,
+    isLivingHero: true,
   },
   {
-    id: "prod-009",
-    slug: "traditional-brass-cladded-chest",
-    name: "Traditional Brass-Cladded Chest (Damchiya)",
-    sku: "DAM-CST-0109",
-    category: "wooden-cabinets",
-    categoryName: "Wooden Cabinets & Almirahs",
-    collection: "royal-collection",
-    collectionName: "Royal Collection",
-    price: 112000,
-    priceFormatted: "₹1,12,000",
-    currency: "INR",
-    availability: "Reserved",
-    shortDescription: "Historic dowry chest with embossed repoussé brass sheets and hand-hammered iron studs.",
-    description: "A remarkable collector's piece historically given as bridal dowry furniture. Every surface is clad in floral and avian embossed brass sheeting over a massive timber foundation, standing upon carved zoomorphic feet.",
+    id: "tofiq-tv-03",
+    slug: "tv-unit-shisham-wood-carving-60",
+    name: "Carved Sheesham Wood Media Unit (60\")",
+    sku: "TF-TV-003",
+    category: "tv-units",
+    categoryName: "TV & Entertainment Units",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "60-inch solid sheesham TV unit adorned with delicate floral relief carvings across its storage fronts.",
+    description: "Designed for mid-to-large living rooms, this 60-inch console features hand-chiseled floral friezes across solid sheesham door faces. The natural wood grain is sealed with a protective matte coat that resists heat and daily wear while highlighting the rich grain.",
     images: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1200&q=80"
+      "/furniture/TV unit/Tv unit shisham wood Carving design Size 60x24x16.png"
     ],
-    material: "Solid Teak & Hand-embossed Brass Metalwork",
-    colour: "Antiqued Brass with Deep Teak Trim",
-    finish: "Aged Metal Patina",
-    dimensions: "36\" H x 44\" W x 26\" D",
-    weight: "56 kg",
-    origin: "Gujarat / Rajasthan Border",
-    condition: "Historical piece with original brass ornamentation intact",
-    careInstructions: "Wipe with a soft dry cloth. Avoid moisture on metal panels.",
+    material: "Solid Sheesham Wood",
+    dimensions: "60\" Length x 24\" Height x 16\" Depth",
+    feature: "Hand-Carved Relief Design",
     featured: false,
-    isNewArrival: false,
-    createdAt: "2026-01-08",
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-tv-04",
+    slug: "tv-unit-shisham-wood-tiles-brass-60",
+    name: "Sheesham Media Console with Tiles & Brass (60\")",
+    sku: "TF-TV-004",
+    category: "tv-units",
+    categoryName: "TV & Entertainment Units",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "60-inch low-profile entertainment unit featuring brass corners and ceramic tile paneling.",
+    description: "This 60-inch TV console brings character to contemporary spaces through hand-fitted brass straps and artistic tiles. Its 24-inch viewing height is optimized for ergonomic television viewing from any living room sofa.",
+    images: [
+      "/furniture/TV unit/TV unit shisham wood tiles brass 60x24x16.png"
+    ],
+    material: "Solid Sheesham Wood, Brass & Ceramic Tiles",
+    dimensions: "60\" Length x 24\" Height x 16\" Depth",
+    featured: false,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-tv-05",
+    slug: "tv-unit-shisham-wood-tiles-design-60",
+    name: "Sheesham Media Console with Ceramic Tiles (60\")",
+    sku: "TF-TV-005",
+    category: "tv-units",
+    categoryName: "TV & Entertainment Units",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "60-inch solid sheesham TV stand with colorful ceramic tile inserts and generous central media niches.",
+    description: "An elegant blend of wood and ceramics, this 60-inch unit provides dedicated open compartments for media streaming devices along with closed cabinets for organizing cables and accessories.",
+    images: [
+      "/furniture/TV unit/TV unit shisham wood tiles design 60x24x16.png"
+    ],
+    material: "Solid Sheesham Wood & Ceramic Tiles",
+    dimensions: "60\" Length x 24\" Height x 16\" Depth",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-tv-06",
+    slug: "tv-unit-tall-tiles-brass-design-60",
+    name: "Tall Sheesham TV Credenza with Tiles & Brass (60x36\")",
+    sku: "TF-TV-006",
+    category: "tv-units",
+    categoryName: "TV & Entertainment Units",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Stately 36-inch high sheesham TV credenza with ample storage capacity, decorative tiles, and brass embellishments.",
+    description: "Standing at a stately 36 inches high, this versatile entertainment credenza serves beautifully as a high-mounted TV base, dining room buffet, or living room storage centerpiece. Features deep internal cabinets and decorative brass medallions.",
+    images: [
+      "/furniture/TV unit/Tv unit tiles brass design shisham wood Size 60 inch length 36 inch height 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood, Brass & Ceramic Tiles",
+    dimensions: "60\" Length x 36\" Height x 16\" Depth",
+    featured: true,
+    isLivingHero: true,
+  },
+
+  // ==========================================
+  // CABINETS & SIDEBOARDS (9 Products)
+  // ==========================================
+  {
+    id: "tofiq-cab-01",
+    slug: "cabinets-brass-design-shisham-wood-78",
+    name: "Grand Sheesham Wood Cabinet with Brass Inlay (78\")",
+    sku: "TF-CAB-001",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "Magnificent 78-inch wide multi-door credenza hand-crafted in solid sheesham wood with brass relief detailing.",
+    description: "An extraordinary anchor for expansive living spaces and dining halls. Spanning 78 inches in width, this grand cabinet combines massive solid sheesham timbers with hand-beaten brass sheeting and forged hardware. Provides cavernous internal shelving behind four solid doors.",
+    images: [
+      "/furniture/Cabinet/Cabinets brass design Shisham wood Size 78 inch length 36 inch height 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood & Cast Brass",
+    dimensions: "78\" Length x 36\" Height x 16\" Depth",
+    feature: "Hand-Embossed Brass Design",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-cab-02",
+    slug: "cabinets-brass-design-shisham-wood-72",
+    name: "Deep Sheesham Wood Cabinet with Brass Work (72x18\")",
+    sku: "TF-CAB-002",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "Substantial 72-inch long sheesham sideboard with extra 18-inch depth and ornate brass facade ornamentation.",
+    description: "With its deep 18-inch profile and 72-inch width, this substantial sideboard accommodates large tableware, linens, or media components with ease. Hand-applied brass panels catch and reflect room lighting with warm golden highlights.",
+    images: [
+      "/furniture/Cabinet/Cabinets brass design shisham wood size 72 inch length 36 inch height 18 inch depth.jpeg"
+    ],
+    material: "Solid Sheesham Wood & Brass",
+    dimensions: "72\" Length x 36\" Height x 18\" Depth",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-cab-03",
+    slug: "cabinets-tiles-brass-design-shisham-wood-72",
+    name: "Sheesham Credenza with Tiles & Brass Work (72x39\")",
+    sku: "TF-CAB-003",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "39-inch tall statement credenza in solid sheesham wood featuring colorful tile insets and antiqued brass studs.",
+    description: "Crafted at a commanding 39-inch height, this 72-inch long credenza makes an impressive statement in living spaces. Hand-painted ceramic tiles provide delicate color contrast against the dark honey wood grain, reinforced with brass strapping.",
+    images: [
+      "/furniture/Cabinet/Cabinets tiles brass design shisham wood Size 72 inch length 39 inch height 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood, Ceramic Tiles & Brass",
+    dimensions: "72\" Length x 39\" Height x 16\" Depth",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-cab-04",
+    slug: "cabinets-brass-design-shisham-wood-60",
+    name: "Sheesham Wood Storage Cabinet with Brass Inlay (60\")",
+    sku: "TF-CAB-004",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "Versatile 60-inch solid sheesham storage cabinet featuring geometric brass inlays and hand-rubbed timber finish.",
+    description: "A balanced 60-inch sideboard that fits effortlessly into mid-size dining rooms and living spaces. The solid sheesham woodwork is complemented by geometric brass metalwork, offering both hidden storage and a refined display surface.",
+    images: [
+      "/furniture/Cabinet/Cabinets brass design shisham wood Size 60 inch length 36 inch height 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood & Brass",
+    dimensions: "60\" Length x 36\" Height x 16\" Depth",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cab-05",
+    slug: "cabinets-tiles-brass-shisham-wood-60",
+    name: "Sheesham Cabinet with Tiles & Brass Medallions (60\")",
+    sku: "TF-CAB-005",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "60-inch credenza combining solid sheesham wood, hand-painted ceramic tiles, and decorative brass hardware.",
+    description: "Four panel doors embellished with floral ceramic tiles and hand-hammered brass fittings open to reveal spacious double-tier storage compartments, combining utilitarian capacity with heritage aesthetic warmth.",
+    images: [
+      "/furniture/Cabinet/Cabinets tiles brass shisham wood Size 60 inch length 36 inch height 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood, Brass & Ceramic Tiles",
+    dimensions: "60\" Length x 36\" Height x 16\" Depth",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cab-06",
+    slug: "cabinets-carving-cane-door-shisham-wood-55",
+    name: "Carved Sheesham Cabinet with Natural Cane Doors (55\")",
+    sku: "TF-CAB-006",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "55-inch transitional cabinet featuring woven natural cane door panels, floral carved borders, and solid sheesham frame.",
+    description: "A celebration of texture and natural materials, this 55-inch sideboard pairs solid sheesham wood carving with breathable, hand-woven octagonal cane doors. Its airy, organic aesthetic bridges contemporary minimalism with vintage Indian craftsmanship.",
+    images: [
+      "/furniture/Cabinet/Cabinets carving can door shisham wood Size 55 inch length 36 inch height 15 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood & Woven Natural Cane",
+    dimensions: "55\" Length x 36\" Height x 15\" Depth",
+    feature: "Natural Cane Woven Doors",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-cab-07",
+    slug: "cabinets-tiles-design-41",
+    name: "Artisan Tile-Inset Sheesham Cabinet (41\")",
+    sku: "TF-CAB-007",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "41-inch compact storage cabinet with decorative ceramic tiles, ideal for entryways, dining nooks, or bedrooms.",
+    description: "Compact yet visually captivating, this 41-inch twin-door cabinet provides generous storage for smaller living rooms or entrance hallways. Ceramic tile inserts lend artistic charm to the solid sheesham frame.",
+    images: [
+      "/furniture/Cabinet/Cabinets tiles design Size 41 inch length 36 inch height 16 inch depth.png"
+    ],
+    dimensions: "41\" Length x 36\" Height x 16\" Depth",
+    feature: "Ceramic Tile Accent Doors",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cab-08",
+    slug: "cabinets-tiles-design-39",
+    name: "Artisan Tile-Inset Accent Cabinet (39\")",
+    sku: "TF-CAB-008",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "39-inch compact sideboard with hand-fitted tile fronts and solid wood construction.",
+    description: "Proportioned for space-conscious apartments or stylish hallway storage, this 39-inch unit offers full functional utility with artisan hand-painted tile door inserts.",
+    images: [
+      "/furniture/Cabinet/Cabinets tiles design Size 39 inch length 36 inch height 16 inch depth.png"
+    ],
+    dimensions: "39\" Length x 36\" Height x 16\" Depth",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cab-09",
+    slug: "heritage-carved-wooden-almirah-showcase",
+    name: "Heritage Double-Door Carved Wooden Armoire",
+    sku: "TF-CAB-009",
+    category: "cabinets",
+    categoryName: "Cabinets & Sideboards",
+    room: "living",
+    collection: "brass-inlaid",
+    collectionName: "Brass Inlaid & Tile Artisan Series",
+    shortDescription: "Stately double-door carved timber cabinet with authentic brass ironmongery and architectural pediment.",
+    description: "An authentic architectural centerpiece sculpted from seasoned solid timber. Dual carved doors open to spacious shelved storage, anchored by solid plinth feet and aged metal latch hardware.",
+    images: [
+      "/furniture/Cabinet/IMG-20261123-WA0007.jpg.jpeg"
+    ],
+    material: "Solid Timber & Brass Hardware",
+    featured: false,
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // CONSOLE TABLES (2 Products)
+  // ==========================================
+  {
+    id: "tofiq-con-01",
+    slug: "consol-table-brass-design-shisham-wood-60",
+    name: "Sheesham Wood Console Table with Brass Inlay (60\")",
+    sku: "TF-CON-001",
+    category: "console-tables",
+    categoryName: "Console & Accent Tables",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "60-inch slender solid sheesham entryway console table adorned with brass inlay work and tapered legs.",
+    description: "A refined welcome for your entryway, hallway, or living room sofa vignette. This 60-inch console table features solid sheesham woodwork ornamented with delicate brass sheet inlays and tapered legs, offering an elegant surface for art pieces, lamps, and decorative mirrors.",
+    images: [
+      "/furniture/Consol table/Consol table brass design Shisham wood Size 60 inch length 30 inch height 20 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood & Brass",
+    dimensions: "60\" Length x 30\" Height x 20\" Depth",
+    feature: "Brass Inlay & Tapered Legs",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-con-02",
+    slug: "rustic-carved-console-table",
+    name: "Heritage Carved Accent Console Table",
+    sku: "TF-CON-002",
+    category: "console-tables",
+    categoryName: "Console & Accent Tables",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Hand-hewn solid timber console table with carved apron and warm distressed natural patina.",
+    description: "Built with structural mortise-and-tenon joins, this accent console table brings historic architectural warmth to living rooms and entrance galleries. Pairs perfectly beneath large decorative mirrors or wall tapestries.",
+    images: [
+      "/furniture/Consol table/1795873538199.png"
+    ],
+    material: "Solid Timber",
+    featured: false,
+    isLivingHero: true,
+  },
+
+  // ==========================================
+  // ROYAL JHULAS & SWINGS (2 Products)
+  // ==========================================
+  {
+    id: "tofiq-jhu-01",
+    slug: "maharaja-jhula-shisham-wood-full-carving",
+    name: "Maharaja Royal Sheesham Jhula with Full Carving (94\")",
+    sku: "TF-JHU-001",
+    category: "jhulas",
+    categoryName: "Jhulas & Royal Swings",
+    room: "living",
+    collection: "royal-swings",
+    collectionName: "Royal Maharaja Swings",
+    shortDescription: "Monumental 94-inch freestanding royal indoor swing in solid sheesham wood with elaborate full relief carvings and heavy brass chains.",
+    description: "The crown jewel of Indian interior luxury. Spanning 94 inches in length and standing 87 inches high, this Maharaja Jhula is fully hand-chiseled from dense sheesham timbers with peacocks, floral vines, and architectural architraves. Suspended on heavy solid cast-brass link chains with peacock hooks, it brings regal serenity and tactile wonder to your main living hall.",
+    images: [
+      "/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png"
+    ],
+    material: "Solid Sheesham Wood & Cast Solid Brass Chains",
+    dimensions: "94\" Length x 46\" Depth x 87\" Height",
+    feature: "Full Relief Carving & Brass Chains",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-jhu-02",
+    slug: "jhula-shisham-wood-carving-brass-chain-65",
+    name: "Carved Sheesham Wood Indoor Jhula with Brass Chains (65\")",
+    sku: "TF-JHU-002",
+    category: "jhulas",
+    categoryName: "Jhulas & Royal Swings",
+    room: "living",
+    collection: "royal-swings",
+    collectionName: "Royal Maharaja Swings",
+    shortDescription: "65-inch indoor swing in solid sheesham wood featuring hand-carved floral crestings and polished brass suspension links.",
+    description: "A beautifully proportioned 65-inch swing tailored for living room lounges, covered verandas, or formal sitting rooms. Carved sheesham timber side pillars and contoured swing plank support restful lounging, complemented by gleaming brass chain links.",
+    images: [
+      "/furniture/Jhula/Jhula shisham wood carving design brass chain Size 65 inch length 36 inch depth 60 inch height.png"
+    ],
+    material: "Solid Sheesham Wood & Solid Brass Chains",
+    dimensions: "65\" Length x 36\" Depth x 60\" Height",
+    feature: "Hand-Carved & Brass Suspension",
+    featured: true,
+    isLivingHero: true,
+  },
+
+  // ==========================================
+  // BEDS & BEDROOM SUITES (2 Products)
+  // ==========================================
+  {
+    id: "tofiq-bed-01",
+    slug: "bed-king-size-hydraulic-storage-72x78",
+    name: "King Size Hydraulic Storage Bed in Solid Timber (72x78\")",
+    sku: "TF-BED-001",
+    category: "beds",
+    categoryName: "Beds & Bedroom Suites",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "Commanding 72x78 king-size wooden bed with integrated effortless hydraulic lift storage and robust solid frame.",
+    description: "Transform your master bedroom into a luxurious sanctuary. This 72x78 king-size bed combines architectural solid wood presence with effortless heavy-duty hydraulic lift storage, offering dust-free space for bedding and seasonal duvets beneath a smooth, noise-free platform.",
+    images: [
+      "/furniture/Bed/Bed king size hydraulic Size 72x78.png"
+    ],
+    material: "Solid Wood & Heavy-Duty Hydraulic Mechanism",
+    dimensions: "72\" Width x 78\" Length (King Size)",
+    size: "King Size (72x78)",
+    feature: "Easy-Lift Hydraulic Storage",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-bed-02",
+    slug: "bed-king-size-shisham-wood-72x78",
+    name: "Solid Sheesham Wood King Size Bed (72x78\")",
+    sku: "TF-BED-002",
+    category: "beds",
+    categoryName: "Beds & Bedroom Suites",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "72x78 king-size bed crafted in dense solid sheesham wood highlighting organic timber grains and solid headboard.",
+    description: "Built for lifetime durability and restful calm, this 72x78 king-size bed highlights the natural, flowing grain patterns of genuine sheesham timber. Hand-rubbed organic sealant protects the wood while highlighting warm caramel and walnut tones.",
+    images: [
+      "/furniture/Bed/Bed king size shisham wood Size 72x78.jpeg"
+    ],
+    material: "Solid Sheesham Wood",
+    dimensions: "72\" Width x 78\" Length (King Size)",
+    size: "King Size (72x78)",
+    featured: true,
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // WARDROBES & ALMIRAHS (4 Products)
+  // ==========================================
+  {
+    id: "tofiq-war-01",
+    slug: "wardrobe-shisham-wood-72x36x16",
+    name: "Solid Wood Double-Door Wardrobe (72x36x16\")",
+    sku: "TF-WAR-001",
+    category: "wardrobes",
+    categoryName: "Wardrobes & Almirahs",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "72-inch tall solid wood armoire with twin panel doors, full-length hanging rod, and internal organizational shelves.",
+    description: "An essential bedroom companion built from solid seasoned timber. Standing 72 inches tall, this double-door wardrobe provides hanging space for formal wear alongside sturdy wooden shelves for folded apparel, secured with traditional brass latching.",
+    images: [
+      "/furniture/Wardrobe/Wardrobe 72 inch height 36 inch length 16 inch depth.png"
+    ],
+    dimensions: "36\" Length x 72\" Height x 16\" Depth",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-war-02",
+    slug: "heritage-carved-wooden-wardrobe-tall",
+    name: "Heritage Carved Double-Door Armoire",
+    sku: "TF-WAR-002",
+    category: "wardrobes",
+    categoryName: "Wardrobes & Almirahs",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "Stately wooden almirah featuring traditional carved door frames and deep internal storage capacity.",
+    description: "Crafted with time-honored joinery, this grand armoire brings architectural character to bedroom retreats. Deep shelves and thick solid wood door panels ensure reliable service for generations.",
+    images: [
+      "/furniture/Wardrobe/1000662203.png"
+    ],
+    material: "Solid Hardwood",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-war-03",
+    slug: "traditional-timber-bedroom-almirah-01",
+    name: "Classic Solid Timber Bedroom Almirah",
+    sku: "TF-WAR-003",
+    category: "wardrobes",
+    categoryName: "Wardrobes & Almirahs",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "Tall bedroom wardrobe with natural wood grain, chamfered corner moldings, and brass pull rings.",
+    description: "A functional and aesthetic centerpiece for bedroom suites, offering ample vertical hanging space and lower shelving enclosed behind handsome solid timber doors.",
+    images: [
+      "/furniture/Wardrobe/1795798368799.png"
+    ],
+    material: "Solid Timber",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-war-04",
+    slug: "traditional-timber-bedroom-almirah-02",
+    name: "Artisan Bedroom Storage Wardrobe",
+    sku: "TF-WAR-004",
+    category: "wardrobes",
+    categoryName: "Wardrobes & Almirahs",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "Spacious wooden wardrobe featuring clean architectural paneling and handcrafted latch hardware.",
+    description: "Built from dense, seasoned solid timber, this wardrobe combines timeless proportion with dust-proof interior shelving and smooth door operation.",
+    images: [
+      "/furniture/Wardrobe/1795798583847.png"
+    ],
+    material: "Solid Timber",
+    featured: false,
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // CROCKERY & DINING DISPLAY UNITS (4 Products)
+  // ==========================================
+  {
+    id: "tofiq-cro-01",
+    slug: "crockery-unit-brass-design-teak-wood-72",
+    name: "Solid Teak Crockery Display Unit with Brass Work (72\")",
+    sku: "TF-CRO-001",
+    category: "crockery-units",
+    categoryName: "Crockery & Dining Displays",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "72-inch tall solid teakwood dining showcase featuring glazed upper glass doors, brass inlays, and lower storage cabinets.",
+    description: "Elevate your dining room with this magnificent 72-inch tall solid teakwood crockery unit. Glass-fronted upper vitrine doors allow cherished china and glassware to shine under ambient light, while lower solid cabinets with brass repoussé artwork store serving platters and silverware out of sight.",
+    images: [
+      "/furniture/Crockery unit/Crockery unit brass design Teak wood Size 72 inch height 36 inch length 16 inch depth.png"
+    ],
+    material: "Solid Teak Wood, Glass & Brass",
+    dimensions: "36\" Length x 72\" Height x 16\" Depth",
+    feature: "Glass Display & Brass Artwork",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cro-02",
+    slug: "crockery-unit-shisham-wood-tiles-brass-72",
+    name: "Sheesham Crockery Unit with Tiles & Brass Design (72\")",
+    sku: "TF-CRO-002",
+    category: "crockery-units",
+    categoryName: "Crockery & Dining Displays",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "72-inch solid sheesham dining vitrine with glazed upper shelves, hand-painted tiles, and brass medallions.",
+    description: "A striking dining room vitrine combining solid sheesham wood, hand-painted ceramic tile accents, and brass studded trim. Multi-tier internal shelves support substantial dinner sets with poise.",
+    images: [
+      "/furniture/Crockery unit/Crockery unit shisham wood tiles brass design Size 72 inch height 36 inch length 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood, Glass, Tiles & Brass",
+    dimensions: "36\" Length x 72\" Height x 16\" Depth",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cro-03",
+    slug: "crockery-unit-shisham-wood-72x36x16",
+    name: "Solid Sheesham Wood Crockery Almirah (72\")",
+    sku: "TF-CRO-003",
+    category: "crockery-units",
+    categoryName: "Crockery & Dining Displays",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "72-inch solid sheesham dining almirah with traditional frame-and-panel doors and deep wooden shelving.",
+    description: "Crafted specifically for the protection and presentation of family heirlooms and everyday dining essentials. The rich wood grain of solid sheesham brings warmth and organic luxury to any dining hall.",
+    images: [
+      "/furniture/Crockery unit/Crockery unit shisham wood Size 72 inch height 36 inch length 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood",
+    dimensions: "36\" Length x 72\" Height x 16\" Depth",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-cro-04",
+    slug: "crockery-unit-shisham-wood-classic",
+    name: "Classic Sheesham Wood Crockery Showcase",
+    sku: "TF-CRO-004",
+    category: "crockery-units",
+    categoryName: "Crockery & Dining Displays",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "Elegant sheesham wood display cabinet with dual glass-paneled doors and traditional wood latching.",
+    description: "Providing versatile display and storage, this sheesham crockery cabinet fits gracefully into open-plan kitchens, breakfast nooks, or formal dining spaces.",
+    images: [
+      "/furniture/Crockery unit/Crockery unit shisham wood.png"
+    ],
+    material: "Solid Sheesham Wood & Glass",
+    featured: false,
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // HOME MANDIRS & SACRED SPACES (3 Products)
+  // ==========================================
+  {
+    id: "tofiq-man-01",
+    slug: "mandir-tiles-brass-design-shisham-wood-72",
+    name: "Sheesham Wood Home Mandir with Tiles & Brass (72\")",
+    sku: "TF-MAN-001",
+    category: "mandirs",
+    categoryName: "Home Mandirs & Sacred Spaces",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "72-inch tall devotional sanctuary in solid sheesham wood featuring temple arch, painted tile inlays, and brass accents.",
+    description: "Create an inspiring prayer sanctuary at home. Standing 72 inches tall, this solid sheesham mandir features a traditional temple shikhar crest, intricate wooden carving, decorative ceramic tile backsplashes, and solid brass bells and fittings. Lower drawers and cabinets keep puja accessories organized.",
+    images: [
+      "/furniture/Mandir/Mandir tiles brass design Shisham wood Size 72 inch height 36 inch length 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood, Ceramic Tiles & Brass",
+    dimensions: "36\" Length x 72\" Height x 16\" Depth",
+    feature: "Temple Shikhar & Brass Bells",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-man-02",
+    slug: "mandir-carving-design-shisham-wood-72",
+    name: "Carved Sheesham Wood Home Temple Mandir (72\")",
+    sku: "TF-MAN-002",
+    category: "mandirs",
+    categoryName: "Home Mandirs & Sacred Spaces",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "72-inch hand-carved sheesham mandir with ornate floral pillar pillars, dome crest, and pull-out prasad tray.",
+    description: "Every surface of this 72-inch prayer mandir is hand-carved by traditional temple artisans. Solid sheesham pillars support an ornate dome cresting, accompanied by a spacious sanctum and smooth pull-out prasad tray for devotional rituals.",
+    images: [
+      "/furniture/Mandir/Mandir carving design shisham wood Size 72 inch height 36 inch length 16 inch depth.png"
+    ],
+    material: "Solid Sheesham Wood",
+    dimensions: "36\" Length x 72\" Height x 16\" Depth",
+    feature: "Full Temple Relief Carving",
+    featured: false,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-man-03",
+    slug: "mandir-brass-carving-design-shisham-wood",
+    name: "Artisan Mandir with Brass Work & Carved Sheesham",
+    sku: "TF-MAN-003",
+    category: "mandirs",
+    categoryName: "Home Mandirs & Sacred Spaces",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Compact prayer mandir in solid sheesham wood with polished brass sheet inlays and auspicious carvings.",
+    description: "A compact home temple suited for apartments or dedicated prayer rooms. Shimmering brass embellishments complement the deep warm grain of carved sheesham wood.",
+    images: [
+      "/furniture/Mandir/Mandir brass carving design shisham wood.png"
+    ],
+    material: "Solid Sheesham Wood & Brass",
+    featured: false,
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // MIRRORS & WALL DECOR (1 Product)
+  // ==========================================
+  {
+    id: "tofiq-mir-01",
+    slug: "architectural-carved-wooden-mirror-frame",
+    name: "Architectural Carved Solid Timber Mirror Frame",
+    sku: "TF-MIR-001",
+    category: "mirrors",
+    categoryName: "Mirrors & Architectural Decor",
+    room: "decor",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Monumental hand-carved solid timber wall mirror frame inspired by traditional haveli architectural archways.",
+    description: "Bring depth, reflective light, and historic presence to your living room, hallway, or entryway. This substantial mirror frame is hand-sculpted from dense solid timber with deep floral relief molding and fitted with high-clarity beveled mirror glass.",
+    images: [
+      "/furniture/Mirror/Mirror frame.png"
+    ],
+    material: "Solid Hardwood & Mirror Glass",
+    feature: "Haveli Archway Molding",
+    featured: true,
+    isLivingHero: false,
   },
 ];
 
+// Helper Selectors
 export const getFeaturedProducts = (): Product[] => {
   return products.filter((p) => p.featured);
+};
+
+export const getLivingRoomProducts = (): Product[] => {
+  return products.filter((p) => p.room === "living");
+};
+
+export const getBedroomProducts = (): Product[] => {
+  return products.filter((p) => p.room === "bedroom");
+};
+
+export const getDiningProducts = (): Product[] => {
+  return products.filter((p) => p.room === "dining");
 };
 
 export const getProductBySlug = (slug: string): Product | undefined => {

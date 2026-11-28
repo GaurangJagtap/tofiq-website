@@ -2,59 +2,131 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
+  room: "living" | "bedroom" | "dining" | "decor" | "all";
+  tagline: string;
   description: string;
   image: string;
-  itemCount?: number;
+  itemCount: number;
   featured?: boolean;
 }
 
 export const categories: Category[] = [
   {
-    id: "antique-furniture",
-    name: "Antique Furniture",
-    slug: "antique-furniture",
-    description: "Centuries-inspired statement cabinets, grand sideboards, and restored heritage wood furnishings.",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1000&q=80",
+    id: "sofas",
+    name: "Sofas & Seating",
+    slug: "sofas",
+    room: "living",
+    tagline: "The Anchor of Your Living Room",
+    description: "Hand-carved sheesham wood sofas, brass tile insets, Roman daybeds, and plush 3+2 seating suites designed for commanding living rooms.",
+    image: "/furniture/Sofa/gemini-2.5-flash-image_Create_a_premium_photorealistic_interior_lifestyle_photograph_featuring_this_tra-0.jpg.jpeg",
+    itemCount: 7,
     featured: true,
   },
   {
-    id: "wooden-cabinets",
-    name: "Wooden Cabinets & Almirahs",
-    slug: "wooden-cabinets",
-    description: "Hand-carved teak and rosewood storage units, vintage armoires, and display dressers.",
-    image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1000&q=80",
+    id: "tv-units",
+    name: "TV & Entertainment Units",
+    slug: "tv-units",
+    room: "living",
+    tagline: "Architectural Media Consoles",
+    description: "Solid sheesham entertainment credenzas featuring intricate hand-carved panels, ceramic tile inlays, and antiqued brass drawer hardware.",
+    image: "/furniture/TV unit/TV unit shisham wood brass design 72x24x16.png",
+    itemCount: 6,
     featured: true,
   },
   {
-    id: "chairs-seating",
-    name: "Chairs & Seating",
-    slug: "chairs-seating",
-    description: "Vintage colonial armchairs, antique throne chairs, handcrafted daybeds, and heritage benches.",
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1000&q=80",
+    id: "cabinets",
+    name: "Cabinets & Sideboards",
+    slug: "cabinets",
+    room: "living",
+    tagline: "Heritage Storage Centerpieces",
+    description: "Magnificent solid wood credenzas, cane-front cupboards, and brass-embellished storage units in versatile 39\" to 78\" proportions.",
+    image: "/furniture/Cabinet/Cabinets brass design Shisham wood Size 78 inch length 36 inch height 16 inch depth.png",
+    itemCount: 9,
     featured: true,
   },
   {
-    id: "heritage-doors",
-    name: "Heritage Doors & Archways",
-    slug: "heritage-doors",
-    description: "Authentic carved haveli doors, antique brass-studded entrances, and architectural salvage.",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=80",
+    id: "console-tables",
+    name: "Console & Accent Tables",
+    slug: "console-tables",
+    room: "living",
+    tagline: "Entryway & Living Accents",
+    description: "Slender solid sheesham console tables with brass ornamentation, designed to elevate foyers, hallways, and living room vignettes.",
+    image: "/furniture/Consol table/Consol table brass design Shisham wood Size 60 inch length 30 inch height 20 inch depth.png",
+    itemCount: 2,
     featured: true,
   },
   {
-    id: "home-decor",
-    name: "Home Decor & Objects",
-    slug: "home-decor",
-    description: "Traditional stone urulis, vintage brass planters, hand-beaten vessels, and decorative centerpieces.",
-    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=80",
+    id: "jhulas",
+    name: "Jhulas & Royal Swings",
+    slug: "jhulas",
+    room: "living",
+    tagline: "Grand Rajasthani Courtyard Luxury",
+    description: "Regal sheesham wood indoor swings with full artisan hand-carvings and heavy solid brass suspension chains.",
+    image: "/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png",
+    itemCount: 2,
     featured: true,
   },
   {
-    id: "tables-desks",
-    name: "Antique Tables & Desks",
-    slug: "tables-desks",
-    description: "Rustic reclaimed wood coffee tables, antique dining tables, and writing desks with iron accents.",
-    image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?auto=format&fit=crop&w=1000&q=80",
+    id: "beds",
+    name: "Beds & Bedroom Suites",
+    slug: "beds",
+    room: "bedroom",
+    tagline: "Sanctuary of Restful Luxury",
+    description: "Commanding 72x78 king-size solid sheesham wood beds featuring integrated hydraulic lift storage and hand-rubbed timber finishes.",
+    image: "/furniture/Bed/Bed king size hydraulic Size 72x78.png",
+    itemCount: 2,
     featured: true,
+  },
+  {
+    id: "wardrobes",
+    name: "Wardrobes & Almirahs",
+    slug: "wardrobes",
+    room: "bedroom",
+    tagline: "Grand Architectural Armoires",
+    description: "Substantial 72-inch tall solid wood armoires with traditional joint construction, hanging rails, and internal drawers.",
+    image: "/furniture/Wardrobe/Wardrobe 72 inch height 36 inch length 16 inch depth.png",
+    itemCount: 4,
+    featured: true,
+  },
+  {
+    id: "crockery-units",
+    name: "Crockery & Dining Displays",
+    slug: "crockery-units",
+    room: "dining",
+    tagline: "Curated Dining Showcases",
+    description: "Tall glass and wood display units crafted in teak and sheesham wood with brass inlays, honoring heirloom dining collections.",
+    image: "/furniture/Crockery unit/Crockery unit brass design Teak wood Size 72 inch height 36 inch length 16 inch depth.png",
+    itemCount: 4,
+    featured: true,
+  },
+  {
+    id: "mandirs",
+    name: "Home Mandirs & Sacred Spaces",
+    slug: "mandirs",
+    room: "living",
+    tagline: "Devotional Craftsmanship",
+    description: "Sacred prayer sanctuaries sculpted in solid sheesham wood with relief carvings, bell-brass accents, and ceremonial storage drawers.",
+    image: "/furniture/Mandir/Mandir tiles brass design Shisham wood Size 72 inch height 36 inch length 16 inch depth.png",
+    itemCount: 3,
+    featured: true,
+  },
+  {
+    id: "mirrors",
+    name: "Mirrors & Architectural Decor",
+    slug: "mirrors",
+    room: "decor",
+    tagline: "Reflective Focal Points",
+    description: "Substantial carved timber mirror frames with vintage haveli moldings, adding light, depth, and character to any wall.",
+    image: "/furniture/Mirror/Mirror frame.png",
+    itemCount: 1,
+    featured: false,
   },
 ];
+
+export const getCategoryBySlug = (slug: string): Category | undefined => {
+  return categories.find((c) => c.slug === slug);
+};
+
+export const getCategoriesByRoom = (room: "living" | "bedroom" | "dining" | "decor"): Category[] => {
+  return categories.filter((c) => c.room === room);
+};

@@ -1,22 +1,22 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import { categories } from "../data/categories";
+import { getCategoryBySlug, categories } from "../data/categories";
 import { products } from "../data/products";
 import { ProductCard } from "../components/product/ProductCard";
 
 export const CategoryPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
 
-  const currentCategory = categories.find((c) => c.slug === slug);
+  const currentCategory = getCategoryBySlug(slug || "");
   const categoryProducts = products.filter((p) => p.category === slug);
 
   if (!currentCategory) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-semibold text-[#383631]">Category Not Found</h1>
+        <h1 className="font-serif text-3xl font-bold text-[#383631]">Category Not Found</h1>
         <p className="text-xs text-[#75695D] mt-2">The selected furniture collection could not be located.</p>
-        <Link to="/shop" className="mt-6 inline-block px-6 py-2 bg-[#383631] text-white text-xs font-semibold uppercase">
-          Back to Catalogue
+        <Link to="/shop" className="mt-6 inline-block px-6 py-2.5 bg-[#383631] text-white text-xs font-bold uppercase">
+          Back to All Furniture
         </Link>
       </div>
     );
@@ -31,45 +31,56 @@ export const CategoryPage: React.FC = () => {
           <span>/</span>
           <Link to="/shop" className="hover:text-[#383631]">Catalogue</Link>
           <span>/</span>
-          <span className="text-[#383631] font-medium">{currentCategory.name}</span>
+          <span className="text-[#383631] font-bold">{currentCategory.name}</span>
         </nav>
 
         {/* Hero Banner for Category */}
-        <div className="relative aspect-16/6 min-h-[220px] max-h-[360px] w-full overflow-hidden mb-12 border border-[#B5A695]/30 bg-[#EAE7E0]">
-          <img
-            src={currentCategory.image}
-            alt={currentCategory.name}
-            className="w-full h-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-[#383631]/50 flex items-center">
-            <div className="px-6 sm:px-12 max-w-2xl text-white">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#B5A695]">
-                Curated Collection
-              </span>
-              <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-white mt-1">
-                {currentCategory.name}
-              </h1>
-              <p className="text-xs sm:text-sm text-[#EAE7E0] mt-2 font-light leading-relaxed">
-                {currentCategory.description}
-              </p>
-            </div>
+        <div className="relative aspect-16/5 min-h-[200px] max-h-[320px] w-full overflow-hidden mb-12 border border-[#B5A695]/30 bg-[#FAF9F5] p-4 flex items-center justify-between">
+          <div className="max-w-xl z-10 p-4 sm:p-8">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D]">
+              TOFIQ SHOWROOM COLLECTION
+            </span>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#383631] mt-1">
+              {currentCategory.name}
+            </h1>
+            <p className="text-xs sm:text-sm text-[#75695D] mt-2 font-normal leading-relaxed">
+              {currentCategory.description}
+            </p>
+          </div>
+
+          <div className="hidden md:block w-72 h-full overflow-hidden bg-white p-2 border border-[#B5A695]/30 shadow-xs">
+            <img
+              src={currentCategory.image}
+              alt={currentCategory.name}
+              className="w-full h-full object-contain"
+            />
+          </div>
+        </div>
+
+        {/* Filter / Category Count Bar */}
+        <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#B5A695]/30">
+          <p className="text-xs text-[#75695D]">
+            Displaying <strong className="text-[#383631] font-bold">{categoryProducts.length}</strong> handcrafted designs
+          </p>
+          <div className="flex items-center space-x-3 text-xs">
+            <span className="text-[#75695D] hidden sm:inline">Other Collections:</span>
+            {categories.filter((c) => c.slug !== currentCategory.slug).slice(0, 4).map((c) => (
+              <Link
+                key={c.id}
+                to={`/category/${c.slug}`}
+                className="hover:text-[#383631] text-[#75695D] underline font-medium"
+              >
+                {c.name}
+              </Link>
+            ))}
           </div>
         </div>
 
         {/* Products Grid */}
-        <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#B5A695]/20">
-          <p className="text-xs text-[#75695D]">
-            Displaying <strong className="text-[#383631]">{categoryProducts.length}</strong> items in this category
-          </p>
-          <Link to="/shop" className="text-xs font-semibold text-[#383631] hover:text-[#B5A695] uppercase tracking-wider">
-            View All Categories &rarr;
-          </Link>
-        </div>
-
         {categoryProducts.length === 0 ? (
           <div className="bg-[#FFFFFF] p-12 text-center border border-[#B5A695]/30">
-            <p className="text-sm font-medium text-[#383631]">New acquisitions in progress for this category.</p>
-            <p className="text-xs text-[#75695D] mt-1">Check back shortly or enquire with us directly for unlisted showroom items.</p>
+            <p className="font-serif text-lg font-bold text-[#383631]">New acquisitions in progress for this category.</p>
+            <p className="text-xs text-[#75695D] mt-1">Please enquire with our showroom team directly for custom orders or upcoming designs.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">

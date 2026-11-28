@@ -1,6 +1,6 @@
 /**
- * Central Configuration for Website Brand, Contact, & Social Details.
- * Update client business details here and they will automatically reflect across all pages.
+ * Central Configuration for TOFIQ FURNITURE.
+ * Inspired by premium showroom experiences (Ashley Furniture style navigation & presentation).
  */
 export interface SiteConfig {
   brandName: string;
@@ -8,20 +8,20 @@ export interface SiteConfig {
   brandDescription: string;
   announcementText: string;
   
-  // Contact Info (Leaves empty string or undefined if not yet supplied)
+  // Contact Info
   phoneNumber: string;
   phoneDisplay: string;
-  whatsappNumber: string; // E.g. "919876543210" with country code, no + or spaces
+  whatsappNumber: string; // E.g. "919820000000"
   whatsappDefaultMessage: string;
   email: string;
   shopAddress: string;
   businessHours: string;
   
   // Maps Integration
-  googleMapsEmbedUrl: string; // Full embed iframe URL
-  googleMapsDirectionsUrl: string; // Direct link for directions
+  googleMapsEmbedUrl: string;
+  googleMapsDirectionsUrl: string;
   
-  // Social Media Links (leave empty to automatically hide corresponding icon)
+  // Social Media Links
   instagramUrl: string;
   facebookUrl: string;
   pinterestUrl: string;
@@ -32,23 +32,23 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  brandName: "[BRAND_NAME]",
-  brandTagline: "Curated Antique & Vintage Furniture",
-  brandDescription: "Distinguished antique furniture, architectural artifacts, and handcrafted vintage wooden treasures curated for modern luxury living.",
-  announcementText: "Discover Our Latest Collection | Explore Timeless Furniture",
+  brandName: "TOFIQ FURNITURE",
+  brandTagline: "Artisan Woodcraft & Contemporary Luxury Showroom",
+  brandDescription: "Experience bespoke solid wood living room collections, handcrafted brass-inlaid cabinets, royal maharaja jhulas, and sanctuary bedroom furniture curated for elevated modern homes.",
+  announcementText: "Complimentary Showroom Design Consultation & White-Glove Regional Delivery",
 
-  // Business Contact Details (Configurable placeholders)
+  // Business Contact Details
   phoneNumber: "+91 98200 00000",
   phoneDisplay: "+91 98200 00000",
-  whatsappNumber: "919820000000", // Update with actual owner WhatsApp number
-  whatsappDefaultMessage: "Hello! I visited your website and would like to enquire about your furniture collection. Could you please share more details?",
-  email: "info@brandfurniture.com",
-  shopAddress: "Showroom No. 12, Heritage Art & Furniture District, Near Antique Square",
-  businessHours: "Monday – Saturday: 10:30 AM – 7:30 PM | Sunday: By Appointment",
+  whatsappNumber: "919820000000",
+  whatsappDefaultMessage: "Hello TOFIQ Furniture! I am browsing your showroom collection online and would like to enquire about furniture availability and custom orders.",
+  email: "concierge@tofiqfurniture.com",
+  shopAddress: "TOFIQ Furniture Showroom, Heritage Woodcraft Boulevard, Furniture Design District",
+  businessHours: "Monday – Saturday: 10:00 AM – 8:00 PM | Sunday: 11:00 AM – 7:00 PM",
 
-  // Google Maps (When ready, supply real embed URL or leave placeholder)
-  googleMapsEmbedUrl: "", // e.g. "https://www.google.com/maps/embed?pb=..."
-  googleMapsDirectionsUrl: "", // If empty, auto-generates from shopAddress
+  // Google Maps
+  googleMapsEmbedUrl: "",
+  googleMapsDirectionsUrl: "",
 
   // Social Channels
   instagramUrl: "https://instagram.com",
@@ -68,12 +68,11 @@ export const getWhatsAppLink = (customMessage?: string, productUrl?: string): st
     return "#";
   }
 
-  // Sanitize number: only digits
   const cleanNumber = siteConfig.whatsappNumber.replace(/[^0-9]/g, "");
 
   let text = customMessage || siteConfig.whatsappDefaultMessage;
   if (productUrl) {
-    text += `\nReference Link: ${productUrl}`;
+    text += `\nProduct Link: ${productUrl}`;
   }
 
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;

@@ -7,9 +7,9 @@ import {
   Truck, 
   Maximize2, 
   ChevronLeft, 
-  ChevronRight 
+  ChevronRight
 } from "lucide-react";
-import { getProductBySlug, getRelatedProducts } from "../data/products";
+import { getProductBySlug, getRelatedProducts, products } from "../data/products";
 import { siteConfig, getWhatsAppLink } from "../config/siteConfig";
 import { useWishlist } from "../context/WishlistContext";
 import { ProductCard } from "../components/product/ProductCard";
@@ -20,17 +20,16 @@ export const ProductDetails: React.FC = () => {
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<"desc" | "specs" | "care" | "delivery">("desc");
 
   const { isInWishlist, toggleWishlist } = useWishlist();
 
   if (!product) {
     return (
       <div className="max-w-7xl mx-auto px-4 py-24 text-center">
-        <h1 className="text-2xl font-semibold text-[#383631]">Product Not Found</h1>
-        <p className="text-xs text-[#75695D] mt-2">The furniture piece you requested may have been relocated.</p>
-        <Link to="/shop" className="mt-6 inline-block px-6 py-2 bg-[#383631] text-white text-xs font-semibold uppercase">
-          Back to Catalogue
+        <h1 className="font-serif text-3xl font-bold text-[#383631]">Product Not Found</h1>
+        <p className="text-xs text-[#75695D] mt-2">The requested furniture piece could not be located in our current catalogue.</p>
+        <Link to="/shop" className="mt-6 inline-block px-8 py-3 bg-[#383631] text-white text-xs font-bold uppercase tracking-wider">
+          Return to Showroom
         </Link>
       </div>
     );
@@ -39,67 +38,93 @@ export const ProductDetails: React.FC = () => {
   const wishlisted = isInWishlist(product.id);
   const relatedProducts = getRelatedProducts(product.id, product.category, 4);
 
-  // WhatsApp Enquiry Message with dynamic product context
+  // Previous & Next Navigation in the same category
+  const categoryProducts = products.filter((p) => p.category === product.category);
+  const currentIndex = categoryProducts.findIndex((p) => p.id === product.id);
+  const prevProduct = currentIndex > 0 ? categoryProducts[currentIndex - 1] : null;
+  const nextProduct = currentIndex < categoryProducts.length - 1 ? categoryProducts[currentIndex + 1] : null;
+
+  // WhatsApp Enquiry Context
   const currentUrl = typeof window !== "undefined" ? window.location.href : "";
-  const whatsappProductMessage = `Hello! I am interested in ${product.name} (SKU: ${product.sku}). Could you please share more details about its availability, pricing, and high-resolution videos?`;
+  const whatsappProductMessage = `Hello TOFIQ Furniture! I am interested in ${product.name} (SKU: ${product.sku}). Could you please share more details about its availability, pricing, and video walkthrough?`;
   const whatsappUrl = getWhatsAppLink(whatsappProductMessage, currentUrl);
 
   return (
     <div className="bg-[#F5F3EE] min-h-screen py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Breadcrumb */}
-        <nav className="text-xs text-[#75695D] mb-8 flex items-center space-x-2">
-          <Link to="/" className="hover:text-[#383631]">Home</Link>
-          <span>/</span>
-          <Link to="/shop" className="hover:text-[#383631]">Catalogue</Link>
-          <span>/</span>
-          <Link to={`/category/${product.category}`} className="hover:text-[#383631]">{product.categoryName}</Link>
-          <span>/</span>
-          <span className="text-[#383631] font-medium">{product.name}</span>
-        </nav>
+        {/* Top Bar: Breadcrumb + Prev / Next navigation */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-8 border-b border-[#B5A695]/30 gap-4">
+          <nav className="text-xs text-[#75695D] flex items-center space-x-2">
+            <Link to="/" className="hover:text-[#383631]">Home</Link>
+            <span>/</span>
+            <Link to="/shop" className="hover:text-[#383631]">Catalogue</Link>
+            <span>/</span>
+            <Link to={`/category/${product.category}`} className="hover:text-[#383631] font-medium">{product.categoryName}</Link>
+            <span>/</span>
+            <span className="text-[#383631] font-bold line-clamp-1">{product.name}</span>
+          </nav>
 
-        {/* Main Product Section: Gallery (Left) + Information (Right) */}
+          <div className="flex items-center space-x-4 text-xs font-bold uppercase tracking-wider text-[#75695D]">
+            {prevProduct && (
+              <Link to={`/product/${prevProduct.slug}`} className="hover:text-[#383631] flex items-center">
+                <ChevronLeft className="w-3.5 h-3.5 mr-0.5" />
+                <span>Prev Piece</span>
+              </Link>
+            )}
+            {prevProduct && nextProduct && <span>|</span>}
+            {nextProduct && (
+              <Link to={`/product/${nextProduct.slug}`} className="hover:text-[#383631] flex items-center">
+                <span>Next Piece</span>
+                <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+              </Link>
+            )}
+          </div>
+        </div>
+
+        {/* Main Product Showcase: Large High-Res Visual (Left) + Specifications & Enquiry (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
-          {/* LEFT: IMAGE GALLERY */}
+          {/* LEFT: IMMERSIVE IMAGE GALLERY */}
           <div className="lg:col-span-7 space-y-4">
-            {/* Main Stage Image */}
-            <div className="relative aspect-4/3 w-full bg-[#FFFFFF] border border-[#B5A695]/30 overflow-hidden group">
+            {/* Main Stage (object-contain to preserve complete furniture composition) */}
+            <div className="relative aspect-4/3 w-full bg-[#FAF9F5] border border-[#B5A695]/40 overflow-hidden group p-6 flex items-center justify-center shadow-sm">
               <img
                 src={product.images[activeImageIndex]}
                 alt={`${product.name} - View ${activeImageIndex + 1}`}
-                className="w-full h-full object-cover object-center transition-transform duration-500"
+                className="w-full h-full object-contain object-center transition-transform duration-500"
               />
 
-              {/* Status Badge */}
-              <div className="absolute top-4 left-4 bg-[#383631] text-white text-xs font-medium px-2.5 py-1 uppercase tracking-wider">
-                {product.availability}
-              </div>
-
-              {/* Lightbox / Zoom Trigger */}
+              {/* Fullscreen Expand Trigger */}
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="absolute top-4 right-4 bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] p-2 text-[#383631] shadow-xs cursor-pointer"
-                title="Expand image view"
-                aria-label="Expand image view"
+                className="absolute top-4 right-4 bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] p-2.5 text-[#383631] shadow-xs cursor-pointer border border-[#B5A695]/30 transition-all hover:scale-105"
+                title="Expand full screen"
+                aria-label="Expand full screen"
               >
                 <Maximize2 className="w-4 h-4" />
               </button>
 
-              {/* Prev / Next controls for gallery */}
+              {/* Feature Badge */}
+              {product.feature && (
+                <div className="absolute top-4 left-4 bg-[#383631] text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest">
+                  {product.feature}
+                </div>
+              )}
+
+              {/* Image Prev/Next arrows if multiple photos */}
               {product.images.length > 1 && (
                 <>
                   <button
                     onClick={() => setActiveImageIndex((prev) => (prev > 0 ? prev - 1 : product.images.length - 1))}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] p-2 text-[#383631] shadow-xs transition-opacity"
-                    aria-label="Previous image"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] p-2 text-[#383631] shadow-xs cursor-pointer"
+                    aria-label="Previous view"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
                   <button
                     onClick={() => setActiveImageIndex((prev) => (prev < product.images.length - 1 ? prev + 1 : 0))}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-[#FFFFFF]/80 hover:bg-[#FFFFFF] p-2 text-[#383631] shadow-xs transition-opacity"
-                    aria-label="Next image"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 bg-[#FFFFFF]/90 hover:bg-[#FFFFFF] p-2 text-[#383631] shadow-xs cursor-pointer"
+                    aria-label="Next view"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -115,84 +140,105 @@ export const ProductDetails: React.FC = () => {
                     key={idx}
                     type="button"
                     onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-20 h-20 shrink-0 border overflow-hidden cursor-pointer bg-[#FFFFFF] transition-all ${
+                    className={`relative w-20 h-20 shrink-0 border p-1 cursor-pointer bg-[#FFFFFF] transition-all ${
                       activeImageIndex === idx
-                        ? "border-[#383631] ring-1 ring-[#383631]"
-                        : "border-[#B5A695]/30 hover:border-[#B5A695]"
+                        ? "border-[#383631] ring-2 ring-[#383631]"
+                        : "border-[#B5A695]/40 hover:border-[#B5A695]"
                     }`}
                   >
-                    <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img src={img} alt={`View ${idx + 1}`} className="w-full h-full object-contain" />
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* RIGHT: PRODUCT INFO & ENQUIRY ACTIONS */}
+          {/* RIGHT: PRODUCT INFORMATION & SPECIFICATIONS */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div className="space-y-6">
-              {/* Category & Collection Tagline */}
+              {/* Category & Collection */}
               <div className="flex items-center justify-between text-xs text-[#75695D]">
-                <span className="uppercase tracking-widest font-semibold">{product.collectionName}</span>
-                <span className="font-mono text-[11px] text-[#75695D]/80">SKU: {product.sku}</span>
+                <span className="uppercase tracking-widest font-bold text-[#B5A695]">{product.categoryName}</span>
+                <span className="font-mono text-[11px] text-[#75695D]">SKU: {product.sku}</span>
               </div>
 
               {/* Title */}
-              <h1 className="text-2xl sm:text-3xl font-semibold text-[#383631] leading-tight">
+              <h1 className="font-serif text-2xl sm:text-4xl font-bold text-[#383631] leading-tight">
                 {product.name}
               </h1>
 
-              {/* Price & Availability Banner */}
-              <div className="flex items-baseline space-x-4 py-2 border-y border-[#B5A695]/20">
-                {product.priceFormatted ? (
-                  <span className="text-2xl font-semibold text-[#383631]">
-                    {product.priceFormatted}
-                  </span>
-                ) : (
-                  <span className="text-lg font-medium text-[#75695D]">
-                    Price Upon Request
-                  </span>
-                )}
-                <span className="text-xs px-2 py-0.5 bg-[#EAE7E0] text-[#383631] font-medium uppercase tracking-wider">
-                  {product.availability}
-                </span>
-              </div>
-
-              {/* Short Description */}
+              {/* Short Marketing Description */}
               <p className="text-sm text-[#75695D] leading-relaxed">
-                {product.shortDescription}
+                {product.description}
               </p>
 
-              {/* Quick Specification Highlights */}
-              <div className="bg-[#FFFFFF] border border-[#B5A695]/25 p-4 space-y-2 text-xs">
+              {/* ACCURATE SPECIFICATIONS CARD */}
+              <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-5 space-y-2.5 text-xs shadow-2xs">
+                <h3 className="font-serif font-bold text-sm text-[#383631] uppercase tracking-wider pb-2 border-b border-[#EAE7E0]">
+                  Furniture Specifications
+                </h3>
+
                 <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
-                  <span className="text-[#75695D]">Material:</span>
-                  <span className="text-[#383631] font-medium">{product.material}</span>
+                  <span className="text-[#75695D] font-medium">Category</span>
+                  <span className="font-semibold text-[#383631]">{product.categoryName}</span>
                 </div>
-                <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
-                  <span className="text-[#75695D]">Dimensions:</span>
-                  <span className="text-[#383631] font-medium">{product.dimensions}</span>
-                </div>
-                <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
-                  <span className="text-[#75695D]">Finish:</span>
-                  <span className="text-[#383631] font-medium">{product.finish}</span>
-                </div>
-                {product.origin && (
-                  <div className="flex justify-between py-1">
-                    <span className="text-[#75695D]">Regional Origin:</span>
-                    <span className="text-[#383631] font-medium">{product.origin}</span>
+
+                {product.material && (
+                  <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                    <span className="text-[#75695D] font-medium">Material / Timber</span>
+                    <span className="font-semibold text-[#383631]">{product.material}</span>
                   </div>
                 )}
+
+                {product.dimensions && (
+                  <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                    <span className="text-[#75695D] font-medium">Dimensions</span>
+                    <span className="font-semibold text-[#383631]">{product.dimensions}</span>
+                  </div>
+                )}
+
+                {product.size && (
+                  <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                    <span className="text-[#75695D] font-medium">Size</span>
+                    <span className="font-semibold text-[#383631]">{product.size}</span>
+                  </div>
+                )}
+
+                {product.feature && (
+                  <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                    <span className="text-[#75695D] font-medium">Craft Technique</span>
+                    <span className="font-semibold text-[#383631]">{product.feature}</span>
+                  </div>
+                )}
+
+                {product.colour && (
+                  <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                    <span className="text-[#75695D] font-medium">Colour Tone</span>
+                    <span className="font-semibold text-[#383631]">{product.colour}</span>
+                  </div>
+                )}
+
+                {product.finish && (
+                  <div className="flex justify-between py-1 border-b border-[#EAE7E0]">
+                    <span className="text-[#75695D] font-medium">Finish</span>
+                    <span className="font-semibold text-[#383631]">{product.finish}</span>
+                  </div>
+                )}
+
+                <div className="flex justify-between py-1">
+                  <span className="text-[#75695D] font-medium">Curated Series</span>
+                  <span className="font-semibold text-[#383631]">{product.collectionName}</span>
+                </div>
               </div>
 
-              {/* Actions: Primary Enquire & WhatsApp Enquiry */}
+              {/* ACTION BUTTONS: WHATSAPP ENQUIRY & WISHLIST */}
               <div className="space-y-3 pt-2">
                 {siteConfig.whatsappNumber && (
                   <a
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center py-3.5 bg-[#25D366] text-white text-xs font-semibold uppercase tracking-widest hover:bg-[#1EBE5D] transition-colors shadow-xs"
+                    className="w-full inline-flex items-center justify-center py-4 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1EBE5D] transition-colors shadow-sm"
                   >
                     <MessageCircle className="w-4 h-4 mr-2 fill-current" />
                     <span>ENQUIRE ON WHATSAPP</span>
@@ -201,17 +247,17 @@ export const ProductDetails: React.FC = () => {
 
                 <div className="flex gap-3">
                   <Link
-                    to={`/contact?subject=Enquiry about ${encodeURIComponent(product.name)} (${product.sku})`}
-                    className="flex-1 inline-flex items-center justify-center py-3 bg-[#383631] text-white text-xs font-semibold uppercase tracking-widest hover:bg-[#75695D] transition-colors"
+                    to={`/contact?subject=Showroom Enquiry for ${encodeURIComponent(product.name)} (${product.sku})`}
+                    className="flex-1 inline-flex items-center justify-center py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-colors"
                   >
-                    <span>ENQUIRE ABOUT THIS PIECE</span>
+                    <span>SCHEDULE SHOWROOM VISIT</span>
                   </Link>
 
                   <button
                     type="button"
                     onClick={() => toggleWishlist(product.id)}
                     aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                    className={`px-4 py-3 border transition-colors flex items-center justify-center cursor-pointer ${
+                    className={`px-5 py-3.5 border transition-colors flex items-center justify-center cursor-pointer ${
                       wishlisted
                         ? "bg-[#383631] border-[#383631] text-white"
                         : "bg-[#FFFFFF] border-[#B5A695] text-[#383631] hover:bg-[#EAE7E0]"
@@ -222,11 +268,11 @@ export const ProductDetails: React.FC = () => {
                 </div>
               </div>
 
-              {/* Assurance Notes */}
-              <div className="pt-4 border-t border-[#B5A695]/20 grid grid-cols-2 gap-4 text-[11px] text-[#75695D]">
+              {/* Assurance Flags */}
+              <div className="pt-4 border-t border-[#B5A695]/30 grid grid-cols-2 gap-4 text-[11px] text-[#75695D]">
                 <div className="flex items-center space-x-2">
                   <ShieldCheck className="w-4 h-4 text-[#B5A695] shrink-0" />
-                  <span>Curated & Structural Inspection</span>
+                  <span>100% Solid Seasoned Timber</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Truck className="w-4 h-4 text-[#B5A695] shrink-0" />
@@ -237,124 +283,15 @@ export const ProductDetails: React.FC = () => {
           </div>
         </div>
 
-        {/* DETAILS TABS (Description, Specifications, Care, Delivery) */}
-        <div className="mt-16 bg-[#FFFFFF] border border-[#B5A695]/25 p-6 sm:p-8">
-          <div className="flex flex-wrap border-b border-[#B5A695]/20 gap-6 text-xs font-semibold uppercase tracking-widest">
-            <button
-              onClick={() => setActiveTab("desc")}
-              className={`pb-3 transition-colors cursor-pointer ${
-                activeTab === "desc"
-                  ? "border-b-2 border-[#383631] text-[#383631]"
-                  : "text-[#75695D] hover:text-[#383631]"
-              }`}
-            >
-              Detailed Overview
-            </button>
-            <button
-              onClick={() => setActiveTab("specs")}
-              className={`pb-3 transition-colors cursor-pointer ${
-                activeTab === "specs"
-                  ? "border-b-2 border-[#383631] text-[#383631]"
-                  : "text-[#75695D] hover:text-[#383631]"
-              }`}
-            >
-              Dimensions & Specifications
-            </button>
-            <button
-              onClick={() => setActiveTab("care")}
-              className={`pb-3 transition-colors cursor-pointer ${
-                activeTab === "care"
-                  ? "border-b-2 border-[#383631] text-[#383631]"
-                  : "text-[#75695D] hover:text-[#383631]"
-              }`}
-            >
-              Care & Maintenance
-            </button>
-            <button
-              onClick={() => setActiveTab("delivery")}
-              className={`pb-3 transition-colors cursor-pointer ${
-                activeTab === "delivery"
-                  ? "border-b-2 border-[#383631] text-[#383631]"
-                  : "text-[#75695D] hover:text-[#383631]"
-              }`}
-            >
-              Delivery & Inspection
-            </button>
-          </div>
-
-          <div className="py-6 text-sm text-[#75695D] leading-relaxed">
-            {activeTab === "desc" && (
-              <div className="space-y-4 max-w-3xl">
-                <p>{product.description}</p>
-                {product.condition && (
-                  <p>
-                    <strong className="text-[#383631]">Condition Note: </strong>
-                    {product.condition}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {activeTab === "specs" && (
-              <div className="max-w-xl space-y-2 text-xs">
-                <div className="flex justify-between py-2 border-b border-[#EAE7E0]">
-                  <span className="text-[#75695D]">Dimensions</span>
-                  <span className="font-medium text-[#383631]">{product.dimensions}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b border-[#EAE7E0]">
-                  <span className="text-[#75695D]">Primary Wood / Material</span>
-                  <span className="font-medium text-[#383631]">{product.material}</span>
-                </div>
-                <div className="flex justify-between py-2 border-b border-[#EAE7E0]">
-                  <span className="text-[#75695D]">Tone / Finish</span>
-                  <span className="font-medium text-[#383631]">{product.finish} ({product.colour})</span>
-                </div>
-                {product.weight && (
-                  <div className="flex justify-between py-2 border-b border-[#EAE7E0]">
-                    <span className="text-[#75695D]">Weight</span>
-                    <span className="font-medium text-[#383631]">{product.weight}</span>
-                  </div>
-                )}
-                <div className="flex justify-between py-2">
-                  <span className="text-[#75695D]">Identification / SKU</span>
-                  <span className="font-mono text-[#383631]">{product.sku}</span>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "care" && (
-              <div className="space-y-3 max-w-2xl text-xs sm:text-sm">
-                <p>{product.careInstructions || "Dust regularly with a dry lint-free cloth. Nourish solid timbers with high-grade natural beeswax twice a year to maintain deep patina and prevent dryness."}</p>
-                <ul className="list-disc pl-5 space-y-1 text-xs">
-                  <li>Keep away from continuous direct sun exposure to prevent grain fading.</li>
-                  <li>Avoid aggressive domestic chemicals, ammonia, and alcohol sprays.</li>
-                  <li>Use protective pads under damp vases or hot serving dishes.</li>
-                </ul>
-              </div>
-            )}
-
-            {activeTab === "delivery" && (
-              <div className="space-y-3 max-w-2xl text-xs sm:text-sm">
-                <p>
-                  Because antique pieces are irreplaceable and heavy, our logistical partners employ customized wooden crating and blanket wrapping to ensure safe carriage.
-                </p>
-                <p className="text-xs">
-                  Local and pan-regional transportation is scheduled upon enquiry alignment. For ground floor placement or staircase clearances, our team will confirm entryway dimensions beforehand.
-                </p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* RELATED PRODUCTS */}
+        {/* RELATED PIECES */}
         {relatedProducts.length > 0 && (
           <div className="mt-20">
-            <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#B5A695]/20">
-              <h2 className="text-xl sm:text-2xl font-semibold text-[#383631]">
-                Related Pieces
+            <div className="flex items-center justify-between pb-4 mb-8 border-b border-[#B5A695]/30">
+              <h2 className="font-serif text-2xl font-bold text-[#383631]">
+                Related Pieces in {product.categoryName}
               </h2>
-              <Link to={`/category/${product.category}`} className="text-xs font-semibold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
-                View All in {product.categoryName} &rarr;
+              <Link to={`/category/${product.category}`} className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+                View All {product.categoryName} &rarr;
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -370,10 +307,10 @@ export const ProductDetails: React.FC = () => {
       {lightboxOpen && (
         <div className="fixed inset-0 z-50 bg-[#383631]/95 flex flex-col justify-between p-4 sm:p-8 animate-fadeIn">
           <div className="flex justify-between items-center text-white pb-4">
-            <span className="text-sm font-medium">{product.name} — Full High-Res View</span>
+            <span className="font-serif text-sm font-semibold">{product.name} — High-Resolution View</span>
             <button
               onClick={() => setLightboxOpen(false)}
-              className="text-white hover:text-[#B5A695] text-xs uppercase tracking-widest font-semibold p-2 cursor-pointer"
+              className="text-white hover:text-[#B5A695] text-xs uppercase tracking-widest font-bold p-2 cursor-pointer"
             >
               Close [ESC]
             </button>
@@ -382,7 +319,7 @@ export const ProductDetails: React.FC = () => {
             <img
               src={product.images[activeImageIndex]}
               alt={product.name}
-              className="max-h-[80vh] max-w-full object-contain"
+              className="max-h-[82vh] max-w-full object-contain"
             />
           </div>
           <div className="flex justify-center space-x-3 pt-4">
@@ -390,11 +327,11 @@ export const ProductDetails: React.FC = () => {
               <button
                 key={idx}
                 onClick={() => setActiveImageIndex(idx)}
-                className={`w-14 h-14 border cursor-pointer ${
-                  activeImageIndex === idx ? "border-white" : "border-white/30"
+                className={`w-14 h-14 border cursor-pointer p-1 bg-white ${
+                  activeImageIndex === idx ? "border-white ring-2 ring-white" : "border-white/30"
                 }`}
               >
-                <img src={img} alt="Thumb" className="w-full h-full object-cover" />
+                <img src={img} alt="Thumb" className="w-full h-full object-contain" />
               </button>
             ))}
           </div>
