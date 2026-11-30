@@ -50,32 +50,21 @@ export const CollectionsPage: React.FC = () => {
                 {/* Asymmetric Editorial Hero Card */}
                 <div className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12`}>
                   
-                  {/* Visual Image Showcase Container (Adaptive Framing - No Empty White Gutters) */}
+                  {/* Visual Image Showcase Container (Clean Straight Edges, Zero Artificial Dark Stage) */}
                   <div className={`lg:col-span-7 ${isReversed ? "lg:order-2" : ""}`}>
-                    <div className="group relative rounded-3xl overflow-hidden shadow-xl border border-[#383631]/15 bg-[#25221F]">
-                      
-                      {/* Ambient Blurred Backdrop to smoothly dissolve any non-conforming letterbox edges */}
-                      <div 
-                        className="absolute inset-0 bg-cover bg-center blur-2xl opacity-45 scale-110 pointer-events-none"
-                        style={{ backgroundImage: `url("${col.coverImage}")` }}
-                      />
-                      
-                      {/* Main Image Stage */}
-                      <div className={`relative w-full ${isVerticalPiece ? "aspect-4/3 sm:aspect-16/11" : "aspect-16/10"} flex items-center justify-center p-3 sm:p-5 overflow-hidden`}>
+                    <div className="group relative overflow-hidden border border-[#B5A695]/30 shadow-xs bg-transparent">
+                      {/* Pure Image Stage with natural crop and zoom to remove awkward margins */}
+                      <div className={`relative w-full ${isVerticalPiece ? "aspect-4/3 sm:aspect-5/4" : "aspect-16/10"} overflow-hidden`}>
                         <img
                           src={col.coverImage}
                           alt={col.name}
-                          className={`relative z-10 w-full h-full ${
-                            isVerticalPiece 
-                              ? "object-contain max-h-[480px] drop-shadow-2xl group-hover:scale-104" 
-                              : "object-cover rounded-2xl group-hover:scale-106"
-                          } transition-transform duration-700 ease-out`}
+                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                         />
                       </div>
 
                       {/* Bottom Floating Subtle Pill Badge */}
                       <div className="absolute bottom-4 left-4 sm:bottom-6 sm:left-6 z-20 pointer-events-none">
-                        <span className="bg-[#1C1A18]/85 backdrop-blur-md text-[#F5F3EE] text-[10px] sm:text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 rounded-full border border-white/10 shadow-md inline-flex items-center space-x-1.5">
+                        <span className="bg-[#383631]/90 backdrop-blur-md text-[#F5F3EE] text-[10px] sm:text-xs font-bold tracking-widest uppercase px-3.5 py-1.5 border border-white/10 shadow-sm inline-flex items-center space-x-1.5">
                           <Sparkles className="w-3.5 h-3.5 text-[#B5A695]" />
                           <span>Showroom Masterpiece</span>
                         </span>

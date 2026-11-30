@@ -35,29 +35,24 @@ export const CategoryPage: React.FC = () => {
         </nav>
 
         {/* Hero Banner for Category */}
-        <div className="relative rounded-3xl overflow-hidden mb-12 border border-[#383631]/15 bg-[#25221F] shadow-lg flex flex-col md:flex-row items-center justify-between">
-          <div 
-            className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
-            style={{ backgroundImage: `url("${currentCategory.image}")` }}
-          />
-
-          <div className="relative z-10 max-w-xl p-6 sm:p-10 text-white">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#B5A695] block mb-1">
+        <div className="relative overflow-hidden mb-12 border border-[#B5A695]/30 bg-[#FFFFFF] p-4 flex flex-col md:flex-row items-center justify-between shadow-xs">
+          <div className="max-w-xl z-10 p-4 sm:p-8">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D]">
               HANDCRAFTED SHOWROOM SERIES
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white mt-1">
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#383631] mt-1">
               {currentCategory.name}
             </h1>
-            <p className="text-xs sm:text-sm text-[#EAE7E0]/90 mt-2 font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#75695D] mt-2 font-normal leading-relaxed">
               {currentCategory.description}
             </p>
           </div>
 
-          <div className="relative z-10 w-full md:w-80 h-56 md:h-64 p-4 flex items-center justify-center">
+          <div className="w-full md:w-80 h-56 md:h-64 overflow-hidden border border-[#B5A695]/20">
             <img
               src={currentCategory.image}
               alt={currentCategory.name}
-              className="w-full h-full object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
+              className="w-full h-full object-cover"
             />
           </div>
         </div>

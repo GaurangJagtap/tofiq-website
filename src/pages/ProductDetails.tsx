@@ -84,25 +84,19 @@ export const ProductDetails: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           {/* LEFT: IMMERSIVE IMAGE GALLERY */}
           <div className="lg:col-span-7 space-y-4">
-            {/* Main Stage */}
-            <div className="relative aspect-4/3 sm:aspect-5/4 w-full rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 shadow-xl group flex items-center justify-center p-3 sm:p-6">
-              {/* Blurred Ambient Glow so background blends seamlessly without white boxed borders */}
-              <div 
-                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
-                style={{ backgroundImage: `url("${product.images[activeImageIndex]}")` }}
-              />
-
+            {/* Main Stage: Pure image without artificial dark borders or rounded container */}
+            <div className="relative aspect-4/3 sm:aspect-5/4 w-full overflow-hidden border border-[#B5A695]/30 bg-transparent flex items-center justify-center group shadow-sm">
               <img
                 src={product.images[activeImageIndex]}
                 alt={`${product.name} - View ${activeImageIndex + 1}`}
-                className="relative z-10 w-full h-full object-contain object-center drop-shadow-2xl transition-transform duration-500 group-hover:scale-104"
+                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
               {/* Fullscreen Expand Trigger */}
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="absolute top-4 right-4 z-20 bg-black/50 hover:bg-black/80 backdrop-blur-md p-2.5 text-white shadow-md cursor-pointer rounded-full border border-white/15 transition-all hover:scale-110"
+                className="absolute top-4 right-4 z-20 bg-black/60 hover:bg-black/80 backdrop-blur-md p-2.5 text-white shadow-md cursor-pointer border border-white/20 transition-all hover:scale-110"
                 title="Expand full screen"
                 aria-label="Expand full screen"
               >
@@ -111,7 +105,7 @@ export const ProductDetails: React.FC = () => {
 
               {/* Feature Badge */}
               {product.feature && (
-                <div className="absolute top-4 left-4 z-20 bg-white/95 backdrop-blur-md text-[#383631] text-[10px] font-bold px-3.5 py-1 rounded-full uppercase tracking-widest shadow-md">
+                <div className="absolute top-4 left-4 z-20 bg-[#383631]/90 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 uppercase tracking-widest border border-white/10">
                   {product.feature}
                 </div>
               )}
