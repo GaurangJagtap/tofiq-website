@@ -192,23 +192,27 @@ export const Home: React.FC = () => {
 
           {/* Top Feature: Full-Width Asymmetrical Editorial Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16 items-center">
-            <div className="lg:col-span-8 bg-[#FAF9F5] border border-[#B5A695]/30 p-6 sm:p-10 relative overflow-hidden group shadow-xs">
-              <div className="aspect-16/9 overflow-hidden mb-6 flex items-center justify-center bg-[#FFFFFF] p-4">
+            <div className="lg:col-span-8 rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 sm:p-10 relative group shadow-xl">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/TV unit/TV unit shisham wood brass design 72x24x16.png')` }}
+              />
+              <div className="relative aspect-16/9 overflow-hidden mb-6 flex items-center justify-center p-2">
                 <img
                   src="/furniture/TV unit/TV unit shisham wood brass design 72x24x16.png"
                   alt="72-inch Sheesham Wood TV Console with Brass Design"
-                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
+                  className="w-full h-full object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-700"
                 />
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
                 <div>
-                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#75695D]">Featured Entertainment Centerpiece</span>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#383631] mt-1">Grand Sheesham Wood TV Console (72x24x16\")</h3>
-                  <p className="text-xs text-[#75695D] mt-1">Solid sheesham timber paired with hand-embossed brass sheets.</p>
+                  <span className="text-[10px] uppercase font-bold tracking-widest text-[#B5A695]">Featured Entertainment Centerpiece</span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-white mt-1">Grand Sheesham Wood TV Console (72x24x16\")</h3>
+                  <p className="text-xs text-[#EAE7E0]/85 mt-1">Solid sheesham timber paired with hand-embossed brass sheets.</p>
                 </div>
                 <Link
                   to="/product/tv-unit-shisham-wood-brass-design-72"
-                  className="inline-flex items-center px-6 py-2.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#75695D] transition-colors shrink-0"
+                  className="inline-flex items-center px-6 py-2.5 bg-white text-[#383631] text-xs font-bold uppercase tracking-wider hover:bg-[#FAF9F5] transition-colors shrink-0 rounded-full shadow-md"
                 >
                   <span>Explore Piece</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
@@ -216,24 +220,28 @@ export const Home: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-4 bg-[#FAF9F5] border border-[#B5A695]/30 p-6 sm:p-8 flex flex-col justify-between h-full shadow-xs">
-              <div>
+            <div className="lg:col-span-4 rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 sm:p-8 flex flex-col justify-between h-full shadow-xl relative group">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png')` }}
+              />
+              <div className="relative z-10 text-white">
                 <span className="text-[10px] uppercase font-bold tracking-widest text-[#B5A695]">Regal Courtyard Luxury</span>
-                <h3 className="font-serif text-xl font-bold text-[#383631] mt-1">Maharaja Royal Sheesham Jhula</h3>
-                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                <h3 className="font-serif text-xl font-bold text-white mt-1">Maharaja Royal Sheesham Jhula</h3>
+                <p className="text-xs text-[#EAE7E0]/85 mt-2 leading-relaxed">
                   Monumental 94-inch freestanding swing with full artisan hand-carvings and heavy solid brass link suspension chains.
                 </p>
-                <div className="aspect-4/3 my-4 overflow-hidden bg-[#FFFFFF] p-2 flex items-center justify-center">
+                <div className="aspect-4/3 my-4 overflow-hidden p-2 flex items-center justify-center">
                   <img
                     src="/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png"
                     alt="Maharaja Royal Sheesham Jhula"
-                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"
                   />
                 </div>
               </div>
               <Link
                 to="/product/maharaja-jhula-shisham-wood-full-carving"
-                className="block text-center py-2.5 border border-[#383631] text-[#383631] text-xs font-bold uppercase tracking-wider hover:bg-[#383631] hover:text-white transition-colors"
+                className="relative z-10 block text-center py-2.5 bg-white/10 hover:bg-white text-white hover:text-[#383631] border border-white/20 text-xs font-bold uppercase tracking-wider rounded-full transition-all duration-300"
               >
                 View Maharaja Jhula Details
               </Link>
@@ -302,104 +310,120 @@ export const Home: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {/* Speciality 1: Sheesham Wood */}
-            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+            <div className="rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 shadow-xl flex flex-col justify-between text-white relative group">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/Cabinet/Cabinets brass design Shisham wood Size 78 inch length 36 inch height 16 inch depth.png')` }}
+              />
+              <div className="relative z-10">
+                <div className="aspect-4/3 mb-4 p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/furniture/Cabinet/Cabinets brass design Shisham wood Size 78 inch length 36 inch height 16 inch depth.png"
                     alt="Sheesham Wood Cabinet"
-                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
                   <TreePine className="w-4 h-4" />
                   <span>Workshop Speciality</span>
                 </div>
-                <h3 className="font-serif font-bold text-xl text-[#383631]">Sheesham Wood</h3>
-                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                <h3 className="font-serif font-bold text-xl text-white">Sheesham Wood</h3>
+                <p className="text-xs text-[#EAE7E0]/85 mt-2 leading-relaxed">
                   Celebrated for its dramatic grain patterns, rich honey-to-chestnut tones, and high density, our seasoned Sheesham wood creations form the backbone of our living and dining ranges.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
-                <Link to="/shop?search=shisham" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+              <div className="relative z-10 pt-4 mt-4 border-t border-white/15">
+                <Link to="/shop?search=shisham" className="text-xs font-bold uppercase tracking-wider text-[#EAE7E0] hover:text-white transition-colors">
                   View Sheesham Designs &rarr;
                 </Link>
               </div>
             </div>
 
             {/* Speciality 2: Teak Wood */}
-            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+            <div className="rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 shadow-xl flex flex-col justify-between text-white relative group">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/Crockery unit/Crockery unit brass design Teak wood Size 72 inch height 36 inch length 16 inch depth.png')` }}
+              />
+              <div className="relative z-10">
+                <div className="aspect-4/3 mb-4 p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/furniture/Crockery unit/Crockery unit brass design Teak wood Size 72 inch height 36 inch length 16 inch depth.png"
                     alt="Teak Wood Crockery Showcase"
-                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
                   <TreePine className="w-4 h-4" />
                   <span>Workshop Speciality</span>
                 </div>
-                <h3 className="font-serif font-bold text-xl text-[#383631]">Teak Wood</h3>
-                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                <h3 className="font-serif font-bold text-xl text-white">Teak Wood</h3>
+                <p className="text-xs text-[#EAE7E0]/85 mt-2 leading-relaxed">
                   Known globally for its natural oils, exceptional tensile stability, and golden luster, our Teak wood furniture provides luxurious resilience for display units and heirloom showcases.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
-                <Link to="/shop?search=teak" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+              <div className="relative z-10 pt-4 mt-4 border-t border-white/15">
+                <Link to="/shop?search=teak" className="text-xs font-bold uppercase tracking-wider text-[#EAE7E0] hover:text-white transition-colors">
                   View Teak Designs &rarr;
                 </Link>
               </div>
             </div>
 
             {/* Speciality 3: Handcrafted Woodwork */}
-            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+            <div className="rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 shadow-xl flex flex-col justify-between text-white relative group">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png')` }}
+              />
+              <div className="relative z-10">
+                <div className="aspect-4/3 mb-4 p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png"
                     alt="Hand-Carved Woodwork"
-                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
                   <Sparkles className="w-4 h-4" />
                   <span>Traditional Craft</span>
                 </div>
-                <h3 className="font-serif font-bold text-xl text-[#383631]">Handcrafted Details</h3>
-                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                <h3 className="font-serif font-bold text-xl text-white">Handcrafted Details</h3>
+                <p className="text-xs text-[#EAE7E0]/85 mt-2 leading-relaxed">
                   Every floral cresting, contoured sofa leg, and arched frame is shaped by experienced woodcarvers in our own manufacturing facility using traditional chisels and mortise joints.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
-                <Link to="/shop?search=carving" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+              <div className="relative z-10 pt-4 mt-4 border-t border-white/15">
+                <Link to="/shop?search=carving" className="text-xs font-bold uppercase tracking-wider text-[#EAE7E0] hover:text-white transition-colors">
                   Explore Handcrafted &rarr;
                 </Link>
               </div>
             </div>
 
             {/* Speciality 4: Distinctive Antique-Inspired */}
-            <div className="bg-[#FFFFFF] border border-[#B5A695]/30 p-6 shadow-xs flex flex-col justify-between">
-              <div>
-                <div className="aspect-4/3 mb-4 bg-[#FAF9F5] p-2 flex items-center justify-center overflow-hidden">
+            <div className="rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 shadow-xl flex flex-col justify-between text-white relative group">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/TV unit/Tv unit tiles brass design shisham wood Size 60 inch length 36 inch height 16 inch depth.png')` }}
+              />
+              <div className="relative z-10">
+                <div className="aspect-4/3 mb-4 p-2 flex items-center justify-center overflow-hidden">
                   <img
                     src="/furniture/TV unit/Tv unit tiles brass design shisham wood Size 60 inch length 36 inch height 16 inch depth.png"
                     alt="Antique-Inspired Tiles & Brass"
-                    className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain drop-shadow-xl hover:scale-105 transition-transform duration-500"
                   />
                 </div>
                 <div className="flex items-center space-x-2 text-xs font-bold text-[#B5A695] uppercase tracking-wider mb-1">
                   <Factory className="w-4 h-4" />
                   <span>Unique Aesthetic</span>
                 </div>
-                <h3 className="font-serif font-bold text-xl text-[#383631]">Antique Designs</h3>
-                <p className="text-xs text-[#75695D] mt-2 leading-relaxed">
+                <h3 className="font-serif font-bold text-xl text-white">Antique Designs</h3>
+                <p className="text-xs text-[#EAE7E0]/85 mt-2 leading-relaxed">
                   Rare combinations of ceramic tile inlays, repoussé brass cladding, and haveli architraves that are not commonly found in mass furniture showrooms.
                 </p>
               </div>
-              <div className="pt-4 mt-4 border-t border-[#EAE7E0]">
-                <Link to="/shop?search=tiles" className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695]">
+              <div className="relative z-10 pt-4 mt-4 border-t border-white/15">
+                <Link to="/shop?search=tiles" className="text-xs font-bold uppercase tracking-wider text-[#EAE7E0] hover:text-white transition-colors">
                   Explore Antique Inlays &rarr;
                 </Link>
               </div>
@@ -686,17 +710,21 @@ export const Home: React.FC = () => {
               </div>
             </div>
 
-            <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#B5A695]/30 p-4 shadow-sm">
-              <div className="aspect-16/10 overflow-hidden bg-[#FAF9F5] p-4 flex items-center justify-center">
+            <div className="lg:col-span-6 rounded-3xl overflow-hidden bg-[#221F1D] border border-[#383631]/20 p-6 shadow-xl relative group">
+              <div 
+                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-40 scale-110 pointer-events-none"
+                style={{ backgroundImage: `url('/furniture/Bed/Bed king size hydraulic Size 72x78.png')` }}
+              />
+              <div className="relative aspect-16/10 overflow-hidden p-2 flex items-center justify-center">
                 <img
                   src="/furniture/Bed/Bed king size hydraulic Size 72x78.png"
                   alt="King Size Hydraulic Storage Bed"
-                  className="w-full h-full object-contain hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-500"
                 />
               </div>
-              <div className="pt-3 text-center">
-                <p className="font-serif font-bold text-sm text-[#383631]">King Size Hydraulic Storage Bed (72x78\")</p>
-                <p className="text-[11px] text-[#75695D]">Solid wood platform with easy-lift storage</p>
+              <div className="relative z-10 pt-4 text-center text-white">
+                <p className="font-serif font-bold text-base text-white">King Size Hydraulic Storage Bed (72x78\")</p>
+                <p className="text-xs text-[#EAE7E0]/80 mt-0.5">Solid wood platform with easy-lift storage</p>
               </div>
             </div>
           </div>
