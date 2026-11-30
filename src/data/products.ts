@@ -866,6 +866,174 @@ export const products: Product[] = [
     featured: true,
     isLivingHero: false,
   },
+
+  // ==========================================
+  // DINING TABLES & SUITES (3 Products)
+  // ==========================================
+  {
+    id: "tofiq-din-01",
+    slug: "dining-table-tiles-design-four-seater-shisham",
+    name: "Four Seater Sheesham Dining Table with Ceramic Tiles",
+    sku: "TF-DIN-001",
+    category: "dining-tables",
+    categoryName: "Dining Tables & Sets",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "Solid Sheesham wood four-seater dining table with vibrant ceramic tile insets across the tabletop (Size: 48x36x30\").",
+    description: "Crafted in seasoned Sheesham wood, this four-seater dining table combines artisanal tile artistry with solid timber durability. Ideal for cozy dining spaces and everyday luxury family meals.",
+    images: [
+      "/furniture/Dining Table/Dining table tiles design four seater Shisham wood Size 48x36x30.png"
+    ],
+    material: "Solid Sheesham Wood & Ceramic Tiles",
+    dimensions: "48\" Length x 36\" Width x 30\" Height",
+    size: "4-Seater (48x36x30\")",
+    feature: "Ceramic Tile Inlay Tabletop",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-din-02",
+    slug: "dining-table-tiles-design-six-seater-shisham",
+    name: "Six Seater Sheesham Dining Table with Ceramic Tiles",
+    sku: "TF-DIN-002",
+    category: "dining-tables",
+    categoryName: "Dining Tables & Sets",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "Spacious solid Sheesham wood six-seater dining table with ornate multi-colored ceramic tile borders (Size: 60x36x30\").",
+    description: "Generously proportioned for six diners, this solid Sheesham table features hand-fitted ceramic tiles framed by thick rosewood rails and substantial turned legs built for generations of entertaining.",
+    images: [
+      "/furniture/Dining Table/Dining table tiles design Shisham wood six seater Size 60x36x30.png"
+    ],
+    material: "Solid Sheesham Wood & Ceramic Tiles",
+    dimensions: "60\" Length x 36\" Width x 30\" Height",
+    size: "6-Seater (60x36x30\")",
+    feature: "Hand-Crafted Ceramic Inset Art",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-din-03",
+    slug: "dining-table-tiles-eight-seater-shisham",
+    name: "Eight Seater Grand Sheesham Dining Table with Ceramic Tiles",
+    sku: "TF-DIN-003",
+    category: "dining-tables",
+    categoryName: "Dining Tables & Sets",
+    room: "dining",
+    collection: "dining-displays",
+    collectionName: "Dining & Crockery Displays",
+    shortDescription: "Monumental 84-inch eight-seater solid Sheesham dining table adorned with exquisite hand-glazed tiles (Size: 84x36x30\").",
+    description: "An impressive 7-foot banquet dining table built from selected solid Sheesham timber. Features continuous ceramic tile running inlays, heavy square-to-turned legs, and deep polyurethane satin finish.",
+    images: [
+      "/furniture/Dining Table/Dining table tiles Shisham wood 8 seater Size 84x36x30.png"
+    ],
+    material: "Solid Sheesham Wood & Ceramic Tiles",
+    dimensions: "84\" Length x 36\" Width x 30\" Height",
+    size: "8-Seater (84x36x30\")",
+    feature: "Grand 84-inch Banquet Proportions",
+    featured: true,
+    isLivingHero: false,
+  },
+
+  // ==========================================
+  // BAR UNITS & ENTERTAINING (1 Product)
+  // ==========================================
+  {
+    id: "tofiq-bar-01",
+    slug: "fold-out-bar-unit-shisham-wood",
+    name: "Architectural Fold-Out Bar Cabinet in Sheesham Wood",
+    sku: "TF-BAR-001",
+    category: "bar-units",
+    categoryName: "Bar Units & Cabinets",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Ingenious expanding Sheesham wood bar unit (Closed: 36\"L x 20\"D x 42\"H | Open: 71\"L x 41\"H) with stemware racks and bottle storage.",
+    description: "A masterwork of functional joinery. Closed, it functions as a compact credenza with brass accents; fully opened, it expands to 71 inches with fold-out service counters, dedicated wine bottle racks, hanging stemware slots, and internal utility drawers.",
+    images: [
+      "/furniture/Bar unit/Bar unit shisham wood Close size 42 inch height 36 inch length 20 inch depth Open size 41 inch height 71 inch length.png"
+    ],
+    material: "Solid Sheesham Wood & Brass Fittings",
+    dimensions: "Closed: 36\"L x 20\"D x 42\"H | Open: 71\"L x 41\"H",
+    size: "Expandable 71\" Service Counter",
+    feature: "Bi-Fold Expandable Serving Counter",
+    featured: true,
+    isLivingHero: true,
+  },
+
+  // ==========================================
+  // CENTER & COFFEE TABLES (2 Products)
+  // ==========================================
+  {
+    id: "tofiq-ct-01",
+    slug: "center-table-tiles-design-shisham-wood",
+    name: "Sheesham Wood Center Table with Ceramic Tile Top",
+    sku: "TF-CT-001",
+    category: "center-tables",
+    categoryName: "Center & Coffee Tables",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Solid Sheesham wood coffee table featuring decorative ceramic tile mosaic inlay (Size: 24x36\").",
+    description: "An elegant centerpiece for any living room sofa arrangement. Features vibrant heat-resistant ceramic tile insets framed in seasoned Sheesham rosewood with sturdy turned legs.",
+    images: [
+      "/furniture/Center Table/Center table tiles design shisham wood Size 24x36 inch.png"
+    ],
+    material: "Solid Sheesham Wood & Ceramic Tiles",
+    dimensions: "36\" Length x 24\" Width",
+    size: "24x36\"",
+    feature: "Ceramic Mosaic Tabletop",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-ct-02",
+    slug: "coffee-table-with-stool-shisham-wood",
+    name: "Square Sheesham Coffee Table with Nesting Stools",
+    sku: "TF-CT-002",
+    category: "center-tables",
+    categoryName: "Center & Coffee Tables",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Solid Sheesham wood square coffee table (Size: 36x36\") with tucked-in nesting ottoman stools.",
+    description: "Smart living room utility paired with solid wood artistry. The 36x36-inch coffee table houses tucked seating stools underneath, providing instant entertaining capacity without cluttering your floor plan.",
+    images: [
+      "/furniture/Center Table/Coffee table with stool shisham wood Size 36x36.png"
+    ],
+    material: "Solid Sheesham Wood",
+    dimensions: "36\" Length x 36\" Width",
+    size: "36x36\"",
+    feature: "Nesting Stools Architecture",
+    featured: true,
+    isLivingHero: true,
+  },
+
+  // ==========================================
+  // ADDITIONAL ARCHITECTURAL WARDROBE (1 Product)
+  // ==========================================
+  {
+    id: "tofiq-wrd-05",
+    slug: "haveli-brass-inlaid-tall-wardrobe",
+    name: "Haveli Brass Leaf Inlaid Tall Solid Timber Wardrobe",
+    sku: "TF-WRD-005",
+    category: "wardrobes",
+    categoryName: "Wardrobes & Almirahs",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "Monumental arched solid wood armoire with handcrafted brass repoussé leaf medallions and bottom chest storage.",
+    description: "An extraordinary master bedroom focal point. Handcrafted from heavy seasoned timber with arched cornices, hand-hammered brass leaf crestings, and a dedicated double-door linen chest base.",
+    images: [
+      "/furniture/Wardrobe/Wardrobe.png"
+    ],
+    material: "Solid Timber & Brass Repoussé",
+    feature: "Handcrafted Brass Leaf Inlays",
+    featured: true,
+    isLivingHero: false,
+  },
 ];
 
 // Helper Selectors
