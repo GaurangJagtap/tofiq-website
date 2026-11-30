@@ -129,17 +129,32 @@ export const Footer: React.FC = () => {
             <h4 className="text-xs font-semibold tracking-widest uppercase text-[#B5A695] mb-4">
               Direct Contact
             </h4>
-            <p className="text-xs text-[#EAE7E0]/90">
-              <strong className="text-white block font-semibold">{siteConfig.proprietor}</strong>
-              <span className="text-[11px] text-[#B5A695]">Proprietor, TOFIQ Furniture</span>
-            </p>
-            <p className="text-xs text-[#EAE7E0]">
-              <span className="text-[#B5A695]">Call / WhatsApp: </span>
-              <a href={`tel:${siteConfig.phoneNumber}`} className="hover:underline font-semibold">
-                {siteConfig.phoneDisplay}
-              </a>
-            </p>
-            <p className="text-xs text-[#EAE7E0]/80 leading-relaxed">
+            <div className="text-xs text-[#EAE7E0]/90 space-y-1">
+              <div>
+                <strong className="text-white block font-semibold">{siteConfig.proprietor}</strong>
+                <span className="text-[11px] text-[#B5A695]">Proprietor</span>
+              </div>
+              <p>
+                <span className="text-[#B5A695]">Call / WhatsApp: </span>
+                <a href={`tel:${siteConfig.phoneNumber}`} className="hover:underline font-semibold">
+                  {siteConfig.phoneDisplay}
+                </a>
+              </p>
+            </div>
+
+            <div className="text-xs text-[#EAE7E0]/90 space-y-1 pt-2 border-t border-[#F5F3EE]/10">
+              <div>
+                <strong className="text-white block font-semibold">{siteConfig.secondaryContactName}</strong>
+                <span className="text-[11px] text-[#B5A695]">Showroom Contact</span>
+              </div>
+              <p>
+                <span className="text-[#B5A695]">Call: </span>
+                <a href={`tel:${siteConfig.secondaryPhoneNumber}`} className="hover:underline font-semibold">
+                  {siteConfig.secondaryPhoneDisplay}
+                </a>
+              </p>
+            </div>
+            <p className="text-xs text-[#EAE7E0]/80 leading-relaxed pt-2 border-t border-[#F5F3EE]/10">
               {siteConfig.shopAddress}
             </p>
             <p className="text-[11px] text-[#EAE7E0]/60 pt-1">

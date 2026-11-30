@@ -15,7 +15,10 @@ export interface SiteConfig {
   // Official Contact Info
   phoneNumber: string;
   phoneDisplay: string;
-  whatsappNumber: string; // 919834044163
+  secondaryContactName: string;
+  secondaryPhoneNumber: string;
+  secondaryPhoneDisplay: string;
+  whatsappNumber: string; // 919834044163 (Only Mr. Tofik Ali)
   whatsappDefaultMessage: string;
   email: string;
   shopAddress: string;
@@ -48,7 +51,10 @@ export const siteConfig: SiteConfig = {
   // Official Business Contact Details
   phoneNumber: "+919834044163",
   phoneDisplay: "+91 9834044163",
-  whatsappNumber: "919834044163", // Official WhatsApp of Mr. Tofik Ali
+  secondaryContactName: "Hasib Ali",
+  secondaryPhoneNumber: "+918805524163",
+  secondaryPhoneDisplay: "+91 8805524163",
+  whatsappNumber: "919834044163", // Official WhatsApp of Mr. Tofik Ali (Hasib Ali not linked to WhatsApp)
   whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your HandCrafted Wood Elegance website and would like to enquire about your furniture collection and custom manufacturing services.",
   email: "contact@handcraftedwoodelegance.com",
   shopAddress: "HandCrafted Wood Elegance Showroom & Manufacturing Workshop",

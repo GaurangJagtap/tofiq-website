@@ -1,5 +1,5 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { Heart, ArrowRight } from "lucide-react";
 import type { Product } from "../../data/products";
 import { useWishlist } from "../../context/WishlistContext";

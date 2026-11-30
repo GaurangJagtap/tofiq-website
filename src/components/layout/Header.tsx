@@ -48,11 +48,11 @@ export const Header: React.FC = () => {
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between">
-            {/* BRAND LOGO */}
-            <div className="flex-1 flex items-center">
+          <div className="flex items-center justify-between gap-8 lg:gap-14">
+            {/* BRAND LOGO with spacious margin */}
+            <div className="shrink-0 flex items-center pr-4">
               <Link to="/" className="group flex flex-col">
-                <span className="font-serif font-bold text-xl sm:text-2xl lg:text-[22px] tracking-[0.14em] text-[#383631] uppercase transition-colors group-hover:text-[#75695D] leading-tight">
+                <span className="font-serif font-bold text-xl sm:text-2xl lg:text-[23px] tracking-[0.14em] text-[#383631] uppercase transition-colors group-hover:text-[#75695D] leading-tight">
                   HandCrafted
                 </span>
                 <span className="text-[9px] sm:text-[10px] tracking-[0.28em] text-[#75695D] uppercase font-sans font-semibold -mt-0.5">
@@ -61,13 +61,13 @@ export const Header: React.FC = () => {
               </Link>
             </div>
 
-            {/* NAVIGATION LINKS (Desktop - Ashley Style Architecture) */}
-            <nav className="hidden lg:flex items-center space-x-7 text-xs font-semibold uppercase tracking-widest text-[#383631]">
+            {/* NAVIGATION LINKS (Desktop - Spacious & Elegant) */}
+            <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8 text-xs font-semibold uppercase tracking-widest text-[#383631]">
               <Link
                 to="/"
-                className="hover:text-[#B5A695] transition-colors py-2"
+                className="hover:text-[#B5A695] transition-colors py-2 flex items-center"
               >
-                Home
+                <span>The Showroom</span>
               </Link>
 
               {/* LIVING ROOM DROPDOWN (Ashley Focus) */}
@@ -311,11 +311,11 @@ export const Header: React.FC = () => {
             <div>
               <div className="flex items-center justify-between pb-5 border-b border-[#383631]/10">
                 <div className="flex flex-col">
-                  <span className="font-serif font-bold text-xl tracking-widest text-[#383631] uppercase">
-                    TOFIQ
+                  <span className="font-serif font-bold text-lg tracking-widest text-[#383631] uppercase leading-tight">
+                    HandCrafted
                   </span>
-                  <span className="text-[9px] tracking-widest text-[#75695D] uppercase font-sans">
-                    FURNITURE SHOWROOM
+                  <span className="text-[9px] tracking-[0.25em] text-[#75695D] uppercase font-sans font-semibold">
+                    WOOD ELEGANCE
                   </span>
                 </div>
                 <button
@@ -333,7 +333,7 @@ export const Header: React.FC = () => {
                   onClick={() => setMobileMenuOpen(false)}
                   className="block py-2 border-b border-[#EAE7E0]"
                 >
-                  Home
+                  The Showroom
                 </Link>
 
                 {/* Living Room */}

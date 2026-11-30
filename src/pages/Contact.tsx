@@ -111,6 +111,17 @@ export const Contact: React.FC = () => {
                 </div>
 
                 <div className="flex items-start space-x-3.5">
+                  <Phone className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
+                  <div>
+                    <span className="font-bold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Showroom Contact</span>
+                    <p className="font-semibold">{siteConfig.secondaryContactName}</p>
+                    <a href={`tel:${siteConfig.secondaryPhoneNumber}`} className="text-xs hover:text-[#B5A695] block mt-0.5 font-bold">
+                      {siteConfig.secondaryPhoneDisplay}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3.5">
                   <Clock className="w-4 h-4 text-[#B5A695] mt-0.5 shrink-0" />
                   <div>
                     <span className="font-bold block text-[#75695D] uppercase text-[10px] tracking-wider mb-0.5">Opening Hours</span>
