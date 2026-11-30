@@ -62,7 +62,7 @@ export const products: Product[] = [
     shortDescription: "Complete five-seater living room sofa suite featuring a three-seater sofa paired with a matching two-seater loveseat.",
     description: "Designed for comfortable family gatherings and gracious hosting, this 3+2 sofa suite combines generous seating dimensions with supportive back cushions and balanced wooden detailing. Its cohesive design creates an immediate sense of harmony in modern living rooms and formal sitting lounges.",
     images: [
-      "/furniture/Sofa/Sofa Set 3+2.jpeg"
+      "/furniture/Sofa/sofa-set-3-2.jpeg"
     ],
     size: "3+2 Seater Suite (5 Seats Total)",
     featured: true,

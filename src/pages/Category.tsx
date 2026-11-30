@@ -76,14 +76,14 @@ export const CategoryPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Products Grid */}
+        {/* Products Grid: 2 large luxury images per row */}
         {categoryProducts.length === 0 ? (
           <div className="bg-[#FFFFFF] p-12 text-center border border-[#B5A695]/30">
             <p className="font-serif text-lg font-bold text-[#383631]">New acquisitions in progress for this category.</p>
             <p className="text-xs text-[#75695D] mt-1">Please enquire with our showroom team directly for custom orders or upcoming designs.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             {categoryProducts.map((p) => (
               <ProductCard key={p.id} product={p} />
             ))}

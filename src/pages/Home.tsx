@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { 
   ArrowRight, 
@@ -37,6 +37,22 @@ export const Home: React.FC = () => {
   // Carousel 2 Slide Index (Living Room)
   const [livingIndex, setLivingIndex] = useState(0);
   const maxSlide2 = Math.max(0, livingRoomProducts.length - 3);
+
+  // Auto-Slide Continuous Timer for Carousel 1 (Moves right-to-left)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCarouselIndex((prev) => (prev >= maxSlide1 ? 0 : prev + 1));
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [maxSlide1]);
+
+  // Auto-Slide Continuous Timer for Carousel 2 (Moves right-to-left)
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLivingIndex((prev) => (prev >= maxSlide2 ? 0 : prev + 1));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [maxSlide2]);
 
   return (
     <div className="bg-[#FAF8F5] min-h-screen text-[#383631]">
@@ -222,18 +238,15 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 3. LIVE SLIDING CAROUSEL #1: FEATURED CREATIONS (2-3 items on page)       */}
+      {/* 3. LIVE AUTO-SLIDING CAROUSEL #1: FEATURED CREATIONS (Right to Left)       */}
       {/* ========================================================================= */}
       <section className="py-20 bg-white border-y border-[#B5A695]/20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="flex items-center space-x-2 mb-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse"></span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D]">
-                  LIVE CURATION SLIDER
-                </span>
-              </div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D] block mb-1">
+                CURATED SHOWROOM HIGHLIGHTS
+              </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631]">
                 Featured Showroom Pieces
               </h2>
@@ -243,18 +256,16 @@ export const Home: React.FC = () => {
             <div className="flex items-center space-x-3">
               <button
                 type="button"
-                onClick={() => setCarouselIndex((prev) => Math.max(0, prev - 1))}
-                disabled={carouselIndex === 0}
-                className="p-3 border border-[#383631] text-[#383631] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
+                onClick={() => setCarouselIndex((prev) => (prev > 0 ? prev - 1 : maxSlide1))}
+                className="p-3 border border-[#383631] text-[#383631] hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
                 aria-label="Previous pieces"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 type="button"
-                onClick={() => setCarouselIndex((prev) => Math.min(maxSlide1, prev + 1))}
-                disabled={carouselIndex >= maxSlide1}
-                className="p-3 border border-[#383631] text-[#383631] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
+                onClick={() => setCarouselIndex((prev) => (prev < maxSlide1 ? prev + 1 : 0))}
+                className="p-3 border border-[#383631] text-[#383631] hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
                 aria-label="Next pieces"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -262,11 +273,11 @@ export const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* Smooth Sliding Viewport (3 items per desktop view, zero overcrowding) */}
+          {/* Smooth Sliding Viewport */}
           <div className="overflow-hidden">
             <div 
-              className="flex transition-transform duration-500 ease-out gap-6"
-              style={{ transform: `translateX(-${carouselIndex * (100 / 3 + 1)}%)` }}
+              className="flex transition-transform duration-700 ease-in-out gap-6"
+              style={{ transform: `translateX(-${carouselIndex * (100 / 3 + 0.8)}%)` }}
             >
               {featuredProducts.map((product) => (
                 <div key={product.id} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0">
@@ -328,18 +339,15 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 5. LIVE SLIDING CAROUSEL #2: LIVING ROOM & ACCENTS (2-3 items on page)    */}
+      {/* 5. LIVE AUTO-SLIDING CAROUSEL #2: LIVING ROOM (Right to Left)             */}
       {/* ========================================================================= */}
       <section className="py-20 bg-white border-y border-[#B5A695]/20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
             <div>
-              <div className="flex items-center space-x-2 mb-1">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse"></span>
-                <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D]">
-                  LIVING ROOM LOUNGE
-                </span>
-              </div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D] block mb-1">
+                LIVING ROOM LOUNGE
+              </span>
               <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631]">
                 Living Room & Credenza Suites
               </h2>
@@ -349,18 +357,16 @@ export const Home: React.FC = () => {
             <div className="flex items-center space-x-3">
               <button
                 type="button"
-                onClick={() => setLivingIndex((prev) => Math.max(0, prev - 1))}
-                disabled={livingIndex === 0}
-                className="p-3 border border-[#383631] text-[#383631] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
+                onClick={() => setLivingIndex((prev) => (prev > 0 ? prev - 1 : maxSlide2))}
+                className="p-3 border border-[#383631] text-[#383631] hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
                 aria-label="Previous living room pieces"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 type="button"
-                onClick={() => setLivingIndex((prev) => Math.min(maxSlide2, prev + 1))}
-                disabled={livingIndex >= maxSlide2}
-                className="p-3 border border-[#383631] text-[#383631] disabled:opacity-30 disabled:cursor-not-allowed hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
+                onClick={() => setLivingIndex((prev) => (prev < maxSlide2 ? prev + 1 : 0))}
+                className="p-3 border border-[#383631] text-[#383631] hover:bg-[#383631] hover:text-white transition-colors cursor-pointer"
                 aria-label="Next living room pieces"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -371,8 +377,8 @@ export const Home: React.FC = () => {
           {/* Smooth Sliding Viewport */}
           <div className="overflow-hidden">
             <div 
-              className="flex transition-transform duration-500 ease-out gap-6"
-              style={{ transform: `translateX(-${livingIndex * (100 / 3 + 1)}%)` }}
+              className="flex transition-transform duration-700 ease-in-out gap-6"
+              style={{ transform: `translateX(-${livingIndex * (100 / 3 + 0.8)}%)` }}
             >
               {livingRoomProducts.map((product) => (
                 <div key={product.id} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0">
@@ -385,43 +391,40 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 6. CONTINUOUS AUTO-MARQUEE STREAM (Right to Left Live Sliding)            */}
+      {/* 6. CONTINUOUS AUTO-MARQUEE STREAM (Light Luxury Background & Large Cards)  */}
       {/* ========================================================================= */}
-      <section className="py-14 bg-[#383631] text-white overflow-hidden">
+      <section className="py-16 bg-[#F5F2EC] border-b border-[#B5A695]/30 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#25D366] animate-pulse"></span>
-            <span className="text-xs uppercase font-bold tracking-widest text-[#F5F3EE]">
-              Live Showroom Stream • Auto-Updating Catalogue
-            </span>
-          </div>
-          <span className="text-xs text-[#B5A695] font-medium hidden sm:inline">
+          <span className="text-xs uppercase font-bold tracking-widest text-[#383631]">
+            Live Showroom Stream • Auto-Updating Catalogue
+          </span>
+          <span className="text-xs text-[#75695D] font-medium hidden sm:inline">
             Hover over any piece to inspect
           </span>
         </div>
 
         <div className="relative overflow-hidden w-full">
-          <div className="animate-marquee flex gap-6 items-center">
+          <div className="animate-marquee flex gap-8 items-center">
             {products.slice(0, 16).map((item, idx) => (
               <Link
                 key={`stream-1-${idx}`}
                 to={`/product/${item.slug}`}
-                className="w-72 sm:w-80 shrink-0 group overflow-hidden bg-[#2D2A26] border border-white/10 shadow-md relative aspect-4/3 flex flex-col justify-end"
+                className="w-80 sm:w-96 shrink-0 group overflow-hidden bg-white border border-[#B5A695]/30 shadow-sm hover:shadow-xl transition-all duration-300 relative aspect-16/11 flex flex-col justify-end"
               >
                 <img
                   src={item.images[0]}
                   alt={item.name}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-106 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="relative z-10 p-5 text-white">
-                  <span className="bg-white/90 text-[#383631] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 inline-block mb-1.5 shadow-xs">
+                  <span className="bg-white/95 text-[#383631] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 inline-block mb-1.5 shadow-xs">
                     {item.categoryName}
                   </span>
                   <h4 className="font-serif font-bold text-base text-white group-hover:text-[#B5A695] transition-colors line-clamp-1">
                     {item.name}
                   </h4>
-                  <p className="text-[11px] text-[#EAE7E0]/80 line-clamp-1 mt-0.5">
+                  <p className="text-[11px] text-[#EAE7E0]/90 line-clamp-1 mt-0.5">
                     {item.material || "Solid Wood"}
                   </p>
                 </div>
@@ -432,22 +435,22 @@ export const Home: React.FC = () => {
               <Link
                 key={`stream-2-${idx}`}
                 to={`/product/${item.slug}`}
-                className="w-72 sm:w-80 shrink-0 group overflow-hidden bg-[#2D2A26] border border-white/10 shadow-md relative aspect-4/3 flex flex-col justify-end"
+                className="w-80 sm:w-96 shrink-0 group overflow-hidden bg-white border border-[#B5A695]/30 shadow-sm hover:shadow-xl transition-all duration-300 relative aspect-16/11 flex flex-col justify-end"
               >
                 <img
                   src={item.images[0]}
                   alt={item.name}
-                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 opacity-90 group-hover:opacity-100"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-106 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
                 <div className="relative z-10 p-5 text-white">
-                  <span className="bg-white/90 text-[#383631] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 inline-block mb-1.5 shadow-xs">
+                  <span className="bg-white/95 text-[#383631] text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 inline-block mb-1.5 shadow-xs">
                     {item.categoryName}
                   </span>
                   <h4 className="font-serif font-bold text-base text-white group-hover:text-[#B5A695] transition-colors line-clamp-1">
                     {item.name}
                   </h4>
-                  <p className="text-[11px] text-[#EAE7E0]/80 line-clamp-1 mt-0.5">
+                  <p className="text-[11px] text-[#EAE7E0]/90 line-clamp-1 mt-0.5">
                     {item.material || "Solid Wood"}
                   </p>
                 </div>
