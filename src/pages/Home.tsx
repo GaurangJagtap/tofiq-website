@@ -30,13 +30,30 @@ export const Home: React.FC = () => {
   const featuredProducts = getFeaturedProducts();
   const navigate = useNavigate();
 
-  // Carousel 1 Slide Index (2-3 items visible)
+  // Screen size check for mobile vs desktop carousel presentation
+  const [isMobile, setIsMobile] = useState<boolean>(() => 
+    typeof window !== "undefined" ? window.innerWidth < 1024 : false
+  );
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Carousel 1 Slide Index
   const [carouselIndex, setCarouselIndex] = useState(0);
-  const maxSlide1 = Math.max(0, featuredProducts.length - 3);
+  const maxSlide1 = isMobile 
+    ? Math.max(0, featuredProducts.length - 1) 
+    : Math.max(0, featuredProducts.length - 3);
 
   // Carousel 2 Slide Index (Living Room)
   const [livingIndex, setLivingIndex] = useState(0);
-  const maxSlide2 = Math.max(0, livingRoomProducts.length - 3);
+  const maxSlide2 = isMobile 
+    ? Math.max(0, livingRoomProducts.length - 1) 
+    : Math.max(0, livingRoomProducts.length - 3);
 
   // Auto-Slide Continuous Timer for Carousel 1 (Moves right-to-left)
   useEffect(() => {
@@ -53,6 +70,44 @@ export const Home: React.FC = () => {
     }, 5000);
     return () => clearInterval(timer);
   }, [maxSlide2]);
+
+  // Touch Swipe Handlers for Carousel 1
+  const [touchStart1, setTouchStart1] = useState<number | null>(null);
+  const handleTouchStart1 = (e: React.TouchEvent) => {
+    setTouchStart1(e.targetTouches[0].clientX);
+  };
+  const handleTouchEnd1 = (e: React.TouchEvent) => {
+    if (touchStart1 === null) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = touchStart1 - touchEnd;
+    if (diff > 40) {
+      // Swiped Left -> Next item
+      setCarouselIndex((prev) => (prev < maxSlide1 ? prev + 1 : 0));
+    } else if (diff < -40) {
+      // Swiped Right -> Prev item
+      setCarouselIndex((prev) => (prev > 0 ? prev - 1 : maxSlide1));
+    }
+    setTouchStart1(null);
+  };
+
+  // Touch Swipe Handlers for Carousel 2
+  const [touchStart2, setTouchStart2] = useState<number | null>(null);
+  const handleTouchStart2 = (e: React.TouchEvent) => {
+    setTouchStart2(e.targetTouches[0].clientX);
+  };
+  const handleTouchEnd2 = (e: React.TouchEvent) => {
+    if (touchStart2 === null) return;
+    const touchEnd = e.changedTouches[0].clientX;
+    const diff = touchStart2 - touchEnd;
+    if (diff > 40) {
+      // Swiped Left -> Next item
+      setLivingIndex((prev) => (prev < maxSlide2 ? prev + 1 : 0));
+    } else if (diff < -40) {
+      // Swiped Right -> Prev item
+      setLivingIndex((prev) => (prev > 0 ? prev - 1 : maxSlide2));
+    }
+    setTouchStart2(null);
+  };
 
   return (
     <div className="bg-[#FAF8F5] min-h-screen text-[#383631]">
@@ -274,13 +329,21 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Smooth Sliding Viewport */}
-          <div className="overflow-hidden">
+          <div 
+            className="overflow-hidden touch-pan-y"
+            onTouchStart={handleTouchStart1}
+            onTouchEnd={handleTouchEnd1}
+          >
             <div 
-              className="flex transition-transform duration-700 ease-in-out gap-6"
-              style={{ transform: `translateX(-${carouselIndex * (100 / 3 + 0.8)}%)` }}
+              className="flex transition-transform duration-700 ease-in-out lg:gap-6"
+              style={{ 
+                transform: isMobile 
+                  ? `translateX(-${carouselIndex * 100}%)` 
+                  : `translateX(-${carouselIndex * (100 / 3 + 0.8)}%)` 
+              }}
             >
               {featuredProducts.map((product) => (
-                <div key={product.id} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0">
+                <div key={product.id} className="w-full lg:w-[calc(33.333%-16px)] shrink-0 px-2 lg:px-0">
                   <ProductCard product={product} />
                 </div>
               ))}
@@ -375,13 +438,21 @@ export const Home: React.FC = () => {
           </div>
 
           {/* Smooth Sliding Viewport */}
-          <div className="overflow-hidden">
+          <div 
+            className="overflow-hidden touch-pan-y"
+            onTouchStart={handleTouchStart2}
+            onTouchEnd={handleTouchEnd2}
+          >
             <div 
-              className="flex transition-transform duration-700 ease-in-out gap-6"
-              style={{ transform: `translateX(-${livingIndex * (100 / 3 + 0.8)}%)` }}
+              className="flex transition-transform duration-700 ease-in-out lg:gap-6"
+              style={{ 
+                transform: isMobile 
+                  ? `translateX(-${livingIndex * 100}%)` 
+                  : `translateX(-${livingIndex * (100 / 3 + 0.8)}%)` 
+              }}
             >
               {livingRoomProducts.map((product) => (
-                <div key={product.id} className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] shrink-0">
+                <div key={product.id} className="w-full lg:w-[calc(33.333%-16px)] shrink-0 px-2 lg:px-0">
                   <ProductCard product={product} />
                 </div>
               ))}
