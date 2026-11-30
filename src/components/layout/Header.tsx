@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, Heart, Menu, X, ChevronDown, PhoneCall } from "lucide-react";
+import { Search, Menu, X, ChevronDown, PhoneCall } from "lucide-react";
 import { siteConfig } from "../../config/siteConfig";
 import { categories } from "../../data/categories";
 import { collections } from "../../data/collections";
-import { useWishlist } from "../../context/WishlistContext";
 
 export const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -15,7 +14,6 @@ export const Header: React.FC = () => {
   const [bedroomDropdownOpen, setBedroomDropdownOpen] = useState(false);
   const [collectionsDropdownOpen, setCollectionsDropdownOpen] = useState(false);
 
-  const { count: wishlistCount } = useWishlist();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -222,7 +220,7 @@ export const Header: React.FC = () => {
               </Link>
             </nav>
 
-            {/* ACTION ICONS (Search, Wishlist, Concierge Call, Mobile Menu) */}
+            {/* ACTION ICONS (Search, Concierge Call, Mobile Menu) */}
             <div className="flex-1 flex items-center justify-end space-x-4 sm:space-x-5">
               <button
                 type="button"
@@ -233,20 +231,6 @@ export const Header: React.FC = () => {
               >
                 <Search className="w-5 h-5" />
               </button>
-
-              <Link
-                to="/wishlist"
-                className="relative p-1.5 text-[#383631] hover:text-[#B5A695] transition-colors"
-                title="Wishlist"
-                aria-label="Wishlist"
-              >
-                <Heart className="w-5 h-5" />
-                {wishlistCount > 0 && (
-                  <span className="absolute -top-1 -right-1 bg-[#383631] text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-medium font-sans">
-                    {wishlistCount}
-                  </span>
-                )}
-              </Link>
 
               {siteConfig.phoneNumber && (
                 <a
@@ -417,18 +401,9 @@ export const Header: React.FC = () => {
                 <Link
                   to="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block py-2 border-b border-[#EAE7E0]"
+                  className="block py-2"
                 >
                   Contact & Showroom
-                </Link>
-
-                <Link
-                  to="/wishlist"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center py-2 text-[#383631]"
-                >
-                  <Heart className="w-4 h-4 mr-2" />
-                  <span>Wishlist ({wishlistCount})</span>
                 </Link>
               </div>
             </div>

@@ -1,16 +1,13 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Heart, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Product } from "../../data/products";
-import { useWishlist } from "../../context/WishlistContext";
 
 interface ProductCardProps {
   product: Product;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { isInWishlist, toggleWishlist } = useWishlist();
-  const wishlisted = isInWishlist(product.id);
   const navigate = useNavigate();
 
   const handleCardClick = () => {
@@ -19,44 +16,36 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   const badgeText = product.feature || (product.room === "living" ? "Living Room" : product.categoryName);
 
+  // Check if this item is naturally tall/vertical or special piece (Mandir, Crockery, Wardrobe, Bar Unit)
+  const isTallItem = 
+    product.category === "mandirs" || 
+    product.category === "mandir" ||
+    product.category === "crockery-units" || 
+    product.category === "wardrobes" || 
+    product.category === "bar-units";
+
   return (
     <div
       onClick={handleCardClick}
       className="group cursor-pointer bg-white border border-[#B5A695]/30 hover:border-[#383631] transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-lg"
     >
-      {/* 1. Large High-Clarity Image Stage (Entire area clickable) */}
-      <div className="relative aspect-4/3 w-full overflow-hidden bg-[#FAF9F5]">
+      {/* 1. Large High-Clarity Image Stage (Entire area clickable, full product shown without cropping) */}
+      <div className={`relative ${isTallItem ? "aspect-4/4 sm:aspect-5/4 py-2" : "aspect-4/3"} w-full overflow-hidden bg-[#FAF9F5] flex items-center justify-center`}>
         <img
           src={product.images[0]}
           alt={product.name}
           loading="lazy"
-          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-106"
+          className={`w-full h-full ${
+            isTallItem ? "object-contain p-2" : "object-cover"
+          } object-center transition-transform duration-700 ease-out group-hover:scale-105`}
         />
 
         {/* Feature / Category Badge Tag */}
-        <div className="absolute top-3 left-3 z-10">
+        <div className="absolute top-3 left-3 z-10 pointer-events-none">
           <span className="bg-[#383631]/90 backdrop-blur-xs text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 shadow-xs">
             {badgeText}
           </span>
         </div>
-
-        {/* Wishlist Button (Stop propagation so click only favorites) */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleWishlist(product.id);
-          }}
-          aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-          className={`absolute top-3 right-3 z-10 w-9 h-9 flex items-center justify-center transition-all duration-200 cursor-pointer shadow-sm ${
-            wishlisted
-              ? "bg-[#383631] text-white"
-              : "bg-white/95 text-[#383631] hover:bg-[#383631] hover:text-white"
-          }`}
-        >
-          <Heart className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`} />
-        </button>
       </div>
 
       {/* 2. Clear, Unobstructed Content Section Below Image */}
@@ -73,14 +62,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           </p>
         </div>
 
-        {/* Big, Clear "View Details" Callout Bar */}
+        {/* Big, Clear "View Details" Callout Bar (Cleaned of SKU code) */}
         <div className="mt-4 pt-3 border-t border-[#EAE7E0] flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#383631] group-hover:text-[#B5A695] transition-colors">
           <span className="flex items-center">
             <span>View Details</span>
             <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-300 group-hover:translate-x-1" />
           </span>
-          <span className="text-[10px] font-mono text-[#75695D] font-normal">
-            {product.sku}
+          <span className="text-[11px] font-serif italic text-[#75695D] font-normal normal-case">
+            Handcrafted Sheesham
           </span>
         </div>
       </div>

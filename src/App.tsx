@@ -9,7 +9,6 @@ import { ProductDetails } from "./pages/ProductDetails";
 import { CollectionsPage } from "./pages/Collections";
 import { About } from "./pages/About";
 import { Contact } from "./pages/Contact";
-import { Wishlist } from "./pages/Wishlist";
 import { FAQ } from "./pages/FAQ";
 import { PrivacyPolicy } from "./pages/PrivacyPolicy";
 import { Terms } from "./pages/Terms";
@@ -28,7 +27,7 @@ export const App: React.FC = () => {
             <Route path="collections" element={<CollectionsPage />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
-            <Route path="wishlist" element={<Wishlist />} />
+            <Route path="wishlist" element={<Shop />} />
             <Route path="faq" element={<FAQ />} />
             <Route path="privacy-policy" element={<PrivacyPolicy />} />
             <Route path="terms" element={<Terms />} />

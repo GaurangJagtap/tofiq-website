@@ -8,13 +8,13 @@ export const Layout: React.FC = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F3EE] text-[#383631]">
       <Header />
-      <main className="flex-1">
+      <main key={pathname} className="flex-1 page-enter-active">
         <Outlet />
       </main>
       <Footer />

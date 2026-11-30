@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { 
-  Heart, 
   MessageCircle, 
   ShieldCheck, 
   Maximize2, 
@@ -11,7 +10,6 @@ import {
 } from "lucide-react";
 import { getProductBySlug, getRelatedProducts, products } from "../data/products";
 import { siteConfig, getProductWhatsAppLink } from "../config/siteConfig";
-import { useWishlist } from "../context/WishlistContext";
 import { ProductCard } from "../components/product/ProductCard";
 
 export const ProductDetails: React.FC = () => {
@@ -20,8 +18,6 @@ export const ProductDetails: React.FC = () => {
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-
-  const { isInWishlist, toggleWishlist } = useWishlist();
 
   if (!product) {
     return (
@@ -35,8 +31,15 @@ export const ProductDetails: React.FC = () => {
     );
   }
 
-  const wishlisted = isInWishlist(product.id);
   const relatedProducts = getRelatedProducts(product.id, product.category, 4);
+
+  // Determine if this item is tall/vertical (mandirs, crockery, wardrobes, bar units)
+  const isTallItem = 
+    product.category === "mandirs" || 
+    product.category === "mandir" ||
+    product.category === "crockery-units" || 
+    product.category === "wardrobes" || 
+    product.category === "bar-units";
 
   // Previous & Next Navigation in the same category
   const categoryProducts = products.filter((p) => p.category === product.category);
@@ -84,12 +87,12 @@ export const ProductDetails: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           {/* LEFT: IMMERSIVE IMAGE GALLERY */}
           <div className="lg:col-span-7 space-y-4">
-            {/* Main Stage: Pure image without artificial dark borders or rounded container */}
-            <div className="relative aspect-4/3 sm:aspect-5/4 w-full overflow-hidden border border-[#B5A695]/30 bg-transparent flex items-center justify-center group shadow-sm">
+            {/* Main Stage: High resolution full image without cropping */}
+            <div className={`relative ${isTallItem ? "min-h-[460px] sm:min-h-[560px] py-4 bg-[#FFFFFF]" : "aspect-4/3 sm:aspect-5/4 bg-transparent"} w-full overflow-hidden border border-[#B5A695]/30 flex items-center justify-center group shadow-sm`}>
               <img
                 src={product.images[activeImageIndex]}
                 alt={`${product.name} - View ${activeImageIndex + 1}`}
-                className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                className={`w-full h-full ${isTallItem ? "max-h-[580px] object-contain p-2" : "object-cover"} object-center transition-transform duration-700 ease-out group-hover:scale-105`}
               />
 
               {/* Fullscreen Expand Trigger */}
@@ -155,10 +158,10 @@ export const ProductDetails: React.FC = () => {
           {/* RIGHT: PRODUCT INFORMATION & SPECIFICATIONS */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div className="space-y-6">
-              {/* Category & Collection */}
+              {/* Category */}
               <div className="flex items-center justify-between text-xs text-[#75695D]">
                 <span className="uppercase tracking-widest font-bold text-[#B5A695]">{product.categoryName}</span>
-                <span className="font-mono text-[11px] text-[#75695D]">SKU: {product.sku}</span>
+                <span className="text-[11px] font-serif italic text-[#75695D]">Authentic Handcrafted Timber</span>
               </div>
 
               {/* Title */}
@@ -235,7 +238,7 @@ export const ProductDetails: React.FC = () => {
                 </div>
               </div>
 
-              {/* ACTION BUTTONS: WHATSAPP ENQUIRY & WISHLIST */}
+              {/* ACTION BUTTONS: WHATSAPP ENQUIRY & SCHEDULE VISIT */}
               <div className="space-y-3 pt-2">
                 {siteConfig.whatsappNumber && (
                   <a
@@ -249,26 +252,13 @@ export const ProductDetails: React.FC = () => {
                   </a>
                 )}
 
-                <div className="flex gap-3">
+                <div>
                   <Link
-                    to={`/contact?subject=Showroom Enquiry for ${encodeURIComponent(product.name)} (${product.sku})`}
-                    className="flex-1 inline-flex items-center justify-center py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-colors"
+                    to={`/contact?subject=Showroom Enquiry for ${encodeURIComponent(product.name)}`}
+                    className="w-full inline-flex items-center justify-center py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#75695D] transition-colors"
                   >
                     <span>CUSTOMIZE / SCHEDULE VISIT</span>
                   </Link>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleWishlist(product.id)}
-                    aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
-                    className={`px-5 py-3.5 border transition-colors flex items-center justify-center cursor-pointer ${
-                      wishlisted
-                        ? "bg-[#383631] border-[#383631] text-white"
-                        : "bg-[#FFFFFF] border-[#B5A695] text-[#383631] hover:bg-[#EAE7E0]"
-                    }`}
-                  >
-                    <Heart className={`w-4 h-4 ${wishlisted ? "fill-current" : ""}`} />
-                  </button>
                 </div>
               </div>
 

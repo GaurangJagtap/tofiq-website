@@ -34,26 +34,19 @@ export const CategoryPage: React.FC = () => {
           <span className="text-[#383631] font-bold">{currentCategory.name}</span>
         </nav>
 
-        {/* Hero Banner for Category */}
-        <div className="relative overflow-hidden mb-12 border border-[#B5A695]/30 bg-[#FFFFFF] p-4 flex flex-col md:flex-row items-center justify-between shadow-xs">
-          <div className="max-w-xl z-10 p-4 sm:p-8">
-            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.25em] text-[#75695D]">
+        {/* Hero Banner for Category: Elegant Editorial Header (No duplicate unclickable product image) */}
+        <div className="relative overflow-hidden mb-12 border border-[#B5A695]/30 bg-white p-6 sm:p-10 shadow-xs">
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#F5F2EC]/60 rounded-full blur-3xl -z-0 pointer-events-none" />
+          <div className="relative z-10 max-w-2xl">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#75695D]">
               HANDCRAFTED SHOWROOM SERIES
             </span>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-[#383631] mt-1">
+            <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-[#383631] mt-2 mb-3">
               {currentCategory.name}
             </h1>
-            <p className="text-xs sm:text-sm text-[#75695D] mt-2 font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#75695D] font-normal leading-relaxed max-w-xl">
               {currentCategory.description}
             </p>
-          </div>
-
-          <div className="w-full md:w-80 h-56 md:h-64 overflow-hidden border border-[#B5A695]/20">
-            <img
-              src={currentCategory.image}
-              alt={currentCategory.name}
-              className="w-full h-full object-cover"
-            />
           </div>
         </div>
 

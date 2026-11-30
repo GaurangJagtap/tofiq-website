@@ -197,7 +197,6 @@ export const Home: React.FC = () => {
                 <span>View Piece Details</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
-              <span className="text-xs font-mono text-[#75695D]">TF-SOF-001</span>
             </div>
           </div>
 
@@ -248,7 +247,6 @@ export const Home: React.FC = () => {
                 <span>View Piece Details</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
-              <span className="text-xs font-mono text-[#75695D]">TF-TVU-001</span>
             </div>
           </div>
         </div>
@@ -273,7 +271,6 @@ export const Home: React.FC = () => {
                 <span>View Piece Details</span>
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Link>
-              <span className="text-xs font-mono text-[#75695D]">TF-JHL-002</span>
             </div>
           </div>
 
