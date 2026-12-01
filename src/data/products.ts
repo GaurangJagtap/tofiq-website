@@ -478,7 +478,7 @@ export const products: Product[] = [
   },
 
   // ==========================================
-  // CONSOLE TABLES (2 Products)
+  // CONSOLE TABLES (3 Products)
   // ==========================================
   {
     id: "tofiq-con-01",
@@ -518,6 +518,26 @@ export const products: Product[] = [
     ],
     material: "Solid Timber",
     featured: false,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-con-03",
+    slug: "sheesham-console-table-carved-mirror-set",
+    name: "Carved Sheesham Console Table & Oval Mirror Ensemble",
+    sku: "TF-CON-003",
+    category: "console-tables",
+    categoryName: "Console & Accent Tables",
+    room: "living",
+    collection: "living-room",
+    collectionName: "Living Room Showcase",
+    shortDescription: "Hand-carved solid sheesham entryway console table featuring brass-embossed drawer panels paired with an ornate oval wall mirror.",
+    description: "An architectural foyer and living room statement pairing solid seasoned sheesham craftsmanship with delicate hand-engraved brass drawer fronts, scrolled floral apron carving, tapered fluted legs, and a matching hand-carved oval wall mirror frame.",
+    images: [
+      "/furniture/Consol table/sheesham-console-table-carved-mirror-set.jpg"
+    ],
+    material: "Solid Sheesham Wood, Embossed Brass & Mirror Glass",
+    feature: "Carved Apron, Brass Drawers & Oval Mirror",
+    featured: true,
     isLivingHero: true,
   },
 
@@ -568,7 +588,7 @@ export const products: Product[] = [
   },
 
   // ==========================================
-  // BEDS & BEDROOM SUITES (2 Products)
+  // BEDS & BEDROOM SUITES (3 Products)
   // ==========================================
   {
     id: "tofiq-bed-01",
@@ -610,6 +630,26 @@ export const products: Product[] = [
     material: "Solid Sheesham Wood",
     dimensions: "72\" Width x 78\" Length (King Size)",
     size: "King Size (72x78)",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-bed-03",
+    slug: "sheesham-storage-headboard-bed",
+    name: "Solid Sheesham Wood Storage Headboard Bed",
+    sku: "TF-BED-003",
+    category: "beds",
+    categoryName: "Beds & Bedroom Suites",
+    room: "bedroom",
+    collection: "bedroom-sanctuary",
+    collectionName: "Sanctuary Bedroom Suite",
+    shortDescription: "Solid sheesham wood bed crafted with an architectural storage headboard featuring dual brass-latched side cabinets and an open central display niche.",
+    description: "Designed for practical everyday luxury, this solid sheesham wood bed celebrates rich amber-walnut timber grain patterns alongside a built-in storage headboard featuring twin cupboard compartments with brass latches and a spacious central recess for bedside essentials.",
+    images: [
+      "/furniture/Bed/sheesham-storage-headboard-bed.jpg"
+    ],
+    material: "Solid Sheesham Wood & Brass Latches",
+    feature: "Built-In Cabinet Storage Headboard",
     featured: true,
     isLivingHero: false,
   },

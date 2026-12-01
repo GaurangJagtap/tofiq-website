@@ -52,7 +52,7 @@ export const categories: Category[] = [
     tagline: "Entryway & Living Accents",
     description: "Slender solid sheesham console tables with brass ornamentation, designed to elevate foyers, hallways, and living room vignettes.",
     image: "/furniture/Consol table/Consol table brass design Shisham wood Size 60 inch length 30 inch height 20 inch depth.png",
-    itemCount: 2,
+    itemCount: 3,
     featured: true,
   },
   {
@@ -74,7 +74,7 @@ export const categories: Category[] = [
     tagline: "Sanctuary of Restful Luxury",
     description: "Commanding 72x78 king-size solid sheesham wood beds featuring integrated hydraulic lift storage and hand-rubbed timber finishes.",
     image: "/furniture/Bed/Bed king size hydraulic Size 72x78.png",
-    itemCount: 2,
+    itemCount: 3,
     featured: true,
   },
   {

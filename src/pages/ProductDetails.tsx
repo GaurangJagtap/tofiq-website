@@ -33,13 +33,15 @@ export const ProductDetails: React.FC = () => {
 
   const relatedProducts = getRelatedProducts(product.id, product.category, 4);
 
-  // Determine if this item is tall/vertical (mandirs, crockery, wardrobes, bar units)
+  // Determine if this item is tall/vertical (mandirs, crockery, wardrobes, bar units, mirrors, table & mirror ensemble)
   const isTallItem = 
     product.category === "mandirs" || 
     product.category === "mandir" ||
     product.category === "crockery-units" || 
     product.category === "wardrobes" || 
-    product.category === "bar-units";
+    product.category === "bar-units" ||
+    product.category === "mirrors" ||
+    product.id === "tofiq-con-03";
 
   // Previous & Next Navigation in the same category
   const categoryProducts = products.filter((p) => p.category === product.category);
