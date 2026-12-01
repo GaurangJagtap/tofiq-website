@@ -16,13 +16,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   const badgeText = product.feature || (product.room === "living" ? "Living Room" : product.categoryName);
 
-  // Check if this item is naturally tall/vertical or special piece (Mandir, Crockery, Wardrobe, Bar Unit, Mirror, Table & Mirror set)
+  // Check if this item is naturally tall/vertical or special piece (Mandir, Crockery, Wardrobe, Bar Unit, Jhula, Mirror, Table & Mirror set)
   const isTallItem = 
     product.category === "mandirs" || 
     product.category === "mandir" ||
     product.category === "crockery-units" || 
     product.category === "wardrobes" || 
     product.category === "bar-units" ||
+    product.category === "jhulas" ||
     product.category === "mirrors" ||
     product.id === "tofiq-con-03";
 

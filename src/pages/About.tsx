@@ -22,7 +22,7 @@ export const About: React.FC = () => {
         <nav className="text-xs text-[#75695D] mb-8 flex items-center space-x-2">
           <Link to="/" className="hover:text-[#383631]">Home</Link>
           <span>/</span>
-          <span className="text-[#383631] font-bold">About TOFIQ Furniture</span>
+          <span className="text-[#383631] font-bold">About {siteConfig.brandName}</span>
         </nav>
 
         {/* Hero Introduction */}
@@ -34,17 +34,35 @@ export const About: React.FC = () => {
             Crafting Furniture with Experience, Passion and Tradition.
           </h1>
           <p className="text-sm sm:text-base text-[#75695D] leading-relaxed">
-            TOFIQ Furniture, led by proprietor Mr. Tofik Ali, brings over a decade of manufacturing experience in creating distinctive solid wood furniture and bespoke interior solutions.
+            {siteConfig.brandName}, led by proprietor Mr. Tofik Ali, brings over a decade of manufacturing experience in creating distinctive solid wood furniture and bespoke interior solutions.
           </p>
         </div>
 
-        {/* Editorial Showcase Image */}
-        <div className="aspect-16/7 max-h-[460px] w-full overflow-hidden border border-[#B5A695]/30 mb-20 bg-[#FAF9F5] p-4 flex items-center justify-center shadow-sm">
-          <img
-            src="/furniture/Sofa/gemini-2.5-flash-image_Create_a_premium_photorealistic_interior_lifestyle_photograph_featuring_this_tra-0.jpg.jpeg"
-            alt="TOFIQ Showroom Handcrafted Furniture"
-            className="w-full h-full object-cover"
-          />
+        {/* Proprietor & Workshop Spotlight */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-20 bg-white border border-[#B5A695]/30 p-5 sm:p-8 shadow-sm">
+          <div className="lg:col-span-5">
+            <div className="aspect-[1792/1924] max-h-[440px] w-full overflow-hidden bg-[#FAF9F5] border border-[#B5A695]/20">
+              <img
+                src="/founder-tofiq-ali.png"
+                alt="Mr. Tofik Ali — Proprietor of HandCrafted Wood Elegance"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7 space-y-4 sm:px-4">
+            <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[#B5A695] block">
+              MEET THE FOUNDER &amp; PROPRIETOR
+            </span>
+            <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#383631]">
+              Mr. Tofik Ali
+            </h2>
+            <p className="text-xs sm:text-sm text-[#75695D] leading-relaxed">
+              With over a decade of hands-on furniture manufacturing experience, Mr. Tofik Ali founded HandCrafted Wood Elegance on a simple promise: every family deserves solid seasoned timber furniture crafted with heirloom joinery rather than short-lived factory particle board.
+            </p>
+            <p className="text-xs sm:text-sm text-[#75695D] leading-relaxed">
+              From hand-picking aged Sheesham and Teak wood planks to personally inspecting intricate brass inlays and final hand-rubbed finishes, Mr. Tofik Ali remains directly involved with every custom order and showroom creation—standing behind our work with a written <strong>10-Year Warranty</strong>.
+            </p>
+          </div>
         </div>
 
         {/* Brand Narrative & Trust Pillars */}

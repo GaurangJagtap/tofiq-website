@@ -542,7 +542,7 @@ export const products: Product[] = [
   },
 
   // ==========================================
-  // ROYAL JHULAS & SWINGS (2 Products)
+  // ROYAL JHULAS & SWINGS (3 Products)
   // ==========================================
   {
     id: "tofiq-jhu-01",
@@ -583,6 +583,26 @@ export const products: Product[] = [
     material: "Solid Sheesham Wood & Solid Brass Chains",
     dimensions: "65\" Length x 36\" Depth x 60\" Height",
     feature: "Hand-Carved & Brass Suspension",
+    featured: true,
+    isLivingHero: true,
+  },
+  {
+    id: "tofiq-jhu-03",
+    slug: "brass-inlaid-standing-sheesham-jhula",
+    name: "Royal Standing Sheesham Jhula with Brass Sheet Inlays",
+    sku: "TF-JHU-003",
+    category: "jhulas",
+    categoryName: "Jhulas & Royal Swings",
+    room: "living",
+    collection: "royal-swings",
+    collectionName: "Royal Maharaja Swings",
+    shortDescription: "Freestanding solid sheesham indoor swing adorned with embossed brass pillar cladding, turned wooden finials, heavy brass chains, and a cushioned seat.",
+    description: "Designed as an architectural centerpiece for grand living halls and covered courtyards, this solid sheesham wood swing unites traditional brass repoussé metalwork along each pillar and crossbar with turned wooden finials, cast brass link chains, and tailored upholstered comfort.",
+    images: [
+      "/furniture/Jhula/brass-inlaid-standing-jhula.png"
+    ],
+    material: "Solid Sheesham Wood, Embossed Brass & Cast Brass Chains",
+    feature: "Brass Pillar Inlays & Cushioned Seat",
     featured: true,
     isLivingHero: true,
   },
@@ -646,7 +666,7 @@ export const products: Product[] = [
     shortDescription: "Solid sheesham wood bed crafted with an architectural storage headboard featuring dual brass-latched side cabinets and an open central display niche.",
     description: "Designed for practical everyday luxury, this solid sheesham wood bed celebrates rich amber-walnut timber grain patterns alongside a built-in storage headboard featuring twin cupboard compartments with brass latches and a spacious central recess for bedside essentials.",
     images: [
-      "/furniture/Bed/sheesham-storage-headboard-bed.jpg"
+      "/furniture/Bed/sheesham-storage-headboard-bed.png"
     ],
     material: "Solid Sheesham Wood & Brass Latches",
     feature: "Built-In Cabinet Storage Headboard",

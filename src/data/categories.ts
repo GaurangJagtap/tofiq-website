@@ -63,7 +63,7 @@ export const categories: Category[] = [
     tagline: "Grand Rajasthani Courtyard Luxury",
     description: "Regal sheesham wood indoor swings with full artisan hand-carvings and heavy solid brass suspension chains.",
     image: "/furniture/Jhula/Maharaja jhula shisham wood full carving design brass chain Size length 94 inch depth 46 inch height 87 inch.png",
-    itemCount: 2,
+    itemCount: 3,
     featured: true,
   },
   {

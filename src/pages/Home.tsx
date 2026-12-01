@@ -655,6 +655,95 @@ export const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* ========================================================================= */}
+      {/* 9. OWNER & PROPRIETOR TRUST SECTION — MR. TOFIK ALI                       */}
+      {/* ========================================================================= */}
+      <section className="py-20 lg:py-24 bg-[#FAF8F5] border-t border-[#B5A695]/25">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+            {/* Proprietor Portrait */}
+            <div className="lg:col-span-5">
+              <div className="relative overflow-hidden shadow-xl border border-[#B5A695]/30 bg-white p-3">
+                <div className="aspect-[1792/1924] overflow-hidden bg-[#F5F3EE]">
+                  <img
+                    src="/founder-tofiq-ali.png"
+                    alt="Mr. Tofik Ali — Founder & Proprietor, HandCrafted Wood Elegance"
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <div className="pt-4 pb-1 px-2 flex items-center justify-between border-t border-[#EAE7E0] mt-3">
+                  <div>
+                    <p className="font-serif font-bold text-lg text-[#383631]">Mr. Tofik Ali</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#75695D]">
+                      Founder &amp; Master Proprietor
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1 bg-[#383631] text-white">
+                    10+ Yrs Exp
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Founder Promise & Trust Narrative */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-2">
+                <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#B5A695] block">
+                  DIRECT FROM OUR WORKSHOP TO YOUR HOME
+                </span>
+                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#383631] leading-tight">
+                  Craftsmanship Backed by Personal Accountability
+                </h2>
+              </div>
+
+              <div className="space-y-4 text-sm text-[#5C534A] leading-relaxed">
+                <p>
+                  With over <strong>10 years of dedicated manufacturing expertise</strong>, proprietor <strong>Mr. Tofik Ali</strong> personally oversees timber selection, seasoning, hand-carving, and final polishing across our entire showroom collection.
+                </p>
+                <p>
+                  Because every Sheesham and Teak creation is crafted in our <strong>own in-house workshop</strong> without middlemen, you work directly with the maker—ensuring genuine solid wood integrity, honest pricing, and full customization tailored to your home’s exact measurements.
+                </p>
+              </div>
+
+              {/* Three Founder Guarantees */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#B5A695]/25">
+                <div className="pt-2">
+                  <p className="font-serif font-bold text-base text-[#383631]">100% Solid Timber</p>
+                  <p className="text-xs text-[#75695D] mt-0.5">Seasoned Indian Sheesham &amp; Teak wood only</p>
+                </div>
+                <div className="pt-2">
+                  <p className="font-serif font-bold text-base text-[#383631]">Own Manufacturing</p>
+                  <p className="text-xs text-[#75695D] mt-0.5">Crafted in-house with direct artisan oversight</p>
+                </div>
+                <div className="pt-2">
+                  <p className="font-serif font-bold text-base text-[#383631]">10-Year Warranty</p>
+                  <p className="text-xs text-[#75695D] mt-0.5">Written assurance on structural durability</p>
+                </div>
+              </div>
+
+              <div className="pt-2 flex flex-wrap gap-4 items-center">
+                <a
+                  href={getWhatsAppLink("Hello Mr. Tofik Ali, I would like to discuss custom furniture or enquire about a showroom piece.")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center px-7 py-3.5 bg-[#25D366] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#1EBE5D] transition-colors shadow-sm"
+                >
+                  <MessageCircle className="w-4 h-4 mr-2 fill-current" />
+                  <span>Message Mr. Tofik Ali</span>
+                </a>
+                <Link
+                  to="/about"
+                  className="inline-flex items-center px-6 py-3.5 border border-[#383631] text-[#383631] text-xs font-bold uppercase tracking-widest hover:bg-[#383631] hover:text-white transition-colors"
+                >
+                  <span>Read Our Workshop Story</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 };
