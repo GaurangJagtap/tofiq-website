@@ -471,16 +471,7 @@ export const Home: React.FC = () => {
       {/* ========================================================================= */}
       {/* 6. CONTINUOUS AUTO-MARQUEE STREAM (Light Luxury Background & Large Cards)  */}
       {/* ========================================================================= */}
-      <section className="py-16 bg-[#F5F2EC] border-b border-[#B5A695]/30 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 flex items-center justify-between">
-          <span className="text-xs uppercase font-bold tracking-widest text-[#383631]">
-            Live Showroom Stream • Auto-Updating Catalogue
-          </span>
-          <span className="text-xs text-[#75695D] font-medium hidden sm:inline">
-            Hover over any piece to inspect
-          </span>
-        </div>
-
+      <section className="py-12 bg-[#F5F2EC] border-b border-[#B5A695]/30 overflow-hidden">
         <div className="relative overflow-hidden w-full">
           <div className="animate-marquee flex gap-8 items-center">
             {products.slice(0, 16).map((item, idx) => (
