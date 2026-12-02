@@ -138,7 +138,7 @@ export const Home: React.FC = () => {
           <div className="max-w-2xl space-y-6">
             <div className="inline-flex items-center space-x-2 text-[11px] font-bold tracking-[0.28em] uppercase text-[#75695D]">
               <span className="w-8 h-px bg-[#B5A695]"></span>
-              <span>SHEESHAM &amp; TEAK ANTIQUE ARTISTRY • CREATICITY MALL, PUNE</span>
+              <span>HANDCRAFTED WOOD ELEGANCE • CREATICITY MALL, PUNE</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-[#383631] tracking-tight leading-[1.1]">
@@ -147,7 +147,7 @@ export const Home: React.FC = () => {
             </h1>
 
             <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed max-w-xl font-normal">
-              Step inside our handcrafted furniture showroom at Creaticity Mall, Yerawada, Pune. Solid Sheesham (Shisham) and Teak wood antique furniture, brass-inlaid TV consoles, haveli armoires, and royal swings built in our own workshop with a 10-year warranty.
+              Welcome to <strong>HandCrafted Wood Elegance</strong> at Creaticity Mall, Yerawada, Pune. Explore solid Sheesham (Shisham) and Teak wood antique furniture, brass-inlaid TV consoles, haveli armoires, and royal swings built in our own workshop with a 10-year warranty.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-4 items-center">
