@@ -96,7 +96,7 @@ export const Shop: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D]">
-                COMPLETE TOFIQ SHOWROOM
+                COMPLETE HANDCRAFTED WOOD ELEGANCE SHOWROOM
               </span>
               <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631] tracking-tight mt-1">
                 All Furniture & Handcrafted Collections

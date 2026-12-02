@@ -83,7 +83,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-[#EAE7E0]/85">
               <li>
                 <Link to="/about" className="hover:text-white transition-colors">
-                  About TOFIQ Furniture
+                  About {siteConfig.brandName}
                 </Link>
               </li>
               <li>

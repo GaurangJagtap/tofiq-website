@@ -41,11 +41,11 @@ export const About: React.FC = () => {
         {/* Proprietor & Workshop Spotlight */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-20 bg-white border border-[#B5A695]/30 p-5 sm:p-8 shadow-sm">
           <div className="lg:col-span-5">
-            <div className="aspect-[1792/1924] max-h-[440px] w-full overflow-hidden bg-[#FAF9F5] border border-[#B5A695]/20">
+            <div className="max-w-sm lg:max-w-full mx-auto aspect-[1792/1924] w-full overflow-hidden bg-[#FAF9F5] border border-[#B5A695]/20">
               <img
                 src="/founder-tofiq-ali.png"
                 alt="Mr. Tofik Ali — Proprietor of HandCrafted Wood Elegance"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-contain"
               />
             </div>
           </div>
@@ -76,7 +76,7 @@ export const About: React.FC = () => {
             </h2>
             <div className="space-y-4 text-xs sm:text-sm text-[#75695D] leading-relaxed">
               <p>
-                TOFIQ Furniture, led by proprietor <strong>Mr. Tofik Ali</strong>, brings over a decade of experience in creating distinctive furniture for beautiful living spaces. With our own manufacturing capabilities, we focus on handcrafted furniture, distinctive antique-inspired designs, and quality woodwork that stands apart from mass-produced retail alternatives.
+                {siteConfig.brandName}, led by proprietor <strong>Mr. Tofik Ali</strong>, brings over a decade of experience in creating distinctive furniture for beautiful living spaces. With our own manufacturing capabilities, we focus on handcrafted furniture, distinctive antique-inspired designs, and quality woodwork that stands apart from mass-produced retail alternatives.
               </p>
               <p>
                 Our specialities include <strong>Sheesham wood and Teak wood furniture</strong>, combining timeless design with the rich organic character of natural wood grain. From individual heirloom pieces to complete customised specifications, we work towards creating furniture that reflects each customer’s exact preferences and functional needs.
@@ -87,7 +87,7 @@ export const About: React.FC = () => {
             </div>
             <div className="pt-2">
               <a
-                href={getWhatsAppLink("Hello Mr. Tofik Ali, I read about TOFIQ Furniture and would like to discuss a custom order.")}
+                href={getWhatsAppLink("Hello Mr. Tofik Ali, I read about HandCrafted Wood Elegance and would like to discuss a custom order.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center px-6 py-3.5 bg-[#383631] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#75695D] transition-colors"
@@ -100,7 +100,7 @@ export const About: React.FC = () => {
 
           <div className="lg:col-span-6 bg-[#FFFFFF] border border-[#B5A695]/30 p-8 sm:p-10 space-y-6 shadow-xs">
             <h3 className="font-serif text-lg font-bold text-[#383631] uppercase tracking-wider pb-2 border-b border-[#EAE7E0]">
-              The TOFIQ Trust Pillars
+              {siteConfig.brandName} Trust Pillars
             </h3>
             <div className="space-y-5 text-xs text-[#75695D]">
               <div className="flex items-start space-x-3.5">

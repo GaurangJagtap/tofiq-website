@@ -74,7 +74,7 @@ export const Contact: React.FC = () => {
             PROPRIETOR: {siteConfig.proprietor.toUpperCase()}
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#383631] tracking-tight mt-1">
-            Connect With TOFIQ Furniture
+            Connect With {siteConfig.brandName}
           </h1>
           <p className="text-sm text-[#75695D] mt-2 leading-relaxed">
             Have a custom furniture order, room layout dimension query, or would like to visit our showroom and manufacturing workshop? Speak directly with proprietor Mr. Tofik Ali.
@@ -330,7 +330,7 @@ export const Contact: React.FC = () => {
               <div className="text-center p-6 space-y-2 max-w-md">
                 <MapPin className="w-8 h-8 text-[#B5A695] mx-auto" />
                 <h3 className="font-serif font-bold text-sm text-[#383631]">
-                  TOFIQ Furniture Showroom
+                  {siteConfig.brandName} Showroom
                 </h3>
                 <p className="text-xs text-[#75695D]">
                   Proprietor: Mr. Tofik Ali ({siteConfig.phoneDisplay})

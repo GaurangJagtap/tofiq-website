@@ -663,12 +663,12 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             {/* Proprietor Portrait */}
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden shadow-xl border border-[#B5A695]/30 bg-white p-3">
+              <div className="relative max-w-sm lg:max-w-full mx-auto overflow-hidden shadow-xl border border-[#B5A695]/30 bg-white p-3">
                 <div className="aspect-[1792/1924] overflow-hidden bg-[#F5F3EE]">
                   <img
                     src="/founder-tofiq-ali.png"
                     alt="Mr. Tofik Ali — Founder & Proprietor, HandCrafted Wood Elegance"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <div className="pt-4 pb-1 px-2 flex items-center justify-between border-t border-[#EAE7E0] mt-3">
