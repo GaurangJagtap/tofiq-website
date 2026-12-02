@@ -24,8 +24,18 @@ import {
   getLivingRoomProducts
 } from "../data/products";
 import { ProductCard } from "../components/product/ProductCard";
+import { useSeo } from "../hooks/useSeo";
 
 export const Home: React.FC = () => {
+  useSeo({
+    title: "HandCrafted Wood Elegance — Sheesham & Shisham Wood Antique Furniture | Creaticity Mall, Pune",
+    description:
+      "Visit HandCrafted Wood Elegance at Creaticity Mall, Yerawada, Pune. Heirloom Sheesham (Shisham) & Teak wood antique furniture, hand-carved sofas, brass-inlaid TV units, Maharaja jhulas & custom furniture with a 10-year warranty.",
+    canonicalPath: "/",
+    keywords:
+      "Sheesham wood furniture Pune, Shisham wood furniture, antique furniture Pune, Creaticity Mall Yerawada furniture, solid wood furniture showroom Pune, Maharaja jhula, brass inlay cabinet, HandCrafted Wood Elegance",
+  });
+
   const livingRoomProducts = getLivingRoomProducts();
   const featuredProducts = getFeaturedProducts();
   const navigate = useNavigate();
@@ -128,7 +138,7 @@ export const Home: React.FC = () => {
           <div className="max-w-2xl space-y-6">
             <div className="inline-flex items-center space-x-2 text-[11px] font-bold tracking-[0.28em] uppercase text-[#75695D]">
               <span className="w-8 h-px bg-[#B5A695]"></span>
-              <span>HEIRLOOM TIMBER & ANTIQUE ARTISTRY</span>
+              <span>SHEESHAM &amp; TEAK ANTIQUE ARTISTRY • CREATICITY MALL, PUNE</span>
             </div>
 
             <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-[#383631] tracking-tight leading-[1.1]">
@@ -137,7 +147,7 @@ export const Home: React.FC = () => {
             </h1>
 
             <p className="text-sm sm:text-base text-[#5C534A] leading-relaxed max-w-xl font-normal">
-              Step inside our handcrafted furniture showroom. Masterpiece Sheesham and Teak wood suites, brass-inlaid TV consoles, haveli armoires, and royal swings built in our own workshop with a 10-year warranty.
+              Step inside our handcrafted furniture showroom at Creaticity Mall, Yerawada, Pune. Solid Sheesham (Shisham) and Teak wood antique furniture, brass-inlaid TV consoles, haveli armoires, and royal swings built in our own workshop with a 10-year warranty.
             </p>
 
             <div className="pt-4 flex flex-wrap gap-4 items-center">
@@ -636,7 +646,7 @@ export const Home: React.FC = () => {
             Experience Handcrafted Timber in Person
           </h2>
           <p className="text-sm text-[#EAE7E0]/80 leading-relaxed max-w-xl mx-auto">
-            Connect directly with proprietor Mr. Tofik Ali or showroom representative Hasib Ali for real-time video tours, wood polish samples, and tailored quotes.
+            Visit us at Creaticity Mall, Yerawada, Pune or connect directly with proprietor Mr. Tofik Ali or showroom representative Hasib Ali for real-time video tours, wood polish samples, and tailored quotes.
           </p>
           <div className="pt-4 flex flex-wrap justify-center gap-4">
             <a

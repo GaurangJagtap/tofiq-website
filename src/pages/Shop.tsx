@@ -5,8 +5,18 @@ import { products } from "../data/products";
 import { categories } from "../data/categories";
 import { collections } from "../data/collections";
 import { ProductCard } from "../components/product/ProductCard";
+import { useSeo } from "../hooks/useSeo";
 
 export const Shop: React.FC = () => {
+  useSeo({
+    title: "All Sheesham & Shisham Wood Antique Furniture Catalogue — Pune | HandCrafted Wood Elegance",
+    description:
+      "Browse all 50+ solid Sheesham (Shisham) & Teak wood furniture pieces, antique brass-inlaid cabinets, sofas, beds, mandirs & jhulas at HandCrafted Wood Elegance, Creaticity Mall, Yerawada, Pune.",
+    canonicalPath: "/shop",
+    keywords:
+      "Sheesham wood furniture catalogue, Shisham wood furniture Pune, antique wood furniture, solid wood sofas, mandir, jhula, Creaticity Mall Pune",
+  });
+
   const [searchParams, setSearchParams] = useSearchParams();
 
   const currentCategory = searchParams.get("category") || "all";
@@ -52,13 +62,14 @@ export const Shop: React.FC = () => {
           return false;
         }
         if (searchTerm.trim()) {
-          const q = searchTerm.toLowerCase();
-          const matchName = p.name.toLowerCase().includes(q);
-          const matchCat = p.categoryName.toLowerCase().includes(q);
-          const matchDesc = p.description.toLowerCase().includes(q);
-          const matchMat = p.material ? p.material.toLowerCase().includes(q) : false;
-          const matchDim = p.dimensions ? p.dimensions.toLowerCase().includes(q) : false;
-          const matchSku = p.sku.toLowerCase().includes(q);
+          const q = searchTerm.toLowerCase().replace(/shisham/g, "sheesham");
+          const normalize = (s?: string) => (s ? s.toLowerCase().replace(/shisham/g, "sheesham") : "");
+          const matchName = normalize(p.name).includes(q);
+          const matchCat = normalize(p.categoryName).includes(q);
+          const matchDesc = normalize(p.description).includes(q);
+          const matchMat = normalize(p.material).includes(q);
+          const matchDim = normalize(p.dimensions).includes(q);
+          const matchSku = normalize(p.sku).includes(q);
           if (!matchName && !matchCat && !matchDesc && !matchMat && !matchDim && !matchSku) {
             return false;
           }

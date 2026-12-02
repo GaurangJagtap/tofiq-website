@@ -41,9 +41,9 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   brandName: "HandCrafted Wood Elegance",
   proprietor: "Mr. Tofik Ali",
-  brandTagline: "Handcrafted Solid Wood & Distinctive Antique Designs",
-  brandDescription: "Led by proprietor Mr. Tofik Ali with 10+ years of manufacturing experience, HandCrafted Wood Elegance specializes in premium Sheesham and Teak wood furniture, custom made-to-order creations, modular solutions, and interior woodwork backed by an assured 10-year warranty.",
-  announcementText: "HandCrafted Wood Elegance • 10+ Years of Craftsmanship • Own Manufacturing • 10-Year Assured Warranty • Sheesham & Teak Wood",
+  brandTagline: "Handcrafted Solid Wood & Distinctive Antique Designs — Pune",
+  brandDescription: "Located at Creaticity Mall, Yerawada, Pune and led by proprietor Mr. Tofik Ali with 10+ years of manufacturing experience, HandCrafted Wood Elegance specializes in Sheesham (Shisham) wood and Teak wood antique furniture, custom made-to-order creations, modular solutions, and interior woodwork backed by an assured 10-year warranty.",
+  announcementText: "HandCrafted Wood Elegance • Creaticity Mall, Yerawada, Pune • 10+ Years Craftsmanship • 10-Year Warranty • Sheesham & Teak Wood",
   experienceYears: "10+ Years",
   manufacturingType: "Own Manufacturing",
   warranty: "10-Year Warranty",
@@ -55,14 +55,14 @@ export const siteConfig: SiteConfig = {
   secondaryPhoneNumber: "+918805524163",
   secondaryPhoneDisplay: "+91 8805524163",
   whatsappNumber: "919834044163", // Official WhatsApp of Mr. Tofik Ali (Hasib Ali not linked to WhatsApp)
-  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your HandCrafted Wood Elegance website and would like to enquire about your furniture collection and custom manufacturing services.",
+  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your HandCrafted Wood Elegance showroom website (Creaticity Mall, Yerawada, Pune) and would like to enquire about your furniture collection.",
   email: "contact@handcraftedwoodelegance.com",
-  shopAddress: "HandCrafted Wood Elegance Showroom & Manufacturing Workshop",
+  shopAddress: "Creaticity Mall, Yerawada, Pune, Maharashtra 411006",
   businessHours: "Monday – Saturday: 10:00 AM – 8:30 PM | Sunday: 11:00 AM – 7:00 PM",
 
   // Google Maps
-  googleMapsEmbedUrl: "",
-  googleMapsDirectionsUrl: "",
+  googleMapsEmbedUrl: "https://maps.google.com/maps?q=Creaticity%20Mall,%20Yerawada,%20Pune,%20Maharashtra%20411006&t=&z=15&ie=UTF8&iwloc=&output=embed",
+  googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Creaticity+Mall+Yerawada+Pune+Maharashtra+411006",
 
   // Social Channels
   instagramUrl: "https://instagram.com",

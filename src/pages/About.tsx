@@ -13,8 +13,16 @@ import {
   ArrowRight
 } from "lucide-react";
 import { siteConfig, getServiceWhatsAppLink, getWhatsAppLink } from "../config/siteConfig";
+import { useSeo } from "../hooks/useSeo";
 
 export const About: React.FC = () => {
+  useSeo({
+    title: "About HandCrafted Wood Elegance — Mr. Tofik Ali | Creaticity Mall, Yerawada, Pune",
+    description:
+      "Led by proprietor Mr. Tofik Ali with 10+ years of in-house manufacturing experience at Creaticity Mall, Yerawada, Pune. Solid Sheesham (Shisham) & Teak antique furniture with a 10-year warranty.",
+    canonicalPath: "/about",
+  });
+
   return (
     <div className="bg-[#F5F3EE] min-h-screen py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

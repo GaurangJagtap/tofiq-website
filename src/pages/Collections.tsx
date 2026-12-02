@@ -4,8 +4,16 @@ import { ArrowRight, Sparkles } from "lucide-react";
 import { collections } from "../data/collections";
 import { products } from "../data/products";
 import { ProductCard } from "../components/product/ProductCard";
+import { useSeo } from "../hooks/useSeo";
 
 export const CollectionsPage: React.FC = () => {
+  useSeo({
+    title: "Curated Antique & Sheesham Wood Collections — Creaticity Mall, Pune | HandCrafted Wood Elegance",
+    description:
+      "Explore curated Sheesham (Shisham) & Teak collections: Living Room Showcase, Royal Maharaja Swings, Brass-Inlaid Series, Sanctuary Bedroom Suites, and Dining Displays at Creaticity Mall, Yerawada, Pune.",
+    canonicalPath: "/collections",
+  });
+
   return (
     <div className="bg-[#F5F3EE] min-h-screen py-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

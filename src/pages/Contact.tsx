@@ -13,8 +13,16 @@ import {
   Factory
 } from "lucide-react";
 import { siteConfig, getWhatsAppLink, getDirectionsLink } from "../config/siteConfig";
+import { useSeo } from "../hooks/useSeo";
 
 export const Contact: React.FC = () => {
+  useSeo({
+    title: "Visit Showroom at Creaticity Mall, Yerawada, Pune | HandCrafted Wood Elegance",
+    description:
+      "Visit HandCrafted Wood Elegance at Creaticity Mall, Yerawada, Pune or contact Mr. Tofik Ali (+91 9834044163) and Hasib Ali (+91 8805524163) for custom Sheesham (Shisham) & antique wood furniture.",
+    canonicalPath: "/contact",
+  });
+
   const [searchParams] = useSearchParams();
   const initialSubject = searchParams.get("subject") || "";
 
@@ -315,16 +323,14 @@ export const Contact: React.FC = () => {
             </a>
           </div>
 
-          <div className="relative aspect-16/7 min-h-[260px] w-full bg-[#FAF9F5] border border-[#B5A695]/20 overflow-hidden flex items-center justify-center">
+          <div className="relative h-[340px] sm:h-[420px] w-full bg-[#FAF9F5] border border-[#B5A695]/20 overflow-hidden flex items-center justify-center">
             {siteConfig.googleMapsEmbedUrl ? (
               <iframe
                 src={siteConfig.googleMapsEmbedUrl}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
+                className="w-full h-full border-0"
                 allowFullScreen={false}
                 loading="lazy"
-                title="Google Maps Location"
+                title="HandCrafted Wood Elegance — Creaticity Mall, Yerawada, Pune"
               />
             ) : (
               <div className="text-center p-6 space-y-2 max-w-md">

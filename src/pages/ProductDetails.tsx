@@ -11,6 +11,7 @@ import {
 import { getProductBySlug, getRelatedProducts, products } from "../data/products";
 import { siteConfig, getProductWhatsAppLink } from "../config/siteConfig";
 import { ProductCard } from "../components/product/ProductCard";
+import { useSeo } from "../hooks/useSeo";
 
 export const ProductDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -18,6 +19,19 @@ export const ProductDetails: React.FC = () => {
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  useSeo({
+    title: product
+      ? `${product.name} | HandCrafted Wood Elegance — Pune`
+      : "Handcrafted Solid Wood Piece | HandCrafted Wood Elegance",
+    description: product
+      ? `${product.shortDescription || product.description} Handcrafted in ${product.material || "solid Sheesham wood"}. Visit Creaticity Mall, Yerawada, Pune.`
+      : "Explore antique solid Sheesham and Teak wood furniture at HandCrafted Wood Elegance, Creaticity Mall, Yerawada, Pune.",
+    canonicalPath: product ? `/product/${product.slug}` : "/shop",
+    keywords: product
+      ? `${product.name}, ${product.categoryName}, Sheesham wood furniture Pune, Shisham wood, antique furniture Creaticity Mall`
+      : undefined,
+  });
 
   if (!product) {
     return (

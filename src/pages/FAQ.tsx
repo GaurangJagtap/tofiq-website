@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { useSeo } from "../hooks/useSeo";
 
 interface FAQItem {
   question: string;
@@ -31,6 +32,13 @@ const faqs: FAQItem[] = [
 ];
 
 export const FAQ: React.FC = () => {
+  useSeo({
+    title: "Furniture FAQs — Sheesham & Antique Wood Care | HandCrafted Wood Elegance Pune",
+    description:
+      "Answers about authentic Sheesham (Shisham) & Teak antique wood furniture, custom sizing, 10-year warranty, and delivery from Creaticity Mall, Yerawada, Pune.",
+    canonicalPath: "/faq",
+  });
+
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
