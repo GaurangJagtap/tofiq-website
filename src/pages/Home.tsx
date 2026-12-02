@@ -28,12 +28,12 @@ import { useSeo } from "../hooks/useSeo";
 
 export const Home: React.FC = () => {
   useSeo({
-    title: "HandCrafted Wood Elegance — Sheesham & Shisham Wood Antique Furniture | Creaticity Mall, Pune",
+    title: "Handcrafted Wood Elegance — Sheesham & Shisham Wood Antique Furniture | Creaticity Mall, Pune",
     description:
-      "Visit HandCrafted Wood Elegance at Creaticity Mall, Yerawada, Pune. Heirloom Sheesham (Shisham) & Teak wood antique furniture, hand-carved sofas, brass-inlaid TV units, Maharaja jhulas & custom furniture with a 10-year warranty.",
+      "Visit Handcrafted Wood Elegance (Hand Crafted Wood Elegance) at Creaticity Mall, Yerawada, Pune. Heirloom Sheesham (Shisham) & Teak wood antique furniture, hand-carved sofas, brass-inlaid TV units, Maharaja jhulas & custom furniture with a 10-year warranty.",
     canonicalPath: "/",
     keywords:
-      "Sheesham wood furniture Pune, Shisham wood furniture, antique furniture Pune, Creaticity Mall Yerawada furniture, solid wood furniture showroom Pune, Maharaja jhula, brass inlay cabinet, HandCrafted Wood Elegance",
+      "Handcrafted Wood Elegance, HandCrafted Wood Elegance, Hand Crafted Wood Elegance, Sheesham wood furniture Pune, Shisham wood furniture, antique furniture Pune, Creaticity Mall Yerawada furniture",
   });
 
   const livingRoomProducts = getLivingRoomProducts();
