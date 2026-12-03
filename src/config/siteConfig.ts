@@ -55,14 +55,14 @@ export const siteConfig: SiteConfig = {
   secondaryPhoneNumber: "+918805524163",
   secondaryPhoneDisplay: "+91 8805524163",
   whatsappNumber: "919834044163", // Official WhatsApp of Mr. Tofik Ali (Hasib Ali not linked to WhatsApp)
-  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your HandCrafted Wood Elegance showroom website (Creaticity Mall, Yerawada, Pune) and would like to enquire about your furniture collection.",
+  whatsappDefaultMessage: "Hello Mr. Tofik Ali, I visited your HandCrafted Wood Elegance showroom website (Lower Ground Floor, Creaticity Mall, Yerawada, Pune) and would like to enquire about your furniture collection.",
   email: "contact@handcraftedwoodelegance.com",
-  shopAddress: "Creaticity Mall, Yerawada, Pune, Maharashtra 411006",
+  shopAddress: "Lower Ground Floor, Creaticity Mall, Ishanya Mall Rd, Yerawada, Pune, Maharashtra 411006",
   businessHours: "Monday – Saturday: 10:00 AM – 8:30 PM | Sunday: 11:00 AM – 7:00 PM",
 
   // Google Maps
-  googleMapsEmbedUrl: "https://maps.google.com/maps?q=Creaticity%20Mall,%20Yerawada,%20Pune,%20Maharashtra%20411006&t=&z=15&ie=UTF8&iwloc=&output=embed",
-  googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Creaticity+Mall+Yerawada+Pune+Maharashtra+411006",
+  googleMapsEmbedUrl: "https://maps.google.com/maps?q=Creaticity+Mall,+Ishanya+Mall+Rd,+Yerawada,+Pune,+Maharashtra+411006&t=&z=16&ie=UTF8&iwloc=&output=embed",
+  googleMapsDirectionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Lower+Ground+Floor+Creaticity+Mall+Ishanya+Mall+Rd+Yerawada+Pune+Maharashtra+411006",
 
   // Social Channels
   instagramUrl: "https://instagram.com",
