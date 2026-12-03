@@ -51,20 +51,20 @@ export const products: Product[] = [
   },
   {
     id: "tofiq-sofa-02",
-    slug: "sofa-set-three-plus-two",
-    name: "Classic Living Room Sofa Suite (3+2 Set)",
+    slug: "sofa-set-three-plus-one-plus-one",
+    name: "Classic Living Room Sofa Suite (3+1+1 Set)",
     sku: "TF-SOF-002",
     category: "sofas",
     categoryName: "Sofas & Seating",
     room: "living",
     collection: "living-room",
     collectionName: "Living Room Showcase",
-    shortDescription: "Complete five-seater living room sofa suite featuring a three-seater sofa paired with a matching two-seater loveseat.",
-    description: "Designed for comfortable family gatherings and gracious hosting, this 3+2 sofa suite combines generous seating dimensions with supportive back cushions and balanced wooden detailing. Its cohesive design creates an immediate sense of harmony in modern living rooms and formal sitting lounges.",
+    shortDescription: "Complete five-seater living room sofa suite featuring a three-seater sofa paired with two matching single-seater armchairs.",
+    description: "Designed for comfortable family gatherings and gracious hosting, this 3+1+1 sofa suite combines generous seating dimensions with supportive back cushions, two coordinated single-seater armchairs, and balanced wooden detailing. Its cohesive design creates an immediate sense of harmony in modern living rooms and formal sitting lounges.",
     images: [
-      "/furniture/Sofa/sofa-set-3-2.jpeg"
+      "/furniture/Sofa/sofa-set-3-1-1.jpeg"
     ],
-    size: "3+2 Seater Suite (5 Seats Total)",
+    size: "3+1+1 Seater Suite (5 Seats Total)",
     featured: true,
     isLivingHero: true,
   },

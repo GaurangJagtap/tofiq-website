@@ -17,7 +17,7 @@ export const categories: Category[] = [
     slug: "sofas",
     room: "living",
     tagline: "The Anchor of Your Living Room",
-    description: "Hand-carved sheesham wood sofas, brass tile insets, Roman daybeds, and plush 3+2 seating suites designed for commanding living rooms.",
+    description: "Hand-carved sheesham wood sofas, brass tile insets, Roman daybeds, and plush 3+1+1 seating suites designed for commanding living rooms.",
     image: "/furniture/Sofa/gemini-2.5-flash-image_Create_a_premium_photorealistic_interior_lifestyle_photograph_featuring_this_tra-0.jpg.jpeg",
     itemCount: 7,
     featured: true,
