@@ -2,7 +2,7 @@ export interface Category {
   id: string;
   name: string;
   slug: string;
-  room: "living" | "bedroom" | "dining" | "decor" | "all";
+  room: "living" | "bedroom" | "dining" | "decor" | "modular" | "all";
   tagline: string;
   description: string;
   image: string;
@@ -154,12 +154,23 @@ export const categories: Category[] = [
     itemCount: 2,
     featured: true,
   },
+  {
+    id: "modular-furniture",
+    name: "Modular Furniture",
+    slug: "modular-furniture",
+    room: "modular",
+    tagline: "Tailored Contemporary Living Spaces",
+    description: "Custom-engineered modular kitchens, floor-to-ceiling wardrobes, and backlit vanity dressing units designed for sleek organization and modern everyday living.",
+    image: "/furniture/Modular/contemporary-two-tone-modular-kitchen-navy-blue-white.png",
+    itemCount: 4,
+    featured: true,
+  },
 ];
 
 export const getCategoryBySlug = (slug: string): Category | undefined => {
   return categories.find((c) => c.slug === slug);
 };
 
-export const getCategoriesByRoom = (room: "living" | "bedroom" | "dining" | "decor"): Category[] => {
+export const getCategoriesByRoom = (room: "living" | "bedroom" | "dining" | "decor" | "modular"): Category[] => {
   return categories.filter((c) => c.room === room);
 };

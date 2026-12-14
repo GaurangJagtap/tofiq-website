@@ -16,7 +16,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
 
   const badgeText = product.feature || (product.room === "living" ? "Living Room" : product.categoryName);
 
-  // Check if this item is naturally tall/vertical or special piece (Mandir, Crockery, Wardrobe, Bar Unit, Jhula, Mirror, Table & Mirror set)
+  // Check if this item is naturally tall/vertical or special piece (Mandir, Crockery, Wardrobe, Bar Unit, Jhula, Mirror, Table & Mirror set, Modular)
+  const isModular = product.category === "modular-furniture";
   const isTallItem = 
     product.category === "mandirs" || 
     product.category === "mandir" ||
@@ -25,6 +26,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     product.category === "bar-units" ||
     product.category === "jhulas" ||
     product.category === "mirrors" ||
+    isModular ||
     product.id === "tofiq-con-03";
 
   return (
@@ -72,7 +74,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <ArrowRight className="w-4 h-4 ml-1.5 transition-transform duration-300 group-hover:translate-x-1" />
           </span>
           <span className="text-[11px] font-serif italic text-[#75695D] font-normal normal-case">
-            Handcrafted Sheesham
+            {isModular ? "Bespoke Modular Design" : "Handcrafted Sheesham"}
           </span>
         </div>
       </div>

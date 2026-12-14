@@ -43,11 +43,12 @@ export const CollectionsPage: React.FC = () => {
             const colProducts = products.filter((p) => p.collection === col.slug);
             const isReversed = idx % 2 === 1;
 
-            // Determine if the collection featured piece is tall/vertical (Jhula, Crockery, Wardrobe)
+            // Determine if the collection featured piece is tall/vertical (Jhula, Crockery, Wardrobe, Modular)
             const isVerticalPiece = 
               col.slug === "royal-swings" || 
               col.slug === "dining-displays" || 
-              col.slug === "bedroom-sanctuary";
+              col.slug === "bedroom-sanctuary" ||
+              col.slug === "modular-interiors";
 
             return (
               <section 
@@ -60,13 +61,13 @@ export const CollectionsPage: React.FC = () => {
                   
                   {/* Visual Image Showcase Container (Clean Straight Edges, Zero Artificial Dark Stage) */}
                   <div className={`lg:col-span-7 ${isReversed ? "lg:order-2" : ""}`}>
-                    <div className="group relative overflow-hidden border border-[#B5A695]/30 shadow-xs bg-transparent">
-                      {/* Pure Image Stage with natural crop and zoom to remove awkward margins */}
-                      <div className={`relative w-full ${isVerticalPiece ? "aspect-4/3 sm:aspect-5/4" : "aspect-16/10"} overflow-hidden`}>
+                    <div className="group relative overflow-hidden border border-[#B5A695]/30 shadow-xs bg-[#FAF9F5]">
+                      {/* Image Stage */}
+                      <div className={`relative w-full ${isVerticalPiece ? "aspect-4/4 sm:aspect-5/4 p-2" : "aspect-16/10"} overflow-hidden flex items-center justify-center`}>
                         <img
                           src={col.coverImage}
                           alt={col.name}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                          className={`w-full h-full ${isVerticalPiece ? "object-contain" : "object-cover"} object-center transition-transform duration-700 ease-out group-hover:scale-105`}
                         />
                       </div>
 

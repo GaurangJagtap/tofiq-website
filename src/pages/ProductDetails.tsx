@@ -25,11 +25,17 @@ export const ProductDetails: React.FC = () => {
       ? `${product.name} | HandCrafted Wood Elegance — Pune`
       : "Handcrafted Solid Wood Piece | HandCrafted Wood Elegance",
     description: product
-      ? `${product.shortDescription || product.description} Handcrafted in ${product.material || "solid Sheesham wood"}. Visit Creaticity Mall, Yerawada, Pune.`
+      ? `${product.shortDescription || product.description} ${
+          product.category === "modular-furniture"
+            ? `Custom modular installation crafted in ${product.material || "architectural modular finishes"}.`
+            : `Handcrafted in ${product.material || "solid Sheesham wood"}.`
+        } Visit Creaticity Mall, Yerawada, Pune.`
       : "Explore antique solid Sheesham and Teak wood furniture at HandCrafted Wood Elegance, Creaticity Mall, Yerawada, Pune.",
     canonicalPath: product ? `/product/${product.slug}` : "/shop",
     keywords: product
-      ? `${product.name}, ${product.categoryName}, Sheesham wood furniture Pune, Shisham wood, antique furniture Creaticity Mall`
+      ? product.category === "modular-furniture"
+        ? `${product.name}, ${product.categoryName}, Modular Kitchen Pune, Modular Wardrobe Yerawada, Creaticity Mall`
+        : `${product.name}, ${product.categoryName}, Sheesham wood furniture Pune, Shisham wood, antique furniture Creaticity Mall`
       : undefined,
   });
 
@@ -47,7 +53,8 @@ export const ProductDetails: React.FC = () => {
 
   const relatedProducts = getRelatedProducts(product.id, product.category, 4);
 
-  // Determine if this item is tall/vertical (mandirs, crockery, wardrobes, bar units, jhulas, mirrors, table & mirror ensemble)
+  // Determine if this item is tall/vertical (mandirs, crockery, wardrobes, bar units, jhulas, mirrors, table & mirror ensemble, modular)
+  const isModular = product.category === "modular-furniture";
   const isTallItem = 
     product.category === "mandirs" || 
     product.category === "mandir" ||
@@ -56,6 +63,7 @@ export const ProductDetails: React.FC = () => {
     product.category === "bar-units" ||
     product.category === "jhulas" ||
     product.category === "mirrors" ||
+    isModular ||
     product.id === "tofiq-con-03";
 
   // Previous & Next Navigation in the same category
@@ -178,7 +186,9 @@ export const ProductDetails: React.FC = () => {
               {/* Category */}
               <div className="flex items-center justify-between text-xs text-[#75695D]">
                 <span className="uppercase tracking-widest font-bold text-[#B5A695]">{product.categoryName}</span>
-                <span className="text-[11px] font-serif italic text-[#75695D]">Authentic Handcrafted Timber</span>
+                <span className="text-[11px] font-serif italic text-[#75695D]">
+                  {isModular ? "Bespoke Modular Craftsmanship" : "Authentic Handcrafted Timber"}
+                </span>
               </div>
 
               {/* Title */}

@@ -5,7 +5,7 @@ export interface Collection {
   tagline: string;
   description: string;
   coverImage: string;
-  room: "living" | "bedroom" | "dining" | "heritage";
+  room: "living" | "bedroom" | "dining" | "heritage" | "modular";
 }
 
 export const collections: Collection[] = [
@@ -53,5 +53,14 @@ export const collections: Collection[] = [
     description: "Stately 72-inch tall glass-fronted display dressers hand-crafted in seasoned teak and sheesham to showcase precious chinaware and curated home accessories.",
     coverImage: "/furniture/Crockery unit/Crockery unit brass design Teak wood Size 72 inch height 36 inch length 16 inch depth.png",
     room: "dining",
+  },
+  {
+    id: "modular-interiors",
+    name: "Modular Interiors",
+    slug: "modular-interiors",
+    tagline: "Precision-Fitted Contemporary Spaces",
+    description: "Custom-measured modular kitchens, floor-to-ceiling loft wardrobes, and backlit vanity dressing units engineered for sleek functionality and clean modern aesthetics.",
+    coverImage: "/furniture/Modular/contemporary-two-tone-modular-kitchen-navy-blue-white.png",
+    room: "modular",
   },
 ];

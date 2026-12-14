@@ -21,7 +21,8 @@ import {
 import { 
   products, 
   getFeaturedProducts, 
-  getLivingRoomProducts
+  getLivingRoomProducts,
+  getModularProducts
 } from "../data/products";
 import { ProductCard } from "../components/product/ProductCard";
 import { useSeo } from "../hooks/useSeo";
@@ -38,6 +39,7 @@ export const Home: React.FC = () => {
 
   const livingRoomProducts = getLivingRoomProducts();
   const featuredProducts = getFeaturedProducts();
+  const modularProducts = getModularProducts();
   const navigate = useNavigate();
 
   // Screen size check for mobile vs desktop carousel presentation
@@ -530,6 +532,41 @@ export const Home: React.FC = () => {
       </section>
 
       {/* ========================================================================= */}
+      {/* 6B. MODULAR FURNITURE SHOWCASE (Kitchens, Wardrobes & Dressing Units)     */}
+      {/* ========================================================================= */}
+      <section className="py-20 bg-white border-b border-[#B5A695]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#75695D] block mb-1">
+                TAILORED CONTEMPORARY SPACES
+              </span>
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#383631]">
+                Modular Furniture
+              </h2>
+              <p className="text-xs sm:text-sm text-[#75695D] mt-2 max-w-xl">
+                Custom-engineered modular kitchens, floor-to-ceiling wardrobes, and backlit vanity dressing units designed for modern everyday living.
+              </p>
+            </div>
+
+            <Link
+              to="/category/modular-furniture"
+              className="inline-flex items-center text-xs font-bold uppercase tracking-widest text-[#383631] hover:text-[#B5A695] transition-colors shrink-0"
+            >
+              <span>View Modular Collection</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+            {modularProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
       {/* 7. BESPOKE SERVICES (Custom, Modular, Interior, Made-to-Order)            */}
       {/* ========================================================================= */}
       <section className="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -571,7 +608,13 @@ export const Home: React.FC = () => {
                 Fitted storage and modular solutions undertaken for modern residential and office spaces.
               </p>
             </div>
-            <div className="pt-6 mt-6 border-t border-[#EAE7E0]">
+            <div className="pt-6 mt-6 border-t border-[#EAE7E0] flex flex-col space-y-2.5">
+              <Link
+                to="/category/modular-furniture"
+                className="text-xs font-bold uppercase tracking-wider text-[#383631] hover:text-[#B5A695] transition-colors"
+              >
+                Explore Modular Designs &rarr;
+              </Link>
               <a
                 href={getServiceWhatsAppLink("modular")}
                 target="_blank"

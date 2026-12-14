@@ -121,6 +121,7 @@ export const Shop: React.FC = () => {
                 { label: "Living Room", value: "living" },
                 { label: "Bedroom", value: "bedroom" },
                 { label: "Dining", value: "dining" },
+                { label: "Modular", value: "modular" },
               ].map((tab) => (
                 <button
                   key={tab.value}

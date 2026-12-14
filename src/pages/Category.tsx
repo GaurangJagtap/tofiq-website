@@ -11,16 +11,22 @@ export const CategoryPage: React.FC = () => {
   const currentCategory = getCategoryBySlug(slug || "");
   const categoryProducts = products.filter((p) => p.category === slug);
 
+  const isModularCategory = currentCategory?.slug === "modular-furniture";
+
   useSeo({
     title: currentCategory
-      ? `${currentCategory.name} in Sheesham & Shisham Wood — Pune | HandCrafted Wood Elegance`
+      ? isModularCategory
+        ? `${currentCategory.name} — Kitchens, Wardrobes & Dressing Units | Pune | HandCrafted Wood Elegance`
+        : `${currentCategory.name} in Sheesham & Shisham Wood — Pune | HandCrafted Wood Elegance`
       : "Furniture Collection — HandCrafted Wood Elegance | Pune",
     description: currentCategory
       ? `${currentCategory.description} Available at HandCrafted Wood Elegance, Creaticity Mall, Yerawada, Pune with a 10-year warranty.`
       : "Explore solid Sheesham (Shisham) & Teak wood antique furniture at HandCrafted Wood Elegance, Creaticity Mall, Pune.",
     canonicalPath: currentCategory ? `/category/${currentCategory.slug}` : "/shop",
     keywords: currentCategory
-      ? `${currentCategory.name}, ${currentCategory.name} Pune, Sheesham wood ${currentCategory.name}, Shisham wood furniture, antique wood furniture Creaticity Mall Yerawada`
+      ? isModularCategory
+        ? `Modular Furniture Pune, Modular Kitchen Creaticity Mall, Floor to Ceiling Modular Wardrobe, Modern Dressing Unit Yerawada`
+        : `${currentCategory.name}, ${currentCategory.name} Pune, Sheesham wood ${currentCategory.name}, Shisham wood furniture, antique wood furniture Creaticity Mall Yerawada`
       : undefined,
   });
 

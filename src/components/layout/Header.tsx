@@ -48,19 +48,26 @@ export const Header: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-8 lg:gap-14">
             {/* BRAND LOGO with spacious margin */}
-            <div className="shrink-0 flex items-center pr-4">
-              <Link to="/" className="group flex flex-col">
-                <span className="font-serif font-bold text-xl sm:text-2xl lg:text-[23px] tracking-[0.14em] text-[#383631] uppercase transition-colors group-hover:text-[#75695D] leading-tight">
-                  HandCrafted
-                </span>
-                <span className="text-[9px] sm:text-[10px] tracking-[0.28em] text-[#75695D] uppercase font-sans font-semibold -mt-0.5">
-                  WOOD ELEGANCE
-                </span>
+            <div className="shrink-0 flex items-center pr-2">
+              <Link to="/" className="group flex items-center space-x-2.5 sm:space-x-3">
+                <img
+                  src="/logo.jpeg"
+                  alt="HandCrafted Wood Elegance Logo"
+                  className="h-10 w-10 sm:h-12 sm:w-12 object-contain mix-blend-multiply shrink-0 transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="flex flex-col">
+                  <span className="font-serif font-bold text-lg sm:text-xl lg:text-[21px] tracking-[0.12em] text-[#383631] uppercase transition-colors group-hover:text-[#75695D] leading-tight">
+                    HandCrafted
+                  </span>
+                  <span className="text-[8px] sm:text-[9px] tracking-[0.26em] text-[#75695D] uppercase font-sans font-semibold -mt-0.5">
+                    WOOD ELEGANCE
+                  </span>
+                </div>
               </Link>
             </div>
 
             {/* NAVIGATION LINKS (Desktop - Spacious & Elegant) */}
-            <nav className="hidden lg:flex items-center space-x-7 xl:space-x-8 text-xs font-semibold uppercase tracking-widest text-[#383631]">
+            <nav className="hidden lg:flex items-center space-x-5 xl:space-x-7 text-xs font-semibold uppercase tracking-widest text-[#383631] whitespace-nowrap">
               <Link
                 to="/"
                 className="hover:text-[#B5A695] transition-colors py-2 flex items-center"
@@ -157,6 +164,14 @@ export const Header: React.FC = () => {
                 className="hover:text-[#B5A695] transition-colors py-2"
               >
                 Dining
+              </Link>
+
+              {/* MODULAR FURNITURE */}
+              <Link
+                to="/category/modular-furniture"
+                className="hover:text-[#B5A695] transition-colors py-2"
+              >
+                Modular
               </Link>
 
               {/* COLLECTIONS DROPDOWN */}
@@ -372,6 +387,14 @@ export const Header: React.FC = () => {
                   className="block py-2 border-b border-[#EAE7E0]"
                 >
                   Dining & Crockery
+                </Link>
+
+                <Link
+                  to="/category/modular-furniture"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block py-2 border-b border-[#EAE7E0]"
+                >
+                  Modular Furniture
                 </Link>
 
                 <Link

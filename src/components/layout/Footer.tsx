@@ -14,13 +14,20 @@ export const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-14 border-b border-[#F5F3EE]/15">
           {/* COLUMN 1: Brand & Proprietor */}
           <div className="space-y-4">
-            <div className="flex flex-col">
-              <span className="font-serif font-bold text-2xl tracking-[0.16em] uppercase text-[#F5F3EE]">
-                {siteConfig.brandName}
-              </span>
-              <span className="text-[10px] tracking-[0.25em] text-[#B5A695] uppercase font-sans mt-0.5 font-semibold">
-                Proprietor: {siteConfig.proprietor}
-              </span>
+            <div className="flex items-center space-x-3.5">
+              <img
+                src="/logo.jpeg"
+                alt="HandCrafted Wood Elegance Logo"
+                className="w-14 h-14 object-contain bg-white p-1 rounded-xs shrink-0 shadow-xs"
+              />
+              <div className="flex flex-col">
+                <span className="font-serif font-bold text-xl tracking-[0.14em] uppercase text-[#F5F3EE] leading-tight">
+                  {siteConfig.brandName}
+                </span>
+                <span className="text-[10px] tracking-[0.22em] text-[#B5A695] uppercase font-sans mt-1 font-semibold">
+                  Proprietor: {siteConfig.proprietor}
+                </span>
+              </div>
             </div>
             <p className="text-xs text-[#EAE7E0]/80 leading-relaxed font-light">
               {siteConfig.experienceYears} of manufacturing expertise specializing in Sheesham and Teak wood furniture, custom made-to-order creations, and modular interior solutions backed by our {siteConfig.warranty}.
@@ -65,6 +72,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/category/jhulas" className="hover:text-white transition-colors">
                   Royal Maharaja Jhulas
+                </Link>
+              </li>
+              <li>
+                <Link to="/category/modular-furniture" className="hover:text-white transition-colors">
+                  Modular Furniture
                 </Link>
               </li>
               <li>

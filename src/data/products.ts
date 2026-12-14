@@ -5,7 +5,7 @@ export interface Product {
   sku: string;
   category: string; // e.g. "sofas", "tv-units", "cabinets", "beds", etc.
   categoryName: string;
-  room: "living" | "bedroom" | "dining" | "decor";
+  room: "living" | "bedroom" | "dining" | "decor" | "modular";
   collection: string;
   collectionName: string;
   description: string;
@@ -1094,6 +1094,98 @@ export const products: Product[] = [
     featured: true,
     isLivingHero: false,
   },
+
+  // ==========================================
+  // MODULAR FURNITURE (4 Products)
+  // ==========================================
+  {
+    id: "tofiq-mod-01",
+    slug: "contemporary-two-tone-modular-kitchen-navy-blue-white",
+    name: "Contemporary Two-Tone Modular Kitchen – Navy Blue & White",
+    sku: "TF-MOD-001",
+    category: "modular-furniture",
+    categoryName: "Modular Furniture",
+    room: "modular",
+    collection: "modular-interiors",
+    collectionName: "Modular Interiors",
+    shortDescription: "Sleek two-tone L-shaped modular kitchen combining matte slate-navy base cabinetry with high-gloss white overhead loft units and fluted glass shutters.",
+    description: "Engineered for modern culinary spaces, this Contemporary Two-Tone Modular Kitchen pairs deep matte navy lower drawers with bright gloss white double-tier upper storage up to the ceiling. Features fluted ribbed glass display shutters, sleek handle-less profile grooves, concealed under-cabinet task lighting, and wide utility drawers tailored to your exact kitchen footprint.",
+    images: [
+      "/furniture/Modular/contemporary-two-tone-modular-kitchen-navy-blue-white.png"
+    ],
+    material: "Matte & High-Gloss Modular Finish with Fluted Glass",
+    colour: "Slate Navy Blue & Crisp Alpine White",
+    finish: "Matte Lower Cabinetry / Glossy Upper Loft",
+    feature: "Fluted Glass Display Shutters & Concealed LED Lighting",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-mod-02",
+    slug: "premium-l-shaped-white-glossy-modular-kitchen",
+    name: "Premium L-Shaped White Glossy Modular Kitchen",
+    sku: "TF-MOD-002",
+    category: "modular-furniture",
+    categoryName: "Modular Furniture",
+    room: "modular",
+    collection: "modular-interiors",
+    collectionName: "Modular Interiors",
+    shortDescription: "Seamless L-shaped modular kitchen finished in reflective white glossy panels with full-height loft storage, black profile handles, and backsplash lighting.",
+    description: "Bright, expansive, and effortlessly practical, the Premium L-Shaped White Glossy Modular Kitchen maximizes storage along every wall with deep soft-close drawers, tall overhead loft cabinets, and dedicated appliance bays. Dark recessed G-profile handles and warm under-cabinet strip lighting create crisp architectural contrast.",
+    images: [
+      "/furniture/Modular/premium-l-shaped-white-glossy-modular-kitchen.png"
+    ],
+    material: "High-Gloss Modular Cabinetry & Anodized Profile Hardware",
+    colour: "Alpine White with Matte Black Profiles",
+    finish: "Seamless High-Gloss Reflective Finish",
+    feature: "Full-Height Loft Units & Soft-Close Deep Drawers",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-mod-03",
+    slug: "modern-floor-to-ceiling-wardrobe-central-drawer-storage",
+    name: "Modern Floor-to-Ceiling Wardrobe with Central Drawer Storage",
+    sku: "TF-MOD-003",
+    category: "modular-furniture",
+    categoryName: "Modular Furniture",
+    room: "modular",
+    collection: "modular-interiors",
+    collectionName: "Modular Interiors",
+    shortDescription: "Six-door floor-to-ceiling modular wardrobe featuring integrated overhead loft compartments, sleek matte black vertical handles, and six central lockable drawers.",
+    description: "Designed for maximum bedroom organization from floor to ceiling, this Modern Floor-to-Ceiling Wardrobe pairs calm linen-beige outer bays with a contrasting cool slate-grey centerpiece. Equipped with overhead loft shutters, full-length hanging and shelving sections, and six smooth-gliding central drawers with lockable storage.",
+    images: [
+      "/furniture/Modular/modern-floor-to-ceiling-wardrobe-central-drawer-storage.png"
+    ],
+    material: "Textured Matte Modular Finish & Powder-Coated Handles",
+    colour: "Warm Linen Beige & Cool Slate Grey",
+    finish: "Vertical-Grain Textured Matte Laminate",
+    feature: "Floor-to-Ceiling Loft & 6 Central Pull-Out Drawers",
+    featured: true,
+    isLivingHero: false,
+  },
+  {
+    id: "tofiq-mod-04",
+    slug: "luxury-modern-dressing-unit-backlit-oval-mirror",
+    name: "Luxury Modern Dressing Unit with Backlit Oval Mirror",
+    sku: "TF-MOD-004",
+    category: "modular-furniture",
+    categoryName: "Modular Furniture",
+    room: "modular",
+    collection: "modular-interiors",
+    collectionName: "Modular Interiors",
+    shortDescription: "Architectural floating dressing vanity combining a vertical fluted backdrop, warm LED backlit oval mirror, top cornice spotlight, and two sleek storage drawers.",
+    description: "A minimalist sanctuary for daily grooming, the Luxury Modern Dressing Unit with Backlit Oval Mirror features a dramatic vertical fluted wall panel crowned with recessed linear lighting. A frameless halo-lit oval mirror floats above a wall-mounted dual-drawer console finished with a fluted countertop and matte black pulls.",
+    images: [
+      "/furniture/Modular/luxury-modern-dressing-unit-backlit-oval-mirror.png"
+    ],
+    material: "Fluted Wall Panelling, Matte Modular Finish & Beveled Mirror",
+    colour: "Charcoal Fluted Panel & Warm Taupe Vanity",
+    finish: "Matte Architectural Textured Finish",
+    feature: "Warm LED Backlit Oval Mirror & Dual Floating Drawers",
+    featured: true,
+    isLivingHero: false,
+  },
 ];
 
 // Helper Selectors
@@ -1111,6 +1203,10 @@ export const getBedroomProducts = (): Product[] => {
 
 export const getDiningProducts = (): Product[] => {
   return products.filter((p) => p.room === "dining");
+};
+
+export const getModularProducts = (): Product[] => {
+  return products.filter((p) => p.room === "modular");
 };
 
 export const getProductBySlug = (slug: string): Product | undefined => {
